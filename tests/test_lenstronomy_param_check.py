@@ -106,6 +106,21 @@ class ValidatorTests(unittest.TestCase):
             self.assertFalse(res["checks"]["ellipticity"])
             self.assertTrue(any("e1=0.9" in m for m in res["messages"]))
 
+    def test_an_ellipticity_failure_names_the_profile(self) -> None:
+        # The message said only "lens e1=0.9", which does not say which of several
+        # profiles failed.
+        params = _good(lens_model_list=["SIE", "SIE"])
+        params["kwargs_lens"] = [dict(params["kwargs_lens"][0]), dict(params["kwargs_lens"][0], e2=-0.95)]
+        res = _validate(params, "general")
+        self.assertFalse(res["checks"]["ellipticity"])
+        self.assertTrue(any(m.startswith("kwargs_lens[1].e2=-0.95 exceeds") for m in res["messages"]),
+                        res["messages"])
+        params = _good()
+        params["kwargs_source"][0]["e1"] = 0.95
+        res = _validate(params, "general")
+        self.assertTrue(any(m.startswith("kwargs_source[0].e1=0.95 exceeds") for m in res["messages"]),
+                        res["messages"])
+
     def test_sersic_index(self) -> None:
         params = _good()
         params["kwargs_source"][0]["n_sersic"] = 12.0

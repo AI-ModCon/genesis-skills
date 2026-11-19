@@ -516,9 +516,9 @@ def validate_parameters(params: dict[str, Any], ranges: Ranges) -> dict[str, Any
     # --- ellipticity (lens + source e1/e2) ----------------------------------
     all_kwargs = params["kwargs_lens"] + params["kwargs_source"]
     e_bad = [
-        (label, k, kw[k])
+        (label, i, k, kw[k])
         for label in ("lens", "source")
-        for kw in params[f"kwargs_{label}"]
+        for i, kw in enumerate(params[f"kwargs_{label}"])
         for k in ("e1", "e2")
         if k in kw and abs(kw[k]) > r.ellipticity_max
     ]
@@ -532,9 +532,9 @@ def validate_parameters(params: dict[str, Any], ranges: Ranges) -> dict[str, Any
     ]
     if any("e1" in kw or "e2" in kw for kw in all_kwargs):
         if e_bad:
-            label, k, v = e_bad[0]
+            label, i, k, v = e_bad[0]
             fail("ellipticity",
-                 f"{label} {k}={v} exceeds |e|<={r.ellipticity_max} (the axis ratio would "
+                 f"kwargs_{label}[{i}].{k}={v} exceeds |e|<={r.ellipticity_max} (the axis ratio would "
                  "be extreme); derive e1/e2 from an axis ratio and angle, e.g. "
                  "lenstronomy's param_util.phi_q2_ellipticity.")
         if e_degenerate:
