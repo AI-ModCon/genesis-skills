@@ -1,0 +1,96 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/cross_sections.py compare --nuclide Fe-56 --mt 102 --energy 3e4 --releases B-VIII.1,JEFF-3.3,JENDL-5
+
+{
+ "name": "Fe-56",
+ "mt": 102,
+ "reaction": "(z,g)",
+ "energy_ev": 30000.0,
+ "temp": "0K",
+ "units": {
+  "energy": "eV",
+  "xs": "barn"
+ },
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/endf/xs?name=Fe-56&mt=102&release=B-VIII.1&compare=JEFF-3.3%2CJENDL-5&sub=neutrons&emin=30000.0&emax=30000.0"
+ ],
+ "values": [
+  {
+   "release": "B-VIII.1",
+   "release_served": "B-VIII.1-point-0K",
+   "reconstruction": "point",
+   "temp_served": "0K",
+   "thinned": true,
+   "resonance_ranges": [
+    {
+     "kind": "resolved",
+     "emin_ev": 1e-05,
+     "emax_ev": 850000.0,
+     "lrf": 3
+    }
+   ],
+   "note": "reconstructed pointwise data (NNDC POINT, 0K); thinned for charting to 8,211 of 144,436 points (lowest and highest in each log-energy step)",
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-VIII.1/2631",
+   "value_barn": 0.008461245,
+   "method": "a point of the served series at this energy"
+  },
+  {
+   "release": "JEFF-3.3",
+   "release_served": "JEFF-3.3-janis",
+   "reconstruction": "janis",
+   "temp_served": "293.6K",
+   "thinned": true,
+   "resonance_ranges": [
+    {
+     "kind": "resolved",
+     "emin_ev": 1e-05,
+     "emax_ev": 850000.0,
+     "lrf": 3
+    }
+   ],
+   "note": "JANIS Web's own pointwise data (NEA janis/data package, 293.6 K); thinned for charting to 7,022 of 41,644 points (lowest and highest in each log-energy step)",
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-3.3/2631",
+   "value_barn": 0.006123641057181105,
+   "method": "interpolated (lin-lin, ENDF law 2) between the two served points",
+   "bracket": [
+    [
+     29975.09,
+     0.006242948
+    ],
+    [
+     30131.96,
+     0.005491616
+    ]
+   ]
+  },
+  {
+   "release": "JENDL-5",
+   "release_served": "JENDL-5-janis",
+   "reconstruction": "janis",
+   "temp_served": "293.6K",
+   "thinned": true,
+   "resonance_ranges": [
+    {
+     "kind": "resolved",
+     "emin_ev": 1e-05,
+     "emax_ev": 850000.0,
+     "lrf": 3
+    }
+   ],
+   "note": "JANIS Web's own pointwise data (NEA janis/data package, 293.6 K); thinned for charting to 4,399 of 42,750 points (lowest and highest in each log-energy step)",
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-5/2631",
+   "value_barn": 0.005990544313928983,
+   "method": "interpolated (lin-lin, ENDF law 2) between the two served points",
+   "bracket": [
+    [
+     29997.87805,
+     0.006000452
+    ],
+    [
+     30089.77052,
+     0.005571393
+    ]
+   ]
+  }
+ ]
+}
+(exit 0)

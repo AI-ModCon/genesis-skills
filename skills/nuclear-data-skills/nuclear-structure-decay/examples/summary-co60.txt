@@ -1,0 +1,227 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/structure_decay.py summary --nuclide Co-60 --endf-release B-VIII.1 --icrp
+
+{
+ "nuclide": "60Co",
+ "source": "ENSDF 2026-11-05",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/nuclide/Co-60?levels=0",
+  "https://nsr.nysgpt.com/api/v1/endf/decay?name=Co-60&release=B-VIII.1",
+  "https://nsr.nysgpt.com/api/v1/icrp/nuclide/Co-60"
+ ],
+ "page": "https://nsr.nysgpt.com/datasets/ensdf?nucid=60CO",
+ "z": 27,
+ "n": 33,
+ "a": 60,
+ "half_life_s": 166344192.0,
+ "half_life_as_written": "1925.28 D 14",
+ "decay_modes": [
+  {
+   "mode": "B-",
+   "pct": 100.0,
+   "text": "100"
+  }
+ ],
+ "ground_state_jpi": "5+",
+ "q_values_kev": {
+  "q_minus_kev": 2822.81,
+  "sn_kev": 7491.92,
+  "sp_kev": 8274.53,
+  "qa_kev": -7163.79
+ },
+ "counts": {
+  "levels": 286,
+  "gammas": 233,
+  "datasets": 13
+ },
+ "decays_as_parent": [
+  {
+   "daughter": "60Ni",
+   "mode": "B-",
+   "parent_level_kev": 0.0,
+   "parent_jpi": "5+",
+   "half_life_text": "1925.28 D 14",
+   "q_kev": 2822.8,
+   "q_unc_kev": 0.2,
+   "branching_pct": 100.0,
+   "branching_unc_pct": null,
+   "dsid": "60CO B- DECAY (1925.28 D)"
+  },
+  {
+   "daughter": "60Ni",
+   "mode": "B-",
+   "parent_level_kev": 58.59,
+   "parent_jpi": "2+",
+   "half_life_text": "10.467 M 6",
+   "q_kev": 2822.8,
+   "q_unc_kev": 0.2,
+   "branching_pct": 0.25,
+   "branching_unc_pct": 0.03,
+   "dsid": "60CO B- DECAY (10.467 M)"
+  },
+  {
+   "daughter": "60Co",
+   "mode": "IT",
+   "parent_level_kev": 58.603,
+   "parent_jpi": "2+",
+   "half_life_text": "10.467 M 6",
+   "q_kev": null,
+   "q_unc_kev": null,
+   "branching_pct": 99.75,
+   "branching_unc_pct": 0.03,
+   "dsid": "60CO IT DECAY"
+  }
+ ],
+ "decays_as_daughter": [
+  {
+   "parent": "60Fe",
+   "mode": "B-",
+   "dsid": "60FE B- DECAY"
+  },
+  {
+   "parent": "60Co",
+   "mode": "IT",
+   "dsid": "60CO IT DECAY"
+  }
+ ],
+ "endf_decay_releases": [
+  "B-VIII.1",
+  "B-VIII.0",
+  "B-VII.1",
+  "B-VII.0",
+  "B-VI.8",
+  "JEFF-3.3",
+  "JENDL-5",
+  "JEFF-4.0",
+  "JEFF-3.1.1",
+  "JEF-2.2",
+  "IRDF-2002",
+  "JEFF-3.1"
+ ],
+ "endf_fission_yield_releases": [],
+ "in_icrp_107": true,
+ "endf_decay": {
+  "release": "B-VIII.1",
+  "sublibrary": "decay",
+  "mat": 558,
+  "units": {
+   "half_life": "s",
+   "energy": "eV"
+  },
+  "page": "https://nsr.nysgpt.com/datasets/endf/B-VIII.1/558?sub=decay",
+  "half_life_s": 166344200.0,
+  "half_life_unc_s": 12096.0,
+  "stable": false,
+  "modes": [
+   {
+    "mode": "beta-minus",
+    "rtyp": 1.0,
+    "q_ev": 2823900.0,
+    "q_unc_ev": 500.0,
+    "branching": 1.0,
+    "branching_unc": 0.0
+   }
+  ],
+  "lines": 38,
+  "lines_truncated": false,
+  "strongest_lines": [
+   {
+    "radiation": "gamma",
+    "energy_ev": 1332492.0,
+    "energy_unc_ev": 4.0,
+    "ri": 0.999826,
+    "fd": 1.0,
+    "intensity_per_decay": 0.999826
+   },
+   {
+    "radiation": "beta-minus",
+    "energy_ev": 318151.8,
+    "energy_unc_ev": 500.025,
+    "ri": 0.9988,
+    "fd": 1.0,
+    "intensity_per_decay": 0.9988
+   },
+   {
+    "radiation": "gamma",
+    "energy_ev": 1173228.0,
+    "energy_unc_ev": 3.0,
+    "ri": 0.9985,
+    "fd": 1.0,
+    "intensity_per_decay": 0.9985
+   },
+   {
+    "radiation": "beta-minus",
+    "energy_ev": 1491392.0,
+    "energy_unc_ev": 500.016,
+    "ri": 0.0012,
+    "fd": 1.0,
+    "intensity_per_decay": 0.0012
+   },
+   {
+    "radiation": "discrete electrons",
+    "energy_ev": 47.97734,
+    "energy_unc_ev": 3.518836,
+    "ri": 0.0005831963,
+    "fd": 1.0,
+    "intensity_per_decay": 0.0005831963
+   },
+   {
+    "radiation": "discrete electrons",
+    "energy_ev": 772.594,
+    "energy_unc_ev": 32.87077,
+    "ri": 0.0003929909,
+    "fd": 1.0,
+    "intensity_per_decay": 0.0003929909
+   },
+   {
+    "radiation": "discrete electrons",
+    "energy_ev": 1164895.0,
+    "energy_unc_ev": 3.026549,
+    "ri": 0.000149775,
+    "fd": 1.0,
+    "intensity_per_decay": 0.000149775
+   },
+   {
+    "radiation": "discrete electrons",
+    "energy_ev": 6497.883,
+    "energy_unc_ev": 502.3569,
+    "ri": 0.0001245241,
+    "fd": 1.0,
+    "intensity_per_decay": 0.0001245241
+   },
+   {
+    "radiation": "discrete electrons",
+    "energy_ev": 1324159.0,
+    "energy_unc_ev": 4.01995,
+    "ri": 0.0001136802,
+    "fd": 1.0,
+    "intensity_per_decay": 0.0001136802
+   },
+   {
+    "radiation": "gamma",
+    "energy_ev": 826100.0,
+    "energy_unc_ev": 30.0,
+    "ri": 7.6e-05,
+    "fd": 1.0,
+    "intensity_per_decay": 7.6e-05
+   }
+  ],
+  "intensity_per_decay_is": "ri times fd (the spectrum's normalization), the absolute intensity as ENDF-6 defines it"
+ },
+ "icrp_107": {
+  "source": "ICRP Publication 107 (2008), 2022 corrigenda",
+  "half_life": 5.2713,
+  "half_life_unit": "y",
+  "half_life_s": 166346024.445504,
+  "decay_modes": "B-",
+  "daughters": [
+   {
+    "slot": 1,
+    "daughter": "Ni-60",
+    "daughter_stable": true,
+    "branching_fraction": 1.0,
+    "mode": "B-"
+   }
+  ]
+ }
+}
+(exit 0)

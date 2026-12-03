@@ -1,0 +1,70 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/nsr_literature.py find --author Sonzogni --limit 5
+
+{
+ "source": "Nuclear Science References (NSR), National Nuclear Data Center, database of 2026-10-15",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/nsr?author=Sonzogni&page=1&limit=5"
+ ],
+ "match": "exact, newest first",
+ "total": 195,
+ "page": 1,
+ "limit": 5,
+ "papers": [
+  {
+   "key_number": "2026WA03",
+   "title": "Precise half-life determination of $^{131}$Ba and $^{125}$Xe",
+   "authors": "S.Waniganeththi; E.A.McCutchan; V.L.Su; A.Mattera; C.Morse; J.Wu; S.Ota; J.Aloi; C.Finfrock; C.Muller-Gatermann; P.Philipsberg; V.A.Sanders; A.A.Sonzogni",
+   "year": 2026,
+   "reference": "Appl.Radiat.Isot. 228, 112280 (2026)",
+   "nuclides": "{125I,125Xe,131Ba,131Cs}",
+   "reactions": null,
+   "doi": "10.1016/j.apradiso.2025.112280",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026WA03"
+  },
+  {
+   "key_number": "2026NO04",
+   "title": "ENDF/B-VIII.1: Updated Nuclear Reaction Data Library for Science and Applications",
+   "authors": "G.P.A.Nobre; R.Capote; M.T.Pigni; A.Trkov; C.M.Mattoon; D.Neudecker; D.A.Brown; M.B.Chadwick; A.C.Kahler; N.A.Kleedtke; M.Zerkle; A.i.Hawari; C.W.Chapman; N.C.Fleming; J.L.Wormald; K.Ramic; Y.Danon; N.A.Gibson; P.Brain; M.W.Paris; G.M.Hale; i.J.Thompson; D.P.Barry; i.Stetcu; W.Haeck; A.E.Lovell; M.R.Mumpower; G.Potel; K.Kravvaris; G.Noguere; J.D.McDonnell; A.D.Carlson; M.Dunn; T.Kawano; D.Wiarda; i.Al-Qasir; G.Arbanas; R.Arcilla; B.Beck; D.Bernard; R.Beyer; J.M.Brown; O.Cabellos; R.J.Casperson; Y.Cheng; E.V.Chimanski; R.Coles; M.Cornock; J.Cotchen; J.P.W.Crozier; D.E.Cullen; A.Daskalakis; M.-A.Descalle; D.D.DiJulio; P.Dimitriou; A.C.Dreyfuss; i.Duran; R.Ferrer; T.Gaines; V.Gillette; G.Gert; K.H.Guber; J.D.Haverkamp; M.W.Herman; J.Holmes; M.Hursin; N.Jisrawi; A.R.Junghans; K.J.Kelly; H.i.Kim; K.S.Kim; A.J.Koning; M.Kostal; B.K.Laramee; A.Lauer-Coles; L.Leal; H.Y.Lee; A.M.Lewis; J.Malec; J.i.Marquez Damian; W.J.Marshall; A.Mattera; G.Muhrer; A.Ney; W.E.Ormand; D.K.Parsons; C.M.Percher; V.G.Pronyaev; A.Qteish; S.Quaglioni; M.Rapp; J.J.Ressler; M.Rising; D.Rochman; P.K.Romano; D.Roubtsov; G.Schnabel; M.Schulc; G.J.Siemers; A.A.Sonzogni; P.Talou; J.Thompson; T.H.Trumbull; S.C.van der Marck; M.Vorabbi; C.Wemple; K.A.Wendt; M.White; R.Q.Wright",
+   "year": 2026,
+   "reference": "Nucl.Data Sheets 210, 1 (2026)",
+   "nuclides": "{100Mo,100Ru,101Ru,102Pd,102Ru,103Pd,103Rh,103Ru,104Pd,104Rh,104Ru,105Pd,105Rh,105Ru,106Cd,106Pd,106Ru,107Ag,107Cd,107Pd,108Ag,108Cd,108Pd,109Ag,109Cd,109Pd,10B,110Ag,110Cd,110Pd,111Ag,111Cd,112Ag,112Cd,112Sn,113Ag,113Cd,113In,113Sn,114Ag,114Cd,114In,114Sn,115Ag,115Cd,115In,115Sn,116Ag,116Cd,116Sn,117Ag,117Sn,118Ag,118Sn,119Sn,11B,120Sn,120Te,121Sb,121Sn,121Te,122Sb,122Sn,122Te,123Sb,123Sn,123Te,123Xe,124Sb,124Sn,124Te,124Xe,125Sb,125Sn,125Te,125Xe,126Sb,126Sn,126Te,126Xe,127I,127Te,127Xe,128I,128Te,128Xe,129I,129Te,129Xe,12C,130Ba,130I,130Te,130Xe,131Ba,131I,131Xe,132Ba,132I,132Te,132Xe,133Ba,133Cs,133I,133Xe,134Ba,134Cs,134I,134Xe,135Ba,135Cs,135I,135Xe,136Ba,136Ce,136Cs,136Xe,137Ba,137Ce,137Cs,138Ba,138Ce,138La,139Ba,139Ce,139La,13C,140Ba,140Ce,140La,141Ce,141Pr,142Ce,142Nd,142Pr,143Ce,143Nd,143Pm,143Pr,144Ce,144Nd,144Pm,144Sm,145Nd,145Pm,145Sm,146Nd,146Pm,146Sm,147Nd,147Pm,147Sm,148Nd,148Pm,148Sm,149Nd,149Pm,149Sm,14N,150Nd,150Sm,151Eu,151Pm,151Sm,152Eu,152Gd,152Sm,153Eu,153Gd,153Sm,154Dy,154Eu,154Gd,154Sm,155Dy,155Eu,155Gd,156Dy,156Eu,156Gd,157Dy,157Eu,157Gd,158Dy,158Gd,158Tb,159Dy,159Gd,159Tb,15N,160Dy,160Gd,160Tb,161Dy,161Tb,162Dy,162Er,163Dy,163Er,164Dy,164Er,165Er,165Ho,166Er,166Ho,167Er,168Er,168Tm,168Yb,169Tm,169Yb,16O,170Er,170Tm,170Yb,171Tm,171Yb,172Yb,173Yb,174Hf,174Yb,175Hf,175Lu,175Yb,176Hf,176Lu,176Yb,177Hf,178Hf,179Hf,17O,180Hf,180Ta,180W,181Hf,181Ta,181W,182Hf,182Ta,182W,183W,184Os,184W,185Os,185Re,185W,186Os,186Re,186W,187Os,187Re,188Os,189Os,18O,190Os,190Pt,191Ir,191Os,191Pt,192Ir,192Os,192Pt,193Ir,193Pt,194Pt,195Pt,196Hg,196Pt,197Au,197Hg,197Pt,198Hg,198Pt,199Hg,19F,1H,200Hg,201Hg,202Hg,203Hg,203Tl,204Hg,204Pb,204Tl,205Pb,205Tl,206Pb,207Pb,208Pb,208Po,209Bi,209Pb,209Po,20Ne,210Bi,210Pb,210Po,21Ne,223Ra,224Ra,225Ac,225Ra,226Ac,226Ra,227Ac,227Th,228Th,229Pa,229Th,22Na,22Ne,230Pa,230Th,230U,231Pa,231Th,231U,232Pa,232Th,232U,233Pa,233Th,233U,234Np,234Th,234U,235Np,235U,236Np,236Pu,236U,237Np,237Pu,237U,238Np,238Pu,238U,239Np,239Pu,239U,23Na,240Am,240Cm,240Pu,240U,241Am,241Cm,241Pu,241U,242Am,242Cm,242Pu,243Am,243Cm,243Pu,244Am,244Cm,244Pu,245Bk,245Cm,245Pu,246Bk,246Cf,246Cm,246Pu,247Bk,247Cf,247Cm,248Bk,248Cf,248Cm,249Bk,249Cf,249Cm,24Mg,250Bk,250Cf,250Cm,251Cf,251Es,252Cf,252Es,253Cf,253Es,254Cf,254Es,255Es,255Fm,25Mg,26Al,26Mg,27Al,28Si,29Si,2H,30Si,31P,31Si,32S,32Si,33S,34S,35Cl,35S,36Ar,36Cl,36S,37Ar,37Cl,38Ar,39Ar,39K,3He,40Ar,40Ca,40K,41Ar,41Ca,41K,42Ca,43Ca,44Ca,45Ca,45Sc,46Ca,46Ti,47Ca,47Ti,48Ca,48Ti,49Ti,49V,50Cr,50Ti,50V,51Cr,51V,52Cr,53Cr,54Cr,54Fe,54Mn,55Fe,55Mn,56Fe,57Fe,58Co,58Fe,58Ni,59Co,59Ni,60Ni,61Ni,62Ni,63Cu,63Ni,64Cu,64Ni,64Zn,65Cu,65Zn,66Zn,67Zn,68Zn,69Ga,69Zn,6Li,70Ga,70Ge,70Zn,71Ga,71Ge,72Ge,73As,73Ge,74As,74Ge,74Se,75As,75Ge,75Se,76Ge,76Se,77Se,78Kr,78Se,79Br,79Kr,79Se,7Li,80Br,80Kr,80Se,81Br,81Kr,81Se,82Kr,82Se,83Kr,84Kr,84Sr,85Kr,85Rb,85Sr,86Kr,86Rb,86Sr,87Rb,87Sr,88Sr,89Sr,89Y,90Sr,90Y,90Zr,91Y,91Zr,92Mo,92Zr,93Mo,93Nb,93Zr,94Mo,94Nb,94Zr,95Mo,95Nb,95Zr,96Mo,96Ru,96Zr,97Mo,97Ru,98Mo,98Ru,98Tc,99Mo,99Ru,99Tc,9Be}",
+   "reactions": "{\"(N,X)\"}",
+   "doi": "10.1016/j.nds.2026.04.001",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026NO04"
+  },
+  {
+   "key_number": "2026HA17",
+   "title": "Beta-delayed gamma spectra compilation and analysis following the thermal-neutron induced fission of $^{235}$U, $^{239,241}$Pu",
+   "authors": "Z.Harris; B.Hill; S.Kim; A.Mattera; E.A.McCutchan; O.Palaguachi; M.Seeley; A.A.Sonzogni",
+   "year": 2026,
+   "reference": "Nucl.Data Sheets 210, 225 (2026)",
+   "nuclides": "{100Nb,102Nb,106Tc,132Sb,133Sb,136I,139Xe,143Ba,144Ba,235U,239Pu,241Pu,86Br,88Br,90Kr,91Rb,94Sr,96Y,97Y,98Y,99Nb,99Zr}",
+   "reactions": "{\"(N,F)\"}",
+   "doi": "10.1016/j.nds.2026.04.002",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026HA17"
+  },
+  {
+   "key_number": "2025MA30",
+   "title": "Isomeric yield ratios of fission products: A missing piece in reactor antineutrino summation calculations",
+   "authors": "A.Mattera; A.A.Sonzogni; E.A.McCutchan; C.J.Sears; C.Billings",
+   "year": 2025,
+   "reference": "Phys.Rev. C 111, L061601 (2025)",
+   "nuclides": "{235U,238U,239Pu,241Pu,96Y,98Y}",
+   "reactions": "{\"(N,F)\"}",
+   "doi": "10.1103/xrgf-6f3h",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2025MA30"
+  },
+  {
+   "key_number": "2023WO01",
+   "title": "Complete $\\beta $-decay patterns of $^{142}$Cs, $^{142}$Ba, and $^{142}$La determined using total absorption spectroscopy",
+   "authors": "M.Wolinska-Cichocka; B.C.Rasco; K.P.Rykaczewski; N.T.Brewer; A.Fijalkowska; M.Karny; R.K.Grzywacz; K.C.Goetz; C.J.Gross; D.W.Stracener; E.F.Zganjar; J.C.Batchelder; J.C.Blackmon; S.Go; B.Heffron; J.Johnson; T.T.King; J.T.Matta; K.Miernik; M.Madurga; E.A.McCutchan; D.Miller; C.D.Nesaraja; S.V.Paulauskas; M.M.Rajabali; S.Taylor; A.A.Sonzogni; E.H.Wang; J.A.Winger; Y.Xiao; C.J.Zachary",
+   "year": 2023,
+   "reference": "Phys.Rev. C 107, 034303 (2023)",
+   "nuclides": "{141Ba,142Ba,142Ce,142Cs,142La}",
+   "reactions": null,
+   "doi": "10.1103/PhysRevC.107.034303",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2023WO01"
+  }
+ ]
+}
+(exit 0)

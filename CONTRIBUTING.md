@@ -28,6 +28,9 @@ Skills are organized by domain in the `skills/` directory:
 - **Plasma Simulation (2):** `skills/plasma-sim-skills/` for GS2 and Gkeyll
 - **AmSC (6):** `skills/amsc-skills/` for data movement, the Python SDK,
   Globus Compute, the i2 LLM API, the IRI API, and skill discovery
+- **Nuclear Data (3):** `skills/nuclear-data-skills/` for evaluated cross sections with
+  EXFOR measurements, nuclear structure and decay, and the NSR literature, through
+  NSRgpt's public data API
 
 Create your skill directory in the appropriate category, or start a new category if needed.
 

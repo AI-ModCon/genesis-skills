@@ -224,6 +224,20 @@ class RepoPolicyValidatorTests(unittest.TestCase):
             self.assertIn("Kyle Felker", names)
             self.assertIn("Ada Lovelace", names)
 
+    def test_contributor_list_includes_nuclear_data_contributors(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            _write_valid_fixture(root)
+            write_text(
+                root / "skills" / "nuclear-data-skills" / "ATTRIBUTION.md",
+                "# Attribution: nuclear-data-skills\n\n**Contributors:** Ada Lovelace, Grace Hopper\n",
+            )
+
+            names = build_readme_contributor_names(root)
+
+            self.assertIn("Ada Lovelace", names)
+            self.assertIn("Grace Hopper", names)
+
     def test_validator_accepts_a_minimal_consistent_fixture(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)

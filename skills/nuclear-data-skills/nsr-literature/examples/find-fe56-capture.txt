@@ -1,0 +1,70 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/nsr_literature.py find --nuclide Fe-56 --reaction n,g --limit 5
+
+{
+ "source": "Nuclear Science References (NSR), National Nuclear Data Center, database of 2026-10-15",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/nsr?nuclide=Fe-56&reaction=n%2Cg&page=1&limit=5"
+ ],
+ "match": "exact, newest first",
+ "total": 209,
+ "page": 1,
+ "limit": 5,
+ "papers": [
+  {
+   "key_number": "2026GO09",
+   "title": "Radiative strength functions from the energy-localized Brink-Axel hypothesis",
+   "authors": "O.C.Gorton; K.Kravvaris; J.E.Escher; C.W.Johnson",
+   "year": 2026,
+   "reference": "Phys.Rev. C 113, 044327 (2026)",
+   "nuclides": "{24Mg,25Mg,56Fe,57Fe}",
+   "reactions": "{\"(N,G)\",\"(N,X)\"}",
+   "doi": "10.1103/kg6r-t5d1",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026GO09"
+  },
+  {
+   "key_number": "2025TI06",
+   "title": "Benchmark Experiments Using Neutrons Produced by 21.5 MeV Proton Irradiation of a \"Thick\" Beryllium Target",
+   "authors": "Yu.E.Titarenko; A.A.Arkhipov; S.A.Balyuk; V.F.Batyaev; M.V.Batyaeva; V.D.Davidenko; V.M.Zhivun; Ya.O.Zaritskiy; A.A.Kovalishin; M.V.Kotelniy; A.S.Kirsanov; T.V.Kulevoy; I.V.Mednikov; B.A.Novikov; A.V.Orlov; K.V.Pavlov; V.S.Stolbunov; A.Yu.Titarenko; R.S.Tikhonov; M.N.Shlenskii; N.A.Kovalenko",
+   "year": 2025,
+   "reference": "Phys.Atomic Nuclei 88, 568 (2025)",
+   "nuclides": "{105Ag,106Cd,107Cd,108Cd,111Cd,112Ag,112Cd,113Ag,113Cd,113In,114In,115Cd,115In,116Cd,116In,117Cd,131Te,132Te,133I,133Xe,134Te,135I,135Xe,140Ba,140La,143Ce,196Au,197Au,198Au,231Th,232Th,233Th,24Mg,24Na,27Al,27Mg,45Ti,46Sc,46Ti,47Sc,47Ti,48Sc,48Ti,54Fe,54Mn,56Fe,56Mn,57Co,57Ni,58Co,58Ni,59Co,59Fe,60Co,60Ni,62Co,62Cu,63Cu,63Zn,64Cu,64Zn,65Cu,65Ni,65Zn,66Cu,85Kr,88Sr,89Zr,90Y,90Zr,91Sr,91Y,91Zr,92Nb,93Nb,96Zr,97Zr,99Mo}",
+   "reactions": "{\"(N,2N)\",\"(N,A)\",\"(N,F)\",\"(N,G)\",\"(N,N')\",\"(N,NP)\",\"(N,P)\"}",
+   "doi": "10.1134/S1063778825601003",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2025TI06"
+  },
+  {
+   "key_number": "2025PR03",
+   "title": "Tables of neutron thermal cross sections, Westcott factors, resonance integrals, Maxwellian averaged cross sections, astrophysical reaction rates, and r-process abundances calculated from the ENDF/B-VIII.1, JEFF-3.3, JENDL-5.0, BROND-3.1, and CENDL-3.2 evaluated data libraries",
+   "authors": "B.Pritychenko",
+   "year": 2025,
+   "reference": "At.Data Nucl.Data Tables 163, 101708 (2025)",
+   "nuclides": "{100Mo,100Pd,100Rh,100Ru,100Tc,101Mo,101Pd,101Rh,101Ru,102Pd,102Rh,102Ru,103Pd,103Rh,103Ru,104Pd,104Rh,104Ru,105Ag,105Pd,105Rh,105Ru,106Ag,106Cd,106Pd,106Rh,106Ru,107Ag,107Cd,107Pd,107Ru,108Ag,108Cd,108Pd,109Ag,109Cd,109Pd,10B,10Be,110Ag,110Cd,110Pd,111Ag,111Cd,111In,111Pd,112Ag,112Cd,112In,112Pd,112Sn,113Ag,113Cd,113In,113Pd,113Sn,114Ag,114Cd,114In,114Sn,115Ag,115Cd,115In,115Sn,116Ag,116Cd,116In,116Sn,117Ag,117Cd,117Sn,118Ag,118Sn,118Te,119Ag,119Sb,119Sn,119Te,11B,11Be,11C,120Sb,120Sn,120Te,121Sb,121Sn,121Te,122Sb,122Sn,122Te,122Xe,123I,123Sb,123Sn,123Te,123Xe,124I,124Sb,124Sn,124Te,124Xe,125I,125Sb,125Sn,125Te,125Xe,126I,126Sb,126Sn,126Te,126Xe,127I,127Sb,127Sn,127Te,127Xe,128Ba,128I,128Sb,128Sn,128Te,128Xe,129Ba,129Cs,129I,129Sn,129Te,129Xe,12B,12C,130Ba,130Cs,130I,130Te,130Xe,131Ba,131Cs,131I,131Te,131Xe,132Ba,132Cs,132I,132Te,132Xe,133Ba,133Cs,133I,133Te,133Xe,134Ba,134Ce,134Cs,134I,134Xe,135Ba,135Ce,135Cs,135I,135La,135Xe,136Ba,136Ce,136Cs,136I,136La,136Xe,137Ba,137Ce,137Cs,137La,137Xe,138Ba,138Ce,138Cs,138La,139Ba,139Ce,139La,13C,140Ba,140Ce,140La,140Nd,141Ba,141Ce,141La,141Nd,141Pr,142Ce,142La,142Nd,142Pr,143Ce,143Nd,143Pm,143Pr,144Ce,144Nd,144Pm,144Pr,144Sm,145Ce,145Eu,145Nd,145Pm,145Sm,146Eu,146Gd,146Nd,146Pm,146Sm,147Eu,147Gd,147Nd,147Pm,147Sm,148Eu,148Gd,148Nd,148Pm,148Sm,149Eu,149Gd,149Nd,149Pm,149Sm,14C,14N,150Eu,150Gd,150Nd,150Pm,150Sm,151Eu,151Gd,151Nd,151Pm,151Sm,151Tb,152Eu,152Gd,152Pm,152Sm,152Tb,153Eu,153Gd,153Sm,153Tb,154Dy,154Eu,154Gd,154Sm,154Tb,155Dy,155Eu,155Gd,155Sm,155Tb,156Dy,156Eu,156Gd,156Tb,157Dy,157Eu,157Gd,157Tb,158Dy,158Eu,158Gd,158Tb,159Dy,159Gd,159Tb,15C,15N,160Dy,160Gd,160Tb,161Dy,161Er,161Gd,161Ho,161Tb,162Dy,162Er,162Gd,162Ho,162Tb,163Dy,163Er,163Ho,164Dy,164Er,164Ho,165Dy,165Er,165Ho,165Tm,166Dy,166Er,166Ho,166Tm,166Yb,167Dy,167Er,167Ho,167Tm,167Yb,168Er,168Tm,168Yb,169Er,169Lu,169Tm,169Yb,16N,16O,170Er,170Hf,170Lu,170Tm,170Yb,171Er,171Hf,171Lu,171Tm,171Yb,172Er,172Hf,172Lu,172Tm,172Yb,173Er,173Hf,173Lu,173Tm,173Yb,174Hf,174Lu,174Yb,175Hf,175Lu,175Yb,176Hf,176Lu,176Yb,177Hf,177Lu,177Ta,177Yb,178Hf,178Lu,178Ta,178W,179Hf,179Ta,179W,17O,180Hf,180Ta,180W,181Hf,181Re,181Ta,181W,182Hf,182Os,182Re,182Ta,182W,183Hf,183Os,183Re,183Ta,183W,184Os,184Re,184Ta,184W,185Ir,185Os,185Re,185W,186Ir,186Os,186Re,186W,187Ir,187Os,187Re,187W,188Ir,188Os,188Pt,188Re,188W,189Ir,189Os,189Pt,189Re,189W,18O,190Ir,190Os,190Pt,190Re,191Ir,191Os,191Pt,191Re,192Ir,192Os,192Pt,193Au,193Hg,193Ir,193Os,193Pt,194Au,194Hg,194Ir,194Os,194Pt,195Au,195Hg,195Ir,195Os,195Pt,196Au,196Hg,196Ir,196Pt,197Au,197Hg,197Ir,197Pt,198Au,198Hg,198Pt,199Au,199Hg,199Pt,19F,19O,1H,200Au,200Hg,200Pb,200Pt,201Au,201Hg,201Pb,201Pt,201Tl,202Hg,202Pb,202Pt,202Tl,203Bi,203Hg,203Pb,203Pt,203Tl,204Bi,204Hg,204Pb,204Tl,205Bi,205Hg,205Pb,205Tl,206Bi,206Pb,206Po,206Tl,207Bi,207Pb,207Po,208Bi,208Pb,208Po,209Bi,209Pb,209Po,20F,20Ne,210Bi,210Pb,210Po,211Bi,211Pb,211Po,211Rn,212Rn,21Ne,222Rn,223Ra,223Rn,224Ra,225Ac,225Ra,226Ac,226Ra,227Ac,227Ra,227Th,228Ac,228Pa,228Ra,228Th,229Pa,229Ra,229Th,22Ne,230Pa,230Th,230U,231Pa,231Th,231U,232Pa,232Th,232U,233Pa,233Th,233U,234Np,234Pa,234Th,234U,235Np,235Th,235U,236Np,236Pu,236U,237Np,237Pu,237U,238Np,238Pu,238U,239Np,239Pu,239U,23Na,23Ne,240Am,240Cm,240Np,240Pu,240U,241Am,241Cm,241Pu,241U,242Am,242Cm,242Pu,242U,243Am,243Cm,243Pu,244Am,244Cm,244Pu,245Am,245Bk,245Cm,245Pu,246Bk,246Cf,246Cm,246Pu,247Bk,247Cf,247Cm,247Pu,248Bk,248Cf,248Cm,248Pu,249Bk,249Cf,249Cm,24Mg,24Na,250Bk,250Cf,250Cm,251Bk,251Cf,251Cm,251Es,252Cf,252Es,252Fm,253Cf,253Es,253Fm,254Cf,254Es,254Fm,255Cf,255Es,255Fm,256Es,256Fm,257Fm,258Fm,25Mg,25Na,26Al,26Mg,27Al,27Mg,28Al,28Mg,28Si,29Mg,29Si,2H,30Si,31P,31Si,32P,32Si,33P,33Si,34Cl,34P,34Si,35Cl,35Si,36Ar,36Cl,36Si,37Ar,37Cl,37Si,38Ar,38Cl,39Ar,39K,3H,3He,40Ar,40Ca,40K,41Ar,41Ca,41K,42Ar,42Ca,42K,43Ar,43Ca,43K,44Ca,44K,44Sc,44Ti,45Ca,45Sc,45Ti,46Ca,46Sc,46Ti,47Ca,47Sc,47Ti,48Ca,48Cr,48Sc,48Ti,48V,49Ca,49Cr,49Sc,49Ti,49V,4H,4He,50Cr,50Ti,50V,51Cr,51Ti,51V,52Cr,52Mn,52V,53Cr,53Mn,54Cr,54Fe,54Mn,55Co,55Cr,55Fe,55Mn,56Co,56Fe,56Mn,56Ni,57Co,57Fe,57Ni,58Co,58Fe,58Ni,59Co,59Fe,59Ni,5He,60Co,60Fe,60Ni,61Co,61Fe,61Ni,62Co,62Ni,62Zn,63Co,63Cu,63Ni,63Zn,64Cu,64Ni,64Zn,65Cu,65Ni,65Zn,66Cu,66Ni,66Zn,67Cu,67Ga,67Ni,67Zn,68Cu,68Ga,68Ge,68Zn,69Ga,69Ge,69Zn,6Li,70Ga,70Ge,70Zn,71As,71Ga,71Ge,71Zn,72As,72Ga,72Ge,72Se,72Zn,73As,73Ga,73Ge,73Se,73Zn,74As,74Ge,74Se,75As,75Ge,75Se,76As,76Br,76Ge,76Kr,76Se,77As,77Br,77Ge,77Kr,77Se,78As,78Br,78Ge,78Kr,78Se,79As,79Br,79Ge,79Kr,79Se,7Be,7Li,80As,80Br,80Kr,80Se,81Br,81Kr,81Se,82Br,82Kr,82Se,82Sr,83Br,83Kr,83Rb,83Se,83Sr,84Kr,84Rb,84Sr,85Kr,85Rb,85Sr,86Kr,86Rb,86Sr,86Y,86Zr,87Kr,87Rb,87Sr,87Y,87Zr,88Kr,88Rb,88Sr,88Y,88Zr,89Kr,89Rb,89Sr,89Y,89Zr,8Be,8Li,90Nb,90Sr,90Y,90Zr,91Nb,91Sr,91Y,91Zr,92Mo,92Nb,92Y,92Zr,93Mo,93Nb,93Zr,94Mo,94Nb,94Zr,95Mo,95Nb,95Tc,95Zr,96Mo,96Nb,96Ru,96Tc,96Zr,97Mo,97Nb,97Ru,97Tc,97Zr,98Mo,98Ru,98Tc,98Zr,99Mo,99Rh,99Ru,99Tc,9Be,Ag,C,Ca,Cd,Cl,Cu,Ge,Hg,K,Sn,Tl,V}",
+   "reactions": "{\"(N,F)\",\"(N,G)\",\"(N,N)\"}",
+   "doi": "10.1016/j.adt.2025.101708",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2025PR03"
+  },
+  {
+   "key_number": "2025KO06",
+   "title": "Low-energy upbend in the photon strength function of $^{57}$Fe",
+   "authors": "J.Kopecky; I.Tomandl",
+   "year": 2025,
+   "reference": "Phys.Rev. C 111, 044606 (2025)",
+   "nuclides": "{56Fe,57Fe}",
+   "reactions": "{\"(N,G)\"}",
+   "doi": "10.1103/PhysRevC.111.044606",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2025KO06"
+  },
+  {
+   "key_number": "2024KOZZ",
+   "title": "Revisiting the Upbend in the (n $\\gamma $)  Photon Strength Function Data of $^{57}$Fe",
+   "authors": "J.Kopecky; I.Tomandl",
+   "year": 2024,
+   "reference": "INDC(NDS)-0903 (2024)",
+   "nuclides": "{56Fe,57Fe}",
+   "reactions": "{\"(N,G)\"}",
+   "doi": "10.61092/iaea.6t0c-exk2",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2024KOZZ"
+  }
+ ]
+}
+(exit 0)

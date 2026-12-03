@@ -1,0 +1,237 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/structure_decay.py levels --nuclide Co-60 --max 20
+
+{
+ "nuclide": "60Co",
+ "source": "ENSDF 2026-11-05, adopted levels",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/nuclide/Co-60/levels?page=1"
+ ],
+ "page": "https://nsr.nysgpt.com/datasets/ensdf?nucid=60CO",
+ "total": 286,
+ "api_page": 1,
+ "pages": 1,
+ "shown": "20 of 286 on this page",
+ "levels": [
+  {
+   "level_seq": 1,
+   "energy_kev": 0.0,
+   "energy_unc": null,
+   "energy_text": "0.0",
+   "jpi": "5+",
+   "half_life_s": 166344192.0,
+   "half_life_text": "1925.28 D 14",
+   "decay_modes_text": "%B-=100",
+   "flag": null
+  },
+  {
+   "level_seq": 2,
+   "energy_kev": 58.59,
+   "energy_unc": 0.01,
+   "energy_text": "58.59",
+   "jpi": "2+",
+   "half_life_s": 628.02,
+   "half_life_text": "10.467 M 6",
+   "decay_modes_text": "%IT=99.75 3; %B-=0.25 3 (1963Sc14)",
+   "flag": null
+  },
+  {
+   "level_seq": 3,
+   "energy_kev": 277.2,
+   "energy_unc": 0.02,
+   "energy_text": "277.20",
+   "jpi": "4+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 4,
+   "energy_kev": 288.4,
+   "energy_unc": 0.02,
+   "energy_text": "288.40",
+   "jpi": "3+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 5,
+   "energy_kev": 435.71,
+   "energy_unc": 0.04,
+   "energy_text": "435.71",
+   "jpi": "5+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 6,
+   "energy_kev": 506.2,
+   "energy_unc": 0.03,
+   "energy_text": "506.20",
+   "jpi": "3+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 7,
+   "energy_kev": 542.82,
+   "energy_unc": 0.02,
+   "energy_text": "542.82",
+   "jpi": "2+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 8,
+   "energy_kev": 614.55,
+   "energy_unc": 0.02,
+   "energy_text": "614.55",
+   "jpi": "3+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 9,
+   "energy_kev": 738.8,
+   "energy_unc": 0.02,
+   "energy_text": "738.80",
+   "jpi": "1+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 10,
+   "energy_kev": 785.71,
+   "energy_unc": 0.01,
+   "energy_text": "785.71",
+   "jpi": "4+",
+   "half_life_s": 3.2e-12,
+   "half_life_text": "3.2 PS LT",
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 11,
+   "energy_kev": 940.0,
+   "energy_unc": 30.0,
+   "energy_text": "940",
+   "jpi": null,
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 12,
+   "energy_kev": 1003.91,
+   "energy_unc": 0.02,
+   "energy_text": "1003.91",
+   "jpi": "(3,4)",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 13,
+   "energy_kev": 1005.8,
+   "energy_unc": 0.02,
+   "energy_text": "1005.80",
+   "jpi": "4",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 14,
+   "energy_kev": 1131.98,
+   "energy_unc": 0.19,
+   "energy_text": "1131.98",
+   "jpi": null,
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 15,
+   "energy_kev": 1150.7,
+   "energy_unc": 0.05,
+   "energy_text": "1150.70",
+   "jpi": "(2+,3+)",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 16,
+   "energy_kev": 1207.83,
+   "energy_unc": 0.03,
+   "energy_text": "1207.83",
+   "jpi": "5+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 17,
+   "energy_kev": 1216.45,
+   "energy_unc": 0.18,
+   "energy_text": "1216.45",
+   "jpi": "6+",
+   "half_life_s": 2.8e-13,
+   "half_life_text": "0.28 PS +21-14",
+   "decay_modes_text": null,
+   "flag": "I"
+  },
+  {
+   "level_seq": 18,
+   "energy_kev": 1216.85,
+   "energy_unc": 0.03,
+   "energy_text": "1216.85",
+   "jpi": "4",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 19,
+   "energy_kev": 1341.86,
+   "energy_unc": 0.03,
+   "energy_text": "1341.86",
+   "jpi": "3+",
+   "half_life_s": null,
+   "half_life_text": null,
+   "decay_modes_text": null,
+   "flag": null
+  },
+  {
+   "level_seq": 20,
+   "energy_kev": 1379.74,
+   "energy_unc": 0.06,
+   "energy_text": "1379.74",
+   "jpi": "6+",
+   "half_life_s": 6.999999999999999e-13,
+   "half_life_text": "0.7 PS 3",
+   "decay_modes_text": null,
+   "flag": "I"
+  }
+ ]
+}
+(exit 0)

@@ -1,0 +1,22 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/nsr_literature.py record --key 2011JA06
+
+{
+ "source": "Nuclear Science References (NSR), National Nuclear Data Center, database of 2026-10-15",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/nsr/2011JA06"
+ ],
+ "page": "https://nsr.nysgpt.com/datasets/nsr/2011JA06",
+ "key_number": "2011JA06",
+ "year": 2011,
+ "reference": "Phys.Rev. C 83, 054306 (2011)",
+ "authors": "G.R.Jansen; M.Hjorth-Jensen; G.Hagen; T.Papenbrock",
+ "title": "Toward open-shell nuclei with coupled-cluster theory",
+ "doi": "10.1103/PhysRevC.83.054306",
+ "keywords": "NUCLEAR STRUCTURE 3,4,5,6He; calculated ground-state energies, first 2+ state energy in 6He, expectation value of total angular Momentum. Method based on equation-of-motion coupled-cluster theory.",
+ "nuclides": "{3He,4He,5He,6He}",
+ "reactions": null,
+ "exfor_keys": null,
+ "reference_type": "JOURNAL",
+ "entry_date": "2011-05-13"
+}
+(exit 0)

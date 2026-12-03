@@ -74,6 +74,17 @@ Known subtrees with separate licensing at the time of this writing:
                                     descendants. See
                                     skills/multi-agent-systems/ATTRIBUTION.md.
 
+  skills/nuclear-data-skills/       Contributed by Brendan Stanton under the
+                                    repository's BSD 2-Clause License. The
+                                    skills call NSRgpt's public data API; the
+                                    examples/ and references/ files hold
+                                    excerpts of the data it returned, which
+                                    keep their sources' terms (EXFOR: CC BY
+                                    4.0 or the IAEA Terms of Use; ICRP 107:
+                                    educational, research and not-for-profit
+                                    use). See
+                                    skills/nuclear-data-skills/ATTRIBUTION.md.
+
   skills/plasma-sim-skills/         Maintained as part of the ModCon Base CAF
                                     family. This subtree includes an
                                     Apache-2.0 LICENSE at

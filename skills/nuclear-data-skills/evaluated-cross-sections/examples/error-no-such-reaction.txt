@@ -1,0 +1,8 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/cross_sections.py curve --nuclide U-235 --mt 999
+
+{
+ "error": "no MF3 MT 999 for U-235 in B-VIII.1 neutrons",
+ "status": 404,
+ "api_call": "https://nsr.nysgpt.com/api/v1/endf/xs?name=U-235&mt=999&release=B-VIII.1&sub=neutrons"
+}
+(exit 2)

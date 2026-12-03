@@ -1,0 +1,379 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/cross_sections.py measured --nuclide Fe-56 --reaction N,G --emin 1e3 --emax 1e5 --max-points 30
+
+{
+ "target": "Fe-56",
+ "reaction": "N,G",
+ "quantity": "SIG",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/exfor/points?target=Fe-56&reaction=N%2CG&quantity=SIG&emin=1000.0&emax=100000.0&limit=2000"
+ ],
+ "source": "C5 2023-08-28, else J4 2026-10-28 converted with the EXFOR dictionary's unit factors",
+ "total_points": 842,
+ "truncated": false,
+ "datasets": [
+  {
+   "dataset_id": "11575010",
+   "subentry": "11575010",
+   "entry": "11575",
+   "author": "R.L.Macklin",
+   "year": 1964,
+   "institute": "1USAORL",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 33,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/11575"
+  },
+  {
+   "dataset_id": "20370006",
+   "subentry": "20370006",
+   "entry": "20370",
+   "author": "A.Ernst",
+   "year": 1970,
+   "institute": "2GERKFK",
+   "reaction": "N,G",
+   "quantity": ",SIG,,TTA",
+   "units": "B",
+   "n": 464,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/20370"
+  },
+  {
+   "dataset_id": "20370007",
+   "subentry": "20370007",
+   "entry": "20370",
+   "author": "A.Ernst",
+   "year": 1970,
+   "institute": "2GERKFK",
+   "reaction": "N,G",
+   "quantity": ",SIG,,TTA",
+   "units": "B",
+   "n": 295,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/20370"
+  },
+  {
+   "dataset_id": "20374027",
+   "subentry": "20374027",
+   "entry": "20374",
+   "author": "H.Beer",
+   "year": 1975,
+   "institute": "2GERKFK",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 15,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/20374"
+  },
+  {
+   "dataset_id": "23103002",
+   "subentry": "23103002",
+   "entry": "23103",
+   "author": "T.Wang",
+   "year": 2010,
+   "institute": "2JPNTIT",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 5,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/23103"
+  },
+  {
+   "dataset_id": "23103004",
+   "subentry": "23103004",
+   "entry": "23103",
+   "author": "T.Wang",
+   "year": 2010,
+   "institute": "2JPNTIT",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 1,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/23103"
+  },
+  {
+   "dataset_id": "30355003",
+   "subentry": "30355003",
+   "entry": "30355",
+   "author": "B.J.Allen",
+   "year": 1976,
+   "institute": "3AULAUA",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 12,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/30355"
+  },
+  {
+   "dataset_id": "30355004",
+   "subentry": "30355004",
+   "entry": "30355",
+   "author": "B.J.Allen",
+   "year": 1976,
+   "institute": "3AULAUA",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 1,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/30355"
+  },
+  {
+   "dataset_id": "40544002",
+   "subentry": "40544002",
+   "entry": "40544",
+   "author": "O.A.Shcherbakov",
+   "year": 1977,
+   "institute": "4RUSFEI",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 14,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/40544"
+  },
+  {
+   "dataset_id": "V0102077",
+   "subentry": "V0102077",
+   "entry": "V0102",
+   "author": "Z.Y.Bao",
+   "year": 2000,
+   "institute": "2GERKFK",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 1,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/V0102"
+  },
+  {
+   "dataset_id": "V1001204",
+   "subentry": "V1001204",
+   "entry": "V1001",
+   "author": "S.F.Mughabghab",
+   "year": 2006,
+   "institute": "1USABNL",
+   "reaction": "N,G",
+   "quantity": ",SIG",
+   "units": "B",
+   "n": 1,
+   "page": "https://nsr.nysgpt.com/datasets/exfor/V1001"
+  }
+ ],
+ "points_shown": "30 of 842 (evenly spaced; --max-points 0 prints all)",
+ "points": [
+  [
+   "11575010",
+   14200.0,
+   null,
+   0.0192,
+   0.0042
+  ],
+  [
+   "11575010",
+   52000.0,
+   null,
+   0.0168,
+   0.0013
+  ],
+  [
+   "20370006",
+   6630.0,
+   null,
+   0.060656,
+   0.09595779
+  ],
+  [
+   "20370006",
+   7600.0,
+   null,
+   0.001465,
+   0.06275181
+  ],
+  [
+   "20370006",
+   8790.0,
+   null,
+   -0.000256,
+   0.0
+  ],
+  [
+   "20370006",
+   10260.0,
+   null,
+   0.015361,
+   0.02637484
+  ],
+  [
+   "20370006",
+   11660.0,
+   null,
+   0.0012889,
+   0.02586964
+  ],
+  [
+   "20370006",
+   12730.0,
+   null,
+   -0.023754,
+   0.02247428
+  ],
+  [
+   "20370006",
+   13960.0,
+   null,
+   0.0094173,
+   0.01657081
+  ],
+  [
+   "20370006",
+   15370.0,
+   null,
+   -0.004164,
+   0.01286113
+  ],
+  [
+   "20370006",
+   17010.0,
+   null,
+   -0.00090647,
+   0.0096691
+  ],
+  [
+   "20370006",
+   18930.0,
+   null,
+   -0.0011005,
+   0.00740815
+  ],
+  [
+   "20370006",
+   21190.0,
+   null,
+   0.0076028,
+   0.00576871
+  ],
+  [
+   "20370006",
+   23890.0,
+   null,
+   0.0085348,
+   0.00416608
+  ],
+  [
+   "20370006",
+   27150.0,
+   null,
+   0.05641336,
+   0.0063107
+  ],
+  [
+   "20370006",
+   31120.0,
+   null,
+   0.0082121,
+   0.0024287
+  ],
+  [
+   "20370006",
+   36020.0,
+   null,
+   0.0095072,
+   0.0020558
+  ],
+  [
+   "20370006",
+   42200.0,
+   null,
+   0.0011114,
+   0.00151946
+  ],
+  [
+   "20370007",
+   21050.0,
+   null,
+   0.0097302,
+   0.00848316
+  ],
+  [
+   "20370007",
+   23720.0,
+   null,
+   0.00555868,
+   0.00646898
+  ],
+  [
+   "20370007",
+   26930.0,
+   null,
+   0.05898815,
+   0.0072253
+  ],
+  [
+   "20370007",
+   30850.0,
+   null,
+   0.0067331,
+   0.003366
+  ],
+  [
+   "20370007",
+   35710.0,
+   null,
+   0.0045297,
+   0.00269367
+  ],
+  [
+   "20370007",
+   41790.0,
+   null,
+   0.0070843,
+   0.0022311
+  ],
+  [
+   "20370007",
+   49600.0,
+   null,
+   0.00086197,
+   0.0017394
+  ],
+  [
+   "20370007",
+   59830.0,
+   null,
+   0.01793557,
+   0.0020833
+  ],
+  [
+   "20370007",
+   73540.0,
+   null,
+   0.02431269,
+   0.0024499
+  ],
+  [
+   "20370007",
+   92590.0,
+   null,
+   0.0277927,
+   0.0026402
+  ],
+  [
+   "23103004",
+   30000.0,
+   null,
+   0.01222,
+   0.00206
+  ],
+  [
+   "V1001204",
+   30000.0,
+   null,
+   0.0151,
+   0.0013
+  ]
+ ],
+ "points_columns": [
+  "dataset_id",
+  "e_ev",
+  "de_ev",
+  "value, in the unit that dataset's `units` names (B is barns)",
+  "uncertainty, in the same unit"
+ ]
+}
+(exit 0)

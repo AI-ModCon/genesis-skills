@@ -1,0 +1,131 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/structure_decay.py datasets --nuclide Co-60
+
+{
+ "nucid": "60CO",
+ "source": "ENSDF as of 2026-11-05",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/dataset/ensdf?nucid=60CO"
+ ],
+ "total": 13,
+ "page": "https://nsr.nysgpt.com/datasets/ensdf?nucid=60CO",
+ "datasets": [
+  {
+   "id": "60CO:ADOPTED LEVELS, GAMMAS",
+   "type": "adopted",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 286,
+   "gammas": 233,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3AADOPTED%20LEVELS%2C%20GAMMAS"
+  },
+  {
+   "id": "60CO:60FE B- DECAY",
+   "type": "decay",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 2,
+   "gammas": 1,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A60FE%20B-%20DECAY"
+  },
+  {
+   "id": "60CO:60CO IT DECAY",
+   "type": "decay",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 2,
+   "gammas": 1,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A60CO%20IT%20DECAY"
+  },
+  {
+   "id": "60CO:48CA(15N,3NG)",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 22,
+   "gammas": 29,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A48CA%2815N%2C3NG%29"
+  },
+  {
+   "id": "60CO:57FE(A,P)",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 11,
+   "gammas": 0,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A57FE%28A%2CP%29"
+  },
+  {
+   "id": "60CO:57FE(A,PG)",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 13,
+   "gammas": 19,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A57FE%28A%2CPG%29"
+  },
+  {
+   "id": "60CO:58FE(3HE,P)",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 33,
+   "gammas": 0,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A58FE%283HE%2CP%29"
+  },
+  {
+   "id": "60CO:59CO(N,G), (POL N,G) E=TH",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 146,
+   "gammas": 351,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A59CO%28N%2CG%29%2C%20%28POL%20N%2CG%29%20E%3DTH"
+  },
+  {
+   "id": "60CO:59CO(N,G) E=24 KEV",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 99,
+   "gammas": 106,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A59CO%28N%2CG%29%20E%3D24%20KEV"
+  },
+  {
+   "id": "60CO:59CO(D,P)",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 233,
+   "gammas": 0,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A59CO%28D%2CP%29"
+  },
+  {
+   "id": "60CO:61NI(D,3HE)",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 9,
+   "gammas": 0,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A61NI%28D%2C3HE%29"
+  },
+  {
+   "id": "60CO:62NI(D,A), (POL D,A)",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 45,
+   "gammas": 0,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A62NI%28D%2CA%29%2C%20%28POL%20D%2CA%29"
+  },
+  {
+   "id": "60CO:59CO(N,G) E=132 EV",
+   "type": "reaction",
+   "date_yyyymm": "201312",
+   "publication": "13NDS",
+   "levels": 0,
+   "gammas": 0,
+   "page": "https://nsr.nysgpt.com/datasets/ensdf/60CO%3A59CO%28N%2CG%29%20E%3D132%20EV"
+  }
+ ]
+}
+(exit 0)
