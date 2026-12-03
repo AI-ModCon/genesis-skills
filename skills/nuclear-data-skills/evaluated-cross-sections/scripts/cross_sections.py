@@ -172,7 +172,8 @@ def measured(a):
             "datasets": [{**d, "page": f"{SITE}/datasets/exfor/{seg(d.get('entry'))}"} for d in body.get("datasets", [])],
             "points_shown": f"{len(shown)} of {len(pts)}" + (" (evenly spaced; --max-points 0 prints all)" if len(shown) < len(pts) else ""),
             "points": [[p.get("dataset_id"), p.get("e_ev"), p.get("de_ev"), p.get("xs_b"), p.get("dxs_b")] for p in shown],
-            "points_columns": ["dataset_id", "e_ev", "de_ev", "value (dataset units)", "uncertainty"]}
+            "points_columns": ["dataset_id", "e_ev", "de_ev", "value, in the unit that dataset's `units` names (B is barns)",
+                               "uncertainty, in the same unit"]}
 
 
 def law_at(nbt, law, i):
@@ -217,11 +218,14 @@ def compare(a):
             row["page"] = material_page(s["release"], s["mat"], s.get("sublibrary"))
         exact = [x for e, x in zip(es, xs) if e == a.energy]
         bracket = next((i for i in range(len(es) - 1) if es[i] <= a.energy <= es[i + 1]), None)
+        top = (s.get("omitted") or {}).get("emax_ev")
         if exact:
             row.update(value_barn=exact[0], method="a point of the served series at this energy")
-        elif not es and s.get("omitted"):
+        elif top is not None and a.energy <= top:
             row.update(value_barn=None, method="none: the energy lies inside the resonance ranges and this release holds no "
                                                 "reconstructed curve there, only the File 3 background (see note)")
+        elif not es:
+            row.update(value_barn=None, method="none: the API served no point of this series at this energy (see note)")
         elif bracket is None:
             row.update(value_barn=None, method=f"outside the served series ({es[0]:g} to {es[-1]:g} eV)")
         else:

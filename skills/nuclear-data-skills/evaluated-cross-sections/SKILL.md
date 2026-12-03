@@ -68,7 +68,9 @@ Nuclide names: `U-235`, `235U` and `u235` all work.
 
 ## Reading the answer
 
-- Energies are in **eV**, cross sections in **barns**. EXFOR values are in the dataset's own unit (`units`; `B` is barns).
+- Energies are in **eV**, cross sections in **barns**. In `measured`, each point's value and
+  uncertainty are in the unit its dataset's `units` field names: `B` is barns, and a dataset of another quantity names
+  its own (`B*RT-EV` for a cross section times the square root of the energy). Read `units` before quoting a value in barns.
 - `reconstruction` and `release_served` name what answered. `point`: NNDC's reconstructed pointwise library for
   ENDF/B-VIII.1 and VIII.0 (`B-VIII.1-point-0K`, ...: resonances included, at 0, 293.6, 600, 900, 1200, 1500 or 1800 K with
   `--temp`). `janis`: JANIS's own reconstructed curve at 293.6 K (`temp_served`), which the API serves for most other

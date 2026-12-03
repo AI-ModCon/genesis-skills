@@ -957,8 +957,8 @@ $ NSR_API_KEY="$NSR_API_KEY" python3 scripts/cross_sections.py measured --nuclid
   "dataset_id",
   "e_ev",
   "de_ev",
-  "value (dataset units)",
-  "uncertainty"
+  "value, in the unit that dataset's `units` names (B is barns)",
+  "uncertainty, in the same unit"
  ]
 }
 (exit 0)
