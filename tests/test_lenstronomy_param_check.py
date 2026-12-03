@@ -1283,6 +1283,22 @@ class CodeCheckRegressionTests(unittest.TestCase):
                 self.assertFalse(comp["passed"])
                 self.assertIn(field, comp["unresolved"])
 
+    def test_augmented_assignment_reads_the_target_before_the_right_hand_side(self) -> None:
+        # Python reads x before it evaluates the right-hand side of x += ..., so a walrus there
+        # rebinds x without changing what is added to. The checker read x afterwards and matched
+        # theta_E, although the script renders 3.5, or -1.5, which the validator rejects.
+        line = 'kwargs_lens = [{"theta_E": 1.0,'
+        for name, code, actual in (
+            ("walrus", "t = 3.0\nt += (t := 0.5)\n", 3.5),
+            ("global inside a function", "t = 3.0\ndef bump():\n    global t\n    t += (t := 0.5)\nbump()\n", 3.5),
+            ("walrus giving an invalid theta_E", "t = -2.0\nt += (t := 0.5)\n", -1.5),
+        ):
+            with self.subTest(name):
+                comp = _compare(self._example().replace(line, code + 'kwargs_lens = [{"theta_E": t,'))
+                self.assertFalse(comp["passed"])
+                self.assertEqual(comp["diverged"],
+                                 [{"field": "kwargs_lens[0].theta_E", "expected": 1.0, "actual": actual}])
+
 class CommandLineTests(unittest.TestCase):
     def _run(self, *args: str, stdin: str | None = None) -> tuple[int, dict]:
         completed = subprocess.run(

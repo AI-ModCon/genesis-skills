@@ -1187,8 +1187,10 @@ class _Walker:
     def augmented(self, node: ast.AugAssign, state: _State) -> None:
         target = node.target
         if isinstance(target, ast.Name):
-            value = self.eval(node.value, state)
+            # Python reads x before it evaluates the right-hand side, so a walrus there rebinds x
+            # without changing the value being added to.
             current = state.symbols.get(target.id, UNRESOLVED)
+            value = self.eval(node.value, state)
             if isinstance(current, _MUTABLE):
                 # list += ..., dict |= ...: changed in place, so every name sharing it sees it.
                 self.escape(value)
