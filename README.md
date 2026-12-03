@@ -100,6 +100,7 @@ genesis-skills/
 │   ├── hpc-skills/  # aurora, frontier, pbs, perlmutter, slurm (5)
 │   ├── literature-search/SKILL.md
 │   ├── multi-agent-systems/SKILL.md
+│   ├── nuclear-data-skills/  # evaluated-cross-sections, nsr-literature, nuclear-structure-decay (3)
 │   └── plasma-sim-skills/  # gkeyll, gs2 (2)
 ├── CONTRIBUTING.md
 ├── LICENSE
@@ -156,6 +157,7 @@ Individual skills and their directories contain specific attribution details. Th
 - Reilly Raab
 - Emily Saldanha
 - Malachi Schram
+- Brendan Stanton
 - Andrew Tritt
 - Aaron Tuor
 - Rohith Varikoti

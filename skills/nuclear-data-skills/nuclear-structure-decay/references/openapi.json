@@ -1,0 +1,2690 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "NSRgpt data API",
+  "version": "2026-12-03",
+  "description": "Read-only nuclear data from NSRgpt's lake: evaluated libraries (ENDF-6), measurements (EXFOR), structure and decay (ENSDF, ICRP 107), literature (NSR, CINDA) and reference data. Every route is GET and answers JSON unless it says otherwise.\n\nKey: every call needs an API key, sent as Authorization: Bearer <key> (the header x-api-key: <key> is accepted too). Create one at https://nsr.nysgpt.com/account: it is free, with an account, and shown once. Without a key, or with one that is unknown or revoked, the API answers 401 with {error}. A revoked key can keep working for up to 60 seconds.\n\nLimits, per key: 5 requests a second and 5,000 a day, unless NSRgpt has raised them for that key. Past either, the API answers 429 with {error} and a retry-after header in seconds. Requests whose User-Agent contains bot, crawl, spider, indexer, externalagent, externalfetcher, slurp or scrapy are refused with an empty 403; send a User-Agent that names your tool.\n\nAnswers to keyed calls are not cached (cache-control: private, no-store). Energies are in eV unless a route says keV or MeV; cross sections in barns.\n\nVersions: info.version is the date of the last change to a response's shape. New routes and new fields do not change it. The contract's routes and why the others are out: docs/api/contract.md in the repository.\n\nExamples are real responses, cut to three rows and 400 characters a string; x-example-urls on each operation are the calls they came from."
+ },
+ "servers": [
+  {
+   "url": "https://nsr.nysgpt.com/api/v1",
+   "description": "NSRgpt's keyed address, GET and HEAD only; every call needs a key"
+  }
+ ],
+ "security": [
+  {
+   "ApiKey": []
+  }
+ ],
+ "paths": {
+  "/nuclide/{name}": {
+   "get": {
+    "operationId": "nuclide",
+    "summary": "One nuclide: half-life, decay modes, ground-state spin and parity, Q-values, adopted levels and gammas, decays.",
+    "description": "ENSDF as of 2026-11-05, adopted data. The nuclide's Z, N, half-life in seconds and as written, decay modes with percentages, J-pi and Q-values; its adopted levels and gammas (each gamma with the level it leaves and, where the energy difference picks one, the level it reaches); its decays as parent and as daughter. Energies in keV. fy_releases and decay_releases name the releases whose fission-yield and decay sublibraries hold it; icrp says whether ICRP 107 lists it.",
+    "tags": [
+     "Structure and decay"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "description": "137Cs, Cs-137, cs137, CS-137 and 137-Cs all work.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "137Cs"
+     },
+     {
+      "name": "levels",
+      "in": "query",
+      "required": false,
+      "description": "Cap the level and gamma lists (at most 5,000).",
+      "schema": {
+       "type": "integer",
+       "default": 200
+      },
+      "example": 50
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "nuclide": {
+           "type": "object",
+           "properties": {
+            "z": {
+             "type": "number"
+            },
+            "n": {
+             "type": "number"
+            },
+            "a": {
+             "type": "number"
+            },
+            "symbol": {
+             "type": "string"
+            },
+            "name": {
+             "type": "string"
+            },
+            "nucid": {
+             "type": "string"
+            },
+            "half_life_s": {
+             "type": "number"
+            },
+            "half_life_text": {
+             "type": "string"
+            },
+            "decay_modes": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "mode": {
+                "type": "string"
+               },
+               "pct": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "text": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "mode",
+               "pct",
+               "text"
+              ]
+             }
+            },
+            "n_levels": {
+             "type": "number"
+            },
+            "n_gammas": {
+             "type": "number"
+            },
+            "n_datasets": {
+             "type": "number"
+            },
+            "has_xundl": {
+             "type": "boolean"
+            },
+            "adopted_dsid": {
+             "type": "string"
+            },
+            "jpi_ground": {
+             "type": "string"
+            },
+            "q_minus_kev": {
+             "type": "number"
+            },
+            "sn_kev": {
+             "type": "number"
+            },
+            "sp_kev": {
+             "type": "number"
+            },
+            "qa_kev": {
+             "type": "number"
+            }
+           },
+           "required": [
+            "a",
+            "adopted_dsid",
+            "decay_modes",
+            "half_life_s",
+            "half_life_text",
+            "has_xundl",
+            "jpi_ground",
+            "n",
+            "n_datasets",
+            "n_gammas",
+            "n_levels",
+            "name",
+            "nucid",
+            "q_minus_kev",
+            "qa_kev",
+            "sn_kev",
+            "sp_kev",
+            "symbol",
+            "z"
+           ]
+          },
+          "source": {
+           "type": "string"
+          },
+          "levels": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "level_seq": {
+              "type": "number"
+             },
+             "energy_kev": {
+              "type": "number"
+             },
+             "energy_text": {
+              "type": "string"
+             },
+             "energy_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "jpi": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "half_life_s": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "half_life_text": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "decay_modes_text": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "ms": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "band": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "flag": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "band",
+             "decay_modes_text",
+             "energy_kev",
+             "energy_text",
+             "energy_unc",
+             "flag",
+             "half_life_s",
+             "half_life_text",
+             "jpi",
+             "level_seq",
+             "ms"
+            ]
+           }
+          },
+          "gammas": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "level_seq": {
+              "type": "number"
+             },
+             "level_energy_kev": {
+              "type": "number"
+             },
+             "final_level_seq": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "final_level_energy_kev": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "e_gamma_kev": {
+              "type": "number"
+             },
+             "e_gamma_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "e_gamma_text": {
+              "type": "string"
+             },
+             "ri": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "ri_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "mult": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "mr": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "mr_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "cc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "cc_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "ti": {},
+             "ti_unc": {}
+            },
+            "required": [
+             "cc",
+             "cc_unc",
+             "e_gamma_kev",
+             "e_gamma_text",
+             "e_gamma_unc",
+             "final_level_energy_kev",
+             "final_level_seq",
+             "level_energy_kev",
+             "level_seq",
+             "mr",
+             "mr_unc",
+             "mult",
+             "ri",
+             "ri_unc",
+             "ti",
+             "ti_unc"
+            ]
+           }
+          },
+          "counts": {
+           "type": "object",
+           "properties": {
+            "levels": {
+             "type": "number"
+            },
+            "gammas": {
+             "type": "number"
+            },
+            "datasets": {
+             "type": "number"
+            }
+           },
+           "required": [
+            "datasets",
+            "gammas",
+            "levels"
+           ]
+          },
+          "decays": {
+           "type": "object",
+           "properties": {
+            "as_parent": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "parent": {
+                "type": "string"
+               },
+               "parent_z": {
+                "type": "number"
+               },
+               "parent_a": {
+                "type": "number"
+               },
+               "daughter": {
+                "type": "string"
+               },
+               "daughter_z": {
+                "type": "number"
+               },
+               "daughter_a": {
+                "type": "number"
+               },
+               "mode": {
+                "type": "string"
+               },
+               "dsid": {
+                "type": "string"
+               },
+               "parent_level_kev": {
+                "type": "number"
+               },
+               "parent_jpi": {
+                "type": "string"
+               },
+               "half_life_s": {
+                "type": "number"
+               },
+               "half_life_text": {
+                "type": "string"
+               },
+               "q_kev": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "q_unc_kev": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "branching_pct": {
+                "type": "number"
+               },
+               "branching_unc_pct": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "n_gammas": {
+                "type": "number"
+               },
+               "n_parents": {
+                "type": "number"
+               },
+               "dataset_seq": {
+                "type": "number"
+               }
+              },
+              "required": [
+               "branching_pct",
+               "branching_unc_pct",
+               "dataset_seq",
+               "daughter",
+               "daughter_a",
+               "daughter_z",
+               "dsid",
+               "half_life_s",
+               "half_life_text",
+               "mode",
+               "n_gammas",
+               "n_parents",
+               "parent",
+               "parent_a",
+               "parent_jpi",
+               "parent_level_kev",
+               "parent_z",
+               "q_kev",
+               "q_unc_kev"
+              ]
+             }
+            },
+            "as_daughter": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "parent": {
+                "type": "string"
+               },
+               "parent_z": {
+                "type": "number"
+               },
+               "parent_a": {
+                "type": "number"
+               },
+               "daughter": {
+                "type": "string"
+               },
+               "daughter_z": {
+                "type": "number"
+               },
+               "daughter_a": {
+                "type": "number"
+               },
+               "mode": {
+                "type": "string"
+               },
+               "dsid": {
+                "type": "string"
+               },
+               "parent_level_kev": {
+                "type": "number"
+               },
+               "parent_jpi": {
+                "type": "string"
+               },
+               "half_life_s": {
+                "type": "number"
+               },
+               "half_life_text": {
+                "type": "string"
+               },
+               "q_kev": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "q_unc_kev": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "branching_pct": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "branching_unc_pct": {
+                "type": [
+                 "number",
+                 "null"
+                ]
+               },
+               "n_gammas": {
+                "type": "number"
+               },
+               "n_parents": {
+                "type": "number"
+               },
+               "dataset_seq": {
+                "type": "number"
+               }
+              },
+              "required": [
+               "branching_pct",
+               "branching_unc_pct",
+               "dataset_seq",
+               "daughter",
+               "daughter_a",
+               "daughter_z",
+               "dsid",
+               "half_life_s",
+               "half_life_text",
+               "mode",
+               "n_gammas",
+               "n_parents",
+               "parent",
+               "parent_a",
+               "parent_jpi",
+               "parent_level_kev",
+               "parent_z",
+               "q_kev",
+               "q_unc_kev"
+              ]
+             }
+            }
+           },
+           "required": [
+            "as_daughter",
+            "as_parent"
+           ]
+          },
+          "fy_releases": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "decay_releases": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "icrp": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "counts",
+          "decay_releases",
+          "decays",
+          "fy_releases",
+          "gammas",
+          "icrp",
+          "levels",
+          "nuclide",
+          "source"
+         ]
+        },
+        "example": {
+         "nuclide": {
+          "z": 55,
+          "n": 82,
+          "a": 137,
+          "symbol": "Cs",
+          "name": "137Cs",
+          "nucid": "137CS",
+          "half_life_s": 949232334.0799999,
+          "half_life_text": "30.08 Y 9",
+          "decay_modes": [
+           {
+            "mode": "B-",
+            "pct": 100,
+            "text": "100"
+           }
+          ],
+          "n_levels": 67,
+          "n_gammas": 100,
+          "n_datasets": 9,
+          "has_xundl": true,
+          "adopted_dsid": "ADOPTED LEVELS, GAMMAS",
+          "jpi_ground": "7/2+",
+          "q_minus_kev": 1175.63,
+          "sn_kev": 8278.2,
+          "sp_kev": 7405.6,
+          "qa_kev": -3084
+         },
+         "source": "ENSDF 2026-11-05",
+         "levels": [
+          {
+           "level_seq": 1,
+           "energy_kev": 0,
+           "energy_text": "0.0",
+           "energy_unc": null,
+           "jpi": "7/2+",
+           "half_life_s": 949232334.0799999,
+           "half_life_text": "30.08 Y 9",
+           "decay_modes_text": "%B-=100",
+           "ms": null,
+           "band": "|pg7/2{+5} multiplet",
+           "flag": "A"
+          },
+          {
+           "level_seq": 2,
+           "energy_kev": 455.491,
+           "energy_text": "455.491",
+           "energy_unc": 0.003,
+           "jpi": "5/2+",
+           "half_life_s": 1.0000000000000002e-10,
+           "half_life_text": "0.1 NS LE",
+           "decay_modes_text": null,
+           "ms": null,
+           "band": null,
+           "flag": null
+          },
+          {
+           "level_seq": 3,
+           "energy_kev": 848.88,
+           "energy_text": "848.88",
+           "energy_unc": 0.04,
+           "jpi": null,
+           "half_life_s": null,
+           "half_life_text": null,
+           "decay_modes_text": null,
+           "ms": null,
+           "band": null,
+           "flag": null
+          }
+         ],
+         "gammas": [
+          {
+           "level_seq": 2,
+           "level_energy_kev": 455.491,
+           "final_level_seq": 1,
+           "final_level_energy_kev": 0,
+           "e_gamma_kev": 455.49,
+           "e_gamma_unc": 0.003,
+           "e_gamma_text": "455.490",
+           "ri": 100,
+           "ri_unc": null,
+           "mult": "E2",
+           "mr": null,
+           "mr_unc": null,
+           "cc": 0.0122,
+           "cc_unc": null,
+           "ti": null,
+           "ti_unc": null
+          },
+          {
+           "level_seq": 3,
+           "level_energy_kev": 848.88,
+           "final_level_seq": 1,
+           "final_level_energy_kev": 0,
+           "e_gamma_kev": 848.95,
+           "e_gamma_unc": 0.06,
+           "e_gamma_text": "848.95",
+           "ri": 100,
+           "ri_unc": 5,
+           "mult": null,
+           "mr": null,
+           "mr_unc": null,
+           "cc": null,
+           "cc_unc": null,
+           "ti": null,
+           "ti_unc": null
+          },
+          {
+           "level_seq": 3,
+           "level_energy_kev": 848.88,
+           "final_level_seq": 2,
+           "final_level_energy_kev": 455.491,
+           "e_gamma_kev": 393.35,
+           "e_gamma_unc": 0.06,
+           "e_gamma_text": "393.35",
+           "ri": 22.5,
+           "ri_unc": 1.5,
+           "mult": null,
+           "mr": null,
+           "mr_unc": null,
+           "cc": null,
+           "cc_unc": null,
+           "ti": null,
+           "ti_unc": null
+          }
+         ],
+         "counts": {
+          "levels": 67,
+          "gammas": 100,
+          "datasets": 9
+         },
+         "decays": {
+          "as_parent": [
+           {
+            "parent": "137Cs",
+            "parent_z": 55,
+            "parent_a": 137,
+            "daughter": "137Ba",
+            "daughter_z": 56,
+            "daughter_a": 137,
+            "mode": "B-",
+            "dsid": "137CS B- DECAY",
+            "parent_level_kev": 0,
+            "parent_jpi": "7/2+",
+            "half_life_s": 949232334.0799999,
+            "half_life_text": "30.08 Y 9",
+            "q_kev": 1175.63,
+            "q_unc_kev": 0.17,
+            "branching_pct": 100,
+            "branching_unc_pct": null,
+            "n_gammas": 2,
+            "n_parents": 1,
+            "dataset_seq": 12263
+           }
+          ],
+          "as_daughter": [
+           {
+            "parent": "137Xe",
+            "parent_z": 54,
+            "parent_a": 137,
+            "daughter": "137Cs",
+            "daughter_z": 55,
+            "daughter_a": 137,
+            "mode": "B-",
+            "dsid": "137XE B- DECAY",
+            "parent_level_kev": 0,
+            "parent_jpi": "7/2-",
+            "half_life_s": 229.08,
+            "half_life_text": "3.818 M 13",
+            "q_kev": 4173,
+            "q_unc_kev": 7,
+            "branching_pct": 100,
+            "branching_unc_pct": null,
+            "n_gammas": 94,
+            "n_parents": 1,
+            "dataset_seq": 12254
+           },
+           {
+            "parent": "252Cf",
+            "parent_z": 98,
+            "parent_a": 252,
+            "daughter": "137Cs",
+            "daughter_z": 55,
+            "daughter_a": 137,
+            "mode": "SF",
+            "dsid": "252CF SF DECAY",
+            "parent_level_kev": 0,
+            "parent_jpi": "0+",
+            "half_life_s": 83468069.27,
+            "half_life_text": "2.645 Y 8",
+            "q_kev": null,
+            "q_unc_kev": null,
+            "branching_pct": null,
+            "branching_unc_pct": null,
+            "n_gammas": 18,
+            "n_parents": 1,
+            "dataset_seq": 12255
+           }
+          ]
+         },
+         "fy_releases": [],
+         "decay_releases": [
+          "B-VIII.1",
+          "B-VIII.0",
+          "B-VII.1"
+         ],
+         "icrp": true
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/nuclide/137Cs",
+     "/nuclide/60Co?levels=50",
+     "/nuclide/U-235"
+    ],
+    "x-error-example-urls": [
+     "/nuclide/xyz",
+     "/nuclide/300U"
+    ],
+    "x-audit": {
+     "median_ms": 139,
+     "max_bytes": 96880
+    }
+   }
+  },
+  "/nuclide/{name}/levels": {
+   "get": {
+    "operationId": "nuclideLevels",
+    "summary": "A nuclide's adopted levels, 500 a page.",
+    "description": "ENSDF as of 2026-11-05, adopted levels: energy in keV, J-pi, half-life. 500 a page.",
+    "tags": [
+     "Structure and decay"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "description": "The nuclide.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "60Ni"
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "The page.",
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "example": 1
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "nuclide": {
+           "type": "string"
+          },
+          "levels": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "level_seq": {
+              "type": "number"
+             },
+             "energy_kev": {
+              "type": "number"
+             },
+             "energy_text": {
+              "type": "string"
+             },
+             "energy_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "jpi": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "half_life_s": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "half_life_text": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "decay_modes_text": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "ms": {},
+             "band": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "flag": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "band",
+             "decay_modes_text",
+             "energy_kev",
+             "energy_text",
+             "energy_unc",
+             "flag",
+             "half_life_s",
+             "half_life_text",
+             "jpi",
+             "level_seq",
+             "ms"
+            ]
+           }
+          },
+          "total": {
+           "type": "number"
+          },
+          "page": {
+           "type": "number"
+          },
+          "page_size": {
+           "type": "number"
+          },
+          "pages": {
+           "type": "number"
+          },
+          "source": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "levels",
+          "nuclide",
+          "page",
+          "page_size",
+          "pages",
+          "source",
+          "total"
+         ]
+        },
+        "example": {
+         "nuclide": "60Ni",
+         "levels": [
+          {
+           "level_seq": 1,
+           "energy_kev": 0,
+           "energy_text": "0.0",
+           "energy_unc": null,
+           "jpi": "0+",
+           "half_life_s": null,
+           "half_life_text": "STABLE",
+           "decay_modes_text": null,
+           "ms": null,
+           "band": "|g cascade based on GS",
+           "flag": "A"
+          },
+          {
+           "level_seq": 2,
+           "energy_kev": 1332.514,
+           "energy_text": "1332.514",
+           "energy_unc": 0.004,
+           "jpi": "2+",
+           "half_life_s": 7.35e-13,
+           "half_life_text": "0.735 PS 21",
+           "decay_modes_text": null,
+           "ms": null,
+           "band": "|g cascade based on GS",
+           "flag": "A"
+          },
+          {
+           "level_seq": 3,
+           "energy_kev": 2158.632,
+           "energy_text": "2158.632",
+           "energy_unc": 0.018,
+           "jpi": "2+",
+           "half_life_s": 5.899999999999999e-13,
+           "half_life_text": "0.59 PS 17",
+           "decay_modes_text": null,
+           "ms": null,
+           "band": "|g cascade based on GS",
+           "flag": "A"
+          }
+         ],
+         "total": 374,
+         "page": 1,
+         "page_size": 500,
+         "pages": 1,
+         "source": "ENSDF 2026-11-05, adopted levels"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/nuclide/60Ni/levels?page=1",
+     "/nuclide/137Cs/levels"
+    ],
+    "x-error-example-urls": [
+     "/nuclide/60Ni/levels?page=x",
+     "/nuclide/xyz/levels"
+    ],
+    "x-audit": {
+     "median_ms": 105,
+     "max_bytes": 73603
+    }
+   }
+  },
+  "/nuclide/{name}/gammas": {
+   "get": {
+    "operationId": "nuclideGammas",
+    "summary": "A nuclide's adopted gammas, 500 a page.",
+    "description": "ENSDF as of 2026-11-05, adopted gammas: energy in keV, relative intensity, multipolarity, the levels it connects. 500 a page.",
+    "tags": [
+     "Structure and decay"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "description": "The nuclide.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "60Co"
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "The page.",
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "example": 1
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "nuclide": {
+           "type": "string"
+          },
+          "gammas": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "level_seq": {
+              "type": "number"
+             },
+             "level_energy_kev": {
+              "type": "number"
+             },
+             "final_level_seq": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "final_level_energy_kev": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "e_gamma_kev": {
+              "type": "number"
+             },
+             "e_gamma_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "e_gamma_text": {
+              "type": "string"
+             },
+             "ri": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "ri_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "mult": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "mr": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "mr_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "cc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "cc_unc": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "ti": {},
+             "ti_unc": {}
+            },
+            "required": [
+             "cc",
+             "cc_unc",
+             "e_gamma_kev",
+             "e_gamma_text",
+             "e_gamma_unc",
+             "final_level_energy_kev",
+             "final_level_seq",
+             "level_energy_kev",
+             "level_seq",
+             "mr",
+             "mr_unc",
+             "mult",
+             "ri",
+             "ri_unc",
+             "ti",
+             "ti_unc"
+            ]
+           }
+          },
+          "total": {
+           "type": "number"
+          },
+          "page": {
+           "type": "number"
+          },
+          "page_size": {
+           "type": "number"
+          },
+          "pages": {
+           "type": "number"
+          },
+          "source": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "gammas",
+          "nuclide",
+          "page",
+          "page_size",
+          "pages",
+          "source",
+          "total"
+         ]
+        },
+        "example": {
+         "nuclide": "60Co",
+         "gammas": [
+          {
+           "level_seq": 2,
+           "level_energy_kev": 58.59,
+           "final_level_seq": 1,
+           "final_level_energy_kev": 0,
+           "e_gamma_kev": 58.603,
+           "e_gamma_unc": 0.007,
+           "e_gamma_text": "58.603",
+           "ri": 100,
+           "ri_unc": null,
+           "mult": "M3+(E4)",
+           "mr": 0.02,
+           "mr_unc": null,
+           "cc": 47.3,
+           "cc_unc": null,
+           "ti": null,
+           "ti_unc": null
+          },
+          {
+           "level_seq": 3,
+           "level_energy_kev": 277.2,
+           "final_level_seq": 1,
+           "final_level_energy_kev": 0,
+           "e_gamma_kev": 277.08,
+           "e_gamma_unc": 0.03,
+           "e_gamma_text": "277.08",
+           "ri": 100,
+           "ri_unc": null,
+           "mult": "(M1+E2)",
+           "mr": null,
+           "mr_unc": null,
+           "cc": null,
+           "cc_unc": null,
+           "ti": null,
+           "ti_unc": null
+          },
+          {
+           "level_seq": 4,
+           "level_energy_kev": 288.4,
+           "final_level_seq": 2,
+           "final_level_energy_kev": 58.59,
+           "e_gamma_kev": 229.72,
+           "e_gamma_unc": 0.04,
+           "e_gamma_text": "229.72",
+           "ri": 100,
+           "ri_unc": null,
+           "mult": "(M1+E2)",
+           "mr": null,
+           "mr_unc": null,
+           "cc": 0.014,
+           "cc_unc": 0.009,
+           "ti": null,
+           "ti_unc": null
+          }
+         ],
+         "total": 233,
+         "page": 1,
+         "page_size": 500,
+         "pages": 1,
+         "source": "ENSDF 2026-11-05, adopted levels"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/nuclide/60Co/gammas",
+     "/nuclide/152Eu/gammas"
+    ],
+    "x-error-example-urls": [
+     "/nuclide/60Co/gammas?page=x"
+    ],
+    "x-audit": {
+     "median_ms": 115.5,
+     "max_bytes": 137226
+    }
+   }
+  },
+  "/endf/decay": {
+   "get": {
+    "operationId": "endfDecay",
+    "summary": "One nuclide's evaluated decay data: half-life, decay modes and emitted lines, from an ENDF decay sublibrary.",
+    "description": "The decay sublibrary of ENDF-6 evaluations parsed into the lake: ENDF/B-VIII.1, VIII.0, VII.1, VII.0, VI.8, V, IV, III and II, JEFF-3.3, JENDL-5, TENDL-2023 and CENDL-3.2, plus the libraries JANIS lists: the half-life in seconds, the decay modes with branching and Q (mode written out beside the RTYP code), and the emitted lines (energy in eV, the radiation and mode written out, ri the relative intensity and intensity_per_decay = ri times the spectrum's fd, the absolute intensity as ENDF-6 defines it), at most 5,000 (lines_truncated). For a beta line the energy is the endpoint.",
+    "tags": [
+     "Structure and decay"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "query",
+      "required": true,
+      "description": "The material or nuclide: U-235, u235, 235U and U235 all work.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "Co-60"
+     },
+     {
+      "name": "release",
+      "in": "query",
+      "required": false,
+      "description": "The evaluated library: B-VIII.1, B-VIII.0, B-VII.1, B-VII.0, B-VI.8, B-V, B-IV, B-III, B-II, JEFF-3.3, JENDL-5, TENDL-2023, CENDL-3.2.",
+      "schema": {
+       "type": "string",
+       "default": "B-VIII.1"
+      },
+      "example": "B-VIII.1"
+     },
+     {
+      "name": "sub",
+      "in": "query",
+      "required": false,
+      "description": "The sublibrary: neutrons, protons, photo, decay, nfy, sfy, tsl and the others the library holds.",
+      "schema": {
+       "type": "string",
+       "default": "decay"
+      },
+      "example": "decay"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "release": {
+           "type": "string"
+          },
+          "sublibrary": {
+           "type": "string"
+          },
+          "mat": {
+           "type": "number"
+          },
+          "decay": {
+           "type": "object",
+           "properties": {
+            "mat": {
+             "type": "number"
+            },
+            "za": {
+             "type": "number"
+            },
+            "awr": {
+             "type": "number"
+            },
+            "lis": {
+             "type": "number"
+            },
+            "liso": {
+             "type": "number"
+            },
+            "half_life_s": {
+             "type": "number"
+            },
+            "half_life_unc": {
+             "type": "number"
+            },
+            "stable": {
+             "type": "boolean"
+            },
+            "nsp": {
+             "type": "number"
+            },
+            "spin": {
+             "type": "number"
+            },
+            "parity": {
+             "type": "number"
+            },
+            "mean_light_ev": {
+             "type": "number"
+            },
+            "mean_light_unc": {
+             "type": "number"
+            },
+            "mean_em_ev": {
+             "type": "number"
+            },
+            "mean_em_unc": {
+             "type": "number"
+            },
+            "mean_heavy_ev": {
+             "type": "number"
+            },
+            "mean_heavy_unc": {
+             "type": "number"
+            },
+            "nc": {
+             "type": "number"
+            },
+            "mean_energies": {}
+           },
+           "required": [
+            "awr",
+            "half_life_s",
+            "half_life_unc",
+            "lis",
+            "liso",
+            "mat",
+            "mean_em_ev",
+            "mean_em_unc",
+            "mean_energies",
+            "mean_heavy_ev",
+            "mean_heavy_unc",
+            "mean_light_ev",
+            "mean_light_unc",
+            "nc",
+            "nsp",
+            "parity",
+            "spin",
+            "stable",
+            "za"
+           ]
+          },
+          "modes": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "mode_seq": {
+              "type": "number"
+             },
+             "rtyp": {
+              "type": "number"
+             },
+             "rfs": {
+              "type": "number"
+             },
+             "q_ev": {
+              "type": "number"
+             },
+             "q_unc": {
+              "type": "number"
+             },
+             "br": {
+              "type": "number"
+             },
+             "br_unc": {
+              "type": "number"
+             },
+             "mode": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "br",
+             "br_unc",
+             "mode",
+             "mode_seq",
+             "q_ev",
+             "q_unc",
+             "rfs",
+             "rtyp"
+            ]
+           }
+          },
+          "lines": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "spectrum_seq": {
+              "type": "number"
+             },
+             "styp": {
+              "type": "number"
+             },
+             "lcon": {
+              "type": "number"
+             },
+             "lcov": {
+              "type": "number"
+             },
+             "ner": {
+              "type": "number"
+             },
+             "fd": {
+              "type": "number"
+             },
+             "fd_unc": {
+              "type": "number"
+             },
+             "erav_ev": {
+              "type": "number"
+             },
+             "erav_unc": {
+              "type": "number"
+             },
+             "fc": {
+              "type": "number"
+             },
+             "fc_unc": {
+              "type": "number"
+             },
+             "continuum": {
+              "type": "boolean"
+             },
+             "line_seq": {
+              "type": "number"
+             },
+             "er_ev": {
+              "type": "number"
+             },
+             "er_unc": {
+              "type": "number"
+             },
+             "rtyp": {
+              "type": "number"
+             },
+             "type": {
+              "type": "number"
+             },
+             "ri": {
+              "type": "number"
+             },
+             "ri_unc": {
+              "type": "number"
+             },
+             "ris": {
+              "type": "number"
+             },
+             "ris_unc": {
+              "type": "number"
+             },
+             "radiation": {
+              "type": "string"
+             },
+             "mode": {
+              "type": "string"
+             },
+             "intensity_per_decay": {
+              "type": "number"
+             },
+             "ricc": {
+              "type": "number"
+             },
+             "ricc_unc": {
+              "type": "number"
+             },
+             "rick": {
+              "type": "number"
+             },
+             "rick_unc": {
+              "type": "number"
+             },
+             "ricl": {
+              "type": "number"
+             },
+             "ricl_unc": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "continuum",
+             "er_ev",
+             "er_unc",
+             "erav_ev",
+             "erav_unc",
+             "fc",
+             "fc_unc",
+             "fd",
+             "fd_unc",
+             "intensity_per_decay",
+             "lcon",
+             "lcov",
+             "line_seq",
+             "mode",
+             "ner",
+             "radiation",
+             "ri",
+             "ri_unc",
+             "ris",
+             "ris_unc",
+             "rtyp",
+             "spectrum_seq",
+             "styp",
+             "type"
+            ]
+           }
+          },
+          "lines_truncated": {
+           "type": "boolean"
+          },
+          "units": {
+           "type": "object",
+           "properties": {
+            "half_life": {
+             "type": "string"
+            },
+            "energy": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "energy",
+            "half_life"
+           ]
+          }
+         },
+         "required": [
+          "decay",
+          "lines",
+          "lines_truncated",
+          "mat",
+          "modes",
+          "name",
+          "release",
+          "sublibrary",
+          "units"
+         ]
+        },
+        "example": {
+         "name": "Co-60",
+         "release": "B-VIII.1",
+         "sublibrary": "decay",
+         "mat": 558,
+         "decay": {
+          "mat": 558,
+          "za": 27060,
+          "awr": 59.41896,
+          "lis": 0,
+          "liso": 0,
+          "half_life_s": 166344200,
+          "half_life_unc": 12096,
+          "stable": false,
+          "nsp": 4,
+          "spin": 5,
+          "parity": 1,
+          "mean_light_ev": 96769.1,
+          "mean_light_unc": 241.9428,
+          "mean_em_ev": 2503844,
+          "mean_em_unc": 352.1859,
+          "mean_heavy_ev": 0,
+          "mean_heavy_unc": 0,
+          "nc": 3,
+          "mean_energies": null
+         },
+         "modes": [
+          {
+           "mode_seq": 1,
+           "rtyp": 1,
+           "rfs": 0,
+           "q_ev": 2823900,
+           "q_unc": 500,
+           "br": 1,
+           "br_unc": 0,
+           "mode": "beta-minus"
+          }
+         ],
+         "lines": [
+          {
+           "spectrum_seq": 1,
+           "styp": 0,
+           "lcon": 0,
+           "lcov": 0,
+           "ner": 6,
+           "fd": 1,
+           "fd_unc": 0,
+           "erav_ev": 2503843,
+           "erav_unc": 352.1859,
+           "fc": 0,
+           "fc_unc": 0,
+           "continuum": false,
+           "line_seq": 1,
+           "er_ev": 347140,
+           "er_unc": 70,
+           "rtyp": 1,
+           "type": 0,
+           "ri": 7.5e-05,
+           "ri_unc": 4e-06,
+           "ris": 0,
+           "ris_unc": 0,
+           "radiation": "gamma",
+           "mode": "beta-minus",
+           "intensity_per_decay": 7.5e-05
+          },
+          {
+           "spectrum_seq": 1,
+           "styp": 0,
+           "lcon": 0,
+           "lcov": 0,
+           "ner": 6,
+           "fd": 1,
+           "fd_unc": 0,
+           "erav_ev": 2503843,
+           "erav_unc": 352.1859,
+           "fc": 0,
+           "fc_unc": 0,
+           "continuum": false,
+           "line_seq": 2,
+           "er_ev": 826100,
+           "er_unc": 30,
+           "rtyp": 1,
+           "type": 0,
+           "ri": 7.6e-05,
+           "ri_unc": 8e-06,
+           "ris": 0,
+           "ris_unc": 0,
+           "ricc": 0,
+           "ricc_unc": 0,
+           "rick": 0,
+           "rick_unc": 0,
+           "ricl": 0,
+           "ricl_unc": 0,
+           "radiation": "gamma",
+           "mode": "beta-minus",
+           "intensity_per_decay": 7.6e-05
+          },
+          {
+           "spectrum_seq": 1,
+           "styp": 0,
+           "lcon": 0,
+           "lcov": 0,
+           "ner": 6,
+           "fd": 1,
+           "fd_unc": 0,
+           "erav_ev": 2503843,
+           "erav_unc": 352.1859,
+           "fc": 0,
+           "fc_unc": 0,
+           "continuum": false,
+           "line_seq": 3,
+           "er_ev": 1173228,
+           "er_unc": 3,
+           "rtyp": 1,
+           "type": 0,
+           "ri": 0.9985,
+           "ri_unc": 0.0003,
+           "ris": 0,
+           "ris_unc": 0,
+           "ricc": 0.0001667988,
+           "ricc_unc": 2.110688e-06,
+           "rick": 0.00015,
+           "rick_unc": 2.1e-06,
+           "ricl": 1.465e-05,
+           "ricl_unc": 2.1e-07,
+           "radiation": "gamma",
+           "mode": "beta-minus",
+           "intensity_per_decay": 0.9985
+          }
+         ],
+         "lines_truncated": false,
+         "units": {
+          "half_life": "s",
+          "energy": "eV"
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/endf/decay?name=Co-60&release=B-VIII.1",
+     "/endf/decay?name=Cs-137&release=B-VIII.1"
+    ],
+    "x-error-example-urls": [
+     "/endf/decay?name=Co-60&release=B-X",
+     "/endf/decay"
+    ],
+    "x-audit": {
+     "median_ms": 323.5,
+     "max_bytes": 15150
+    }
+   }
+  },
+  "/icrp/nuclide/{name}": {
+   "get": {
+    "operationId": "icrpNuclide",
+    "summary": "One nuclide in ICRP Publication 107: half-life, decay modes and daughters with branching fractions.",
+    "description": "ICRP Publication 107 (2008) with the 2022 corrigenda, the dosimetry decay data: the nuclide row and its daughters.",
+    "tags": [
+     "Structure and decay"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "description": "Ac-225, ac225, 225Ac; Tc-99m for an isomer.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "Ac-225"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "nuclide": {
+           "type": "object",
+           "properties": {
+            "record": {
+             "type": "number"
+            },
+            "nuclide": {
+             "type": "string"
+            },
+            "element": {
+             "type": "string"
+            },
+            "z": {
+             "type": "number"
+            },
+            "a": {
+             "type": "number"
+            },
+            "isomer": {
+             "type": "string"
+            },
+            "half_life": {
+             "type": "number"
+            },
+            "half_life_unit": {
+             "type": "string"
+            },
+            "half_life_s": {
+             "type": "number"
+            },
+            "decay_modes": {
+             "type": "string"
+            },
+            "rad_record": {
+             "type": "number"
+            },
+            "bet_record": {
+             "type": "number"
+            },
+            "ack_record": {
+             "type": "number"
+            },
+            "nsf_record": {
+             "type": "number"
+            },
+            "e_alpha_mev": {
+             "type": "number"
+            },
+            "e_electron_mev": {
+             "type": "number"
+            },
+            "e_photon_mev": {
+             "type": "number"
+            },
+            "n_photons_lt_10kev": {
+             "type": "number"
+            },
+            "n_photons_ge_10kev": {
+             "type": "number"
+            },
+            "n_betas": {
+             "type": "number"
+            },
+            "n_mono_electrons": {
+             "type": "number"
+            },
+            "n_alphas": {
+             "type": "number"
+            },
+            "atomic_mass_u": {
+             "type": "number"
+            },
+            "air_kerma_rate_const": {
+             "type": "number"
+            },
+            "air_kerma_coef": {
+             "type": "number"
+            }
+           },
+           "required": [
+            "a",
+            "ack_record",
+            "air_kerma_coef",
+            "air_kerma_rate_const",
+            "atomic_mass_u",
+            "bet_record",
+            "decay_modes",
+            "e_alpha_mev",
+            "e_electron_mev",
+            "e_photon_mev",
+            "element",
+            "half_life",
+            "half_life_s",
+            "half_life_unit",
+            "isomer",
+            "n_alphas",
+            "n_betas",
+            "n_mono_electrons",
+            "n_photons_ge_10kev",
+            "n_photons_lt_10kev",
+            "nsf_record",
+            "nuclide",
+            "rad_record",
+            "record",
+            "z"
+           ]
+          },
+          "daughters": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "slot": {
+              "type": "number"
+             },
+             "daughter": {
+              "type": "string"
+             },
+             "daughter_stable": {
+              "type": "boolean"
+             },
+             "branching_fraction": {
+              "type": "number"
+             },
+             "mode": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "branching_fraction",
+             "daughter",
+             "daughter_stable",
+             "mode",
+             "slot"
+            ]
+           }
+          },
+          "source": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "daughters",
+          "nuclide",
+          "source"
+         ]
+        },
+        "example": {
+         "nuclide": {
+          "record": 3,
+          "nuclide": "Ac-225",
+          "element": "Ac",
+          "z": 89,
+          "a": 225,
+          "isomer": "",
+          "half_life": 10,
+          "half_life_unit": "d",
+          "half_life_s": 864000,
+          "decay_modes": "A",
+          "rad_record": 1165,
+          "bet_record": 0,
+          "ack_record": 0,
+          "nsf_record": 0,
+          "e_alpha_mev": 5.8919,
+          "e_electron_mev": 0.02476,
+          "e_photon_mev": 0.01708,
+          "n_photons_lt_10kev": 7,
+          "n_photons_ge_10kev": 157,
+          "n_betas": 0,
+          "n_mono_electrons": 526,
+          "n_alphas": 44,
+          "atomic_mass_u": 225.02323,
+          "air_kerma_rate_const": 6.777e-18,
+          "air_kerma_coef": 6.777e-18
+         },
+         "daughters": [
+          {
+           "slot": 1,
+           "daughter": "Fr-221",
+           "daughter_stable": false,
+           "branching_fraction": 1,
+           "mode": "A"
+          }
+         ],
+         "source": "ICRP Publication 107 (2008), 2022 corrigenda"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/icrp/nuclide/Ac-225",
+     "/icrp/nuclide/Tc-99m"
+    ],
+    "x-error-example-urls": [
+     "/icrp/nuclide/Xx-1"
+    ],
+    "x-audit": {
+     "median_ms": 116,
+     "max_bytes": 748
+    }
+   }
+  },
+  "/icrp/chain/{name}": {
+   "get": {
+    "operationId": "icrpChain",
+    "summary": "A nuclide's decay chain to its stable ends, with each member's probability of being reached.",
+    "description": "ICRP Publication 107: the members from the head to the stable ends, each with its half-life and the fraction of the head's decays that pass through it (branching fractions multiplied along every path and added, in topological order), and every link. Where ICRP 107's branching fractions for a nuclide add to slightly more than 1 (U-238: alpha 1, spontaneous fission 5.4E-7), a sum can pass 1 by about 1E-6; it is not clamped. Probabilities are rounded to 8 decimals.",
+    "tags": [
+     "Structure and decay"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "description": "The head of the chain.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "U-238"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "head": {
+           "type": "string"
+          },
+          "members": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "nuclide": {
+              "type": "string"
+             },
+             "probability": {
+              "type": "number"
+             },
+             "stable": {
+              "type": "boolean"
+             },
+             "half_life": {
+              "type": "number"
+             },
+             "half_life_unit": {
+              "type": "string"
+             },
+             "half_life_s": {
+              "type": "number"
+             },
+             "decay_modes": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "nuclide",
+             "probability",
+             "stable"
+            ]
+           }
+          },
+          "links": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "parent": {
+              "type": "string"
+             },
+             "daughter": {
+              "type": "string"
+             },
+             "branching_fraction": {
+              "type": "number"
+             },
+             "mode": {
+              "type": "string"
+             },
+             "daughter_stable": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "branching_fraction",
+             "daughter",
+             "daughter_stable",
+             "mode",
+             "parent"
+            ]
+           }
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "head",
+          "links",
+          "members",
+          "note"
+         ]
+        },
+        "example": {
+         "head": "U-238",
+         "members": [
+          {
+           "nuclide": "U-238",
+           "probability": 1,
+           "stable": false,
+           "half_life": 4468000000,
+           "half_life_unit": "y",
+           "half_life_s": 140996345725440020,
+           "decay_modes": "A SF"
+          },
+          {
+           "nuclide": "Th-234",
+           "probability": 1,
+           "stable": false,
+           "half_life": 24.1,
+           "half_life_unit": "d",
+           "half_life_s": 2082240.0000000002,
+           "decay_modes": "B-"
+          },
+          {
+           "nuclide": "SF",
+           "probability": 5.4e-07,
+           "stable": false
+          }
+         ],
+         "links": [
+          {
+           "parent": "U-238",
+           "daughter": "Th-234",
+           "branching_fraction": 1,
+           "mode": "A",
+           "daughter_stable": false
+          },
+          {
+           "parent": "U-238",
+           "daughter": "SF",
+           "branching_fraction": 5.45e-07,
+           "mode": "SF",
+           "daughter_stable": false
+          },
+          {
+           "parent": "Th-234",
+           "daughter": "Pa-234m",
+           "branching_fraction": 1,
+           "mode": "B-",
+           "daughter_stable": false
+          }
+         ],
+         "note": "probability: the fraction of the head's decays that pass through the member, the branching fractions multiplied along every path and added; where ICRP 107's branching fractions for a nuclide add to slightly more than 1 (U-238: alpha 1, spontaneous fission 5.4E-7), a sum can pass 1 by about 1E-6, left as it is"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/icrp/chain/U-238",
+     "/icrp/chain/Ac-225"
+    ],
+    "x-error-example-urls": [
+     "/icrp/chain/Xx-1"
+    ],
+    "x-audit": {
+     "median_ms": 76,
+     "max_bytes": 5993
+    }
+   }
+  },
+  "/dataset/{source}": {
+   "get": {
+    "operationId": "datasetList",
+    "summary": "List the ENSDF or XUNDL datasets of one nuclide or one mass chain.",
+    "description": "ENSDF as of 2026-11-05 or XUNDL as of 2026-10-01, as NNDC's index pages list them: each dataset's id (NUCID:DSID), type (adopted, decay, reaction, …), date (yyyymm), publication and counts of levels, gammas and cards.",
+    "tags": [
+     "Datasets"
+    ],
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "The database.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ensdf",
+        "xundl"
+       ]
+      },
+      "example": "ensdf"
+     },
+     {
+      "name": "nucid",
+      "in": "query",
+      "required": false,
+      "description": "The nuclide as ENSDF writes it (60CO). One of nucid or mass is required.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "60CO"
+     },
+     {
+      "name": "mass",
+      "in": "query",
+      "required": false,
+      "description": "The mass chain.",
+      "schema": {
+       "type": "integer"
+      },
+      "example": 60
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "source": {
+           "type": "string"
+          },
+          "release": {
+           "type": "string"
+          },
+          "nucid": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "mass": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "total": {
+           "type": "number"
+          },
+          "rows": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "nucid": {
+              "type": "string"
+             },
+             "dsid": {
+              "type": "string"
+             },
+             "type": {
+              "type": "string"
+             },
+             "date": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "publication": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "levels": {
+              "type": "number"
+             },
+             "gammas": {
+              "type": "number"
+             },
+             "cards": {
+              "type": "number"
+             },
+             "graph": {
+              "$ref": "#/components/schemas/Graph"
+             }
+            },
+            "required": [
+             "cards",
+             "date",
+             "dsid",
+             "gammas",
+             "graph",
+             "id",
+             "levels",
+             "nucid",
+             "publication",
+             "type"
+            ]
+           }
+          }
+         },
+         "required": [
+          "mass",
+          "nucid",
+          "release",
+          "rows",
+          "source",
+          "total"
+         ]
+        },
+        "example": {
+         "source": "ensdf",
+         "release": "2026-11-05",
+         "nucid": "60CO",
+         "mass": null,
+         "total": 13,
+         "rows": [
+          {
+           "id": "60CO:ADOPTED LEVELS, GAMMAS",
+           "nucid": "60CO",
+           "dsid": "ADOPTED LEVELS, GAMMAS",
+           "type": "adopted",
+           "date": "201312",
+           "publication": "13NDS",
+           "levels": 286,
+           "gammas": 233,
+           "cards": 1146,
+           "graph": {
+            "node": {
+             "type": "dataset",
+             "id": "ensdf:60CO:ADOPTED LEVELS, GAMMAS",
+             "label": "60Co ADOPTED LEVELS, GAMMAS",
+             "sub": "ENSDF 201312"
+            },
+            "links": [
+             {
+              "type": "nuclide",
+              "id": "60CO",
+              "label": "60Co",
+              "sub": "Z=27 N=33",
+              "rel": "nuclide"
+             }
+            ]
+           }
+          },
+          {
+           "id": "60CO:60FE B- DECAY",
+           "nucid": "60CO",
+           "dsid": "60FE B- DECAY",
+           "type": "decay",
+           "date": "201312",
+           "publication": "13NDS",
+           "levels": 2,
+           "gammas": 1,
+           "cards": 39,
+           "graph": {
+            "node": {
+             "type": "dataset",
+             "id": "ensdf:60CO:60FE B- DECAY",
+             "label": "60Co 60FE B- DECAY",
+             "sub": "ENSDF 201312"
+            },
+            "links": [
+             {
+              "type": "nuclide",
+              "id": "60CO",
+              "label": "60Co",
+              "sub": "Z=27 N=33",
+              "rel": "nuclide"
+             }
+            ]
+           }
+          },
+          {
+           "id": "60CO:60CO IT DECAY",
+           "nucid": "60CO",
+           "dsid": "60CO IT DECAY",
+           "type": "decay",
+           "date": "201312",
+           "publication": "13NDS",
+           "levels": 2,
+           "gammas": 1,
+           "cards": 30,
+           "graph": {
+            "node": {
+             "type": "dataset",
+             "id": "ensdf:60CO:60CO IT DECAY",
+             "label": "60Co 60CO IT DECAY",
+             "sub": "ENSDF 201312"
+            },
+            "links": [
+             {
+              "type": "nuclide",
+              "id": "60CO",
+              "label": "60Co",
+              "sub": "Z=27 N=33",
+              "rel": "nuclide"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/dataset/ensdf?nucid=60CO",
+     "/dataset/xundl?mass=60"
+    ],
+    "x-error-example-urls": [
+     "/dataset/ensdf?mass=x",
+     "/dataset/ensdf"
+    ],
+    "x-audit": {
+     "median_ms": 284,
+     "max_bytes": 23110
+    }
+   }
+  }
+ },
+ "tags": [
+  {
+   "name": "Structure and decay",
+   "description": "Nuclear structure and decay: ENSDF adopted levels and gammas, ENDF decay and fission-yield sublibraries, ICRP Publication 107."
+  },
+  {
+   "name": "Datasets",
+   "description": "Whole records: ENSDF and XUNDL datasets, GNDS 2.0 files, counts of what each source holds."
+  }
+ ],
+ "components": {
+  "responses": {
+   "BadRequest": {
+    "description": "A parameter is missing or not valid.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "name and mt are required, e.g. /endf/xs?name=U-235&mt=18"
+      }
+     }
+    }
+   },
+   "Forbidden": {
+    "description": "The User-Agent looks like a crawler (bot, crawl, spider, indexer, externalagent, externalfetcher, slurp, scrapy). Empty body."
+   },
+   "NotFound": {
+    "description": "No such record, or a value the source does not hold.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "ENSDF has no nuclide 300U"
+      }
+     }
+    }
+   },
+   "TooManyRequests": {
+    "description": "Over this key's limit: 5 requests a second or 5,000 a day by default. Wait the number of seconds in retry-after, then retry.",
+    "headers": {
+     "retry-after": {
+      "description": "Seconds to wait before the next call.",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "Over this key's limit. Retry after 1 second."
+      }
+     }
+    }
+   },
+   "Unauthorized": {
+    "description": "No key, or a key that is unknown or revoked. The answer does not say which.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "no key": {
+        "value": {
+         "error": "This API needs a key. Create one at https://nsr.nysgpt.com/account."
+        }
+       },
+       "not valid": {
+        "value": {
+         "error": "That key is not valid."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What was wrong, in plain words."
+     }
+    },
+    "description": "Every error the API itself answers. Some carry more fields: /gnds adds job, the request that would compile the material."
+   },
+   "Graph": {
+    "type": "object",
+    "properties": {
+     "node": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "sub": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "label",
+       "sub",
+       "type"
+      ]
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string"
+        },
+        "id": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "sub": {
+         "type": "string"
+        },
+        "rel": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "label",
+        "rel",
+        "type"
+       ]
+      }
+     }
+    },
+    "required": [
+     "links",
+     "node"
+    ],
+    "description": "The node a record is drawn as in NSRgpt's Graph, and its links (rel: nuclide, reference, parent, decay_parent, exfor)."
+   }
+  },
+  "securitySchemes": {
+   "ApiKey": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "nsr_<id>_<secret>",
+    "description": "An NSRgpt API key, sent as Authorization: Bearer <key>. The header x-api-key: <key> is accepted too. Create one at https://nsr.nysgpt.com/account (free, with an account); the full key is shown once, at creation."
+   }
+  }
+ }
+}

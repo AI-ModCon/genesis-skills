@@ -1,0 +1,70 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/nsr_literature.py find --nuclide U-235 --reaction n,f --year-from 2024 --limit 5
+
+{
+ "source": "Nuclear Science References (NSR), National Nuclear Data Center, database of 2026-10-15",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/nsr?nuclide=U-235&reaction=n%2Cf&year_from=2024&page=1&limit=5"
+ ],
+ "match": "exact, newest first",
+ "total": 63,
+ "page": 1,
+ "limit": 5,
+ "papers": [
+  {
+   "key_number": "2026MO06",
+   "title": "Experimental reevaluation of $^{235}$U fission yields at the Egypt Second Research Reactor (ETRR-2)",
+   "authors": "N.M.A.Mohamed; F.S.Abdou; A.M.Othman; M.A.Elsaied; M.Shabib; A.G.A.Elnour; D.H.Daher; M.Soliman",
+   "year": 2026,
+   "reference": "Phys.Rev. C 113, 034604 (2026)",
+   "nuclides": "{235U}",
+   "reactions": "{\"(N,F)\"}",
+   "doi": "10.1103/kk53-sd41",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026MO06"
+  },
+  {
+   "key_number": "2026JA04",
+   "title": "Multilayer perceptron for fission yield predictions: A physics-guided approach",
+   "authors": "A.Jalili; F.Pan; A.X.Chen; J.P.Draayer",
+   "year": 2026,
+   "reference": "Phys.Rev. C 113, 034605 (2026)",
+   "nuclides": "{232Th,235U,238U}",
+   "reactions": "{\"(N,F)\"}",
+   "doi": "10.1103/j5dj-htxj",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026JA04"
+  },
+  {
+   "key_number": "2026HU04",
+   "title": "Core physics design of the offshore stationary lead-cooled reactor based on multiple nuclear data libraries",
+   "authors": "G.Huang; Y.Tao; P.Chen; Zh.Dai; L.Zhang; L.Gu",
+   "year": 2026,
+   "reference": "Ann.Nucl.Energy 232, 112251 (2026)",
+   "nuclides": "{235U}",
+   "reactions": "{\"(N,F)\"}",
+   "doi": "10.1016/j.anucene.2026.112251",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026HU04"
+  },
+  {
+   "key_number": "2026HA17",
+   "title": "Beta-delayed gamma spectra compilation and analysis following the thermal-neutron induced fission of $^{235}$U, $^{239,241}$Pu",
+   "authors": "Z.Harris; B.Hill; S.Kim; A.Mattera; E.A.McCutchan; O.Palaguachi; M.Seeley; A.A.Sonzogni",
+   "year": 2026,
+   "reference": "Nucl.Data Sheets 210, 225 (2026)",
+   "nuclides": "{100Nb,102Nb,106Tc,132Sb,133Sb,136I,139Xe,143Ba,144Ba,235U,239Pu,241Pu,86Br,88Br,90Kr,91Rb,94Sr,96Y,97Y,98Y,99Nb,99Zr}",
+   "reactions": "{\"(N,F)\"}",
+   "doi": "10.1016/j.nds.2026.04.002",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026HA17"
+  },
+  {
+   "key_number": "2026CH38",
+   "title": "Generation of fission yield covariance matrices and its application in uncertainty analysis of decay heat",
+   "authors": "W.-D.Chen; T.Ye; H.-R.Guo; J.-H.Chen; B.Yang; Y.-J.Ying",
+   "year": 2026,
+   "reference": "Nucl. Sci. Tech. 37, 101 (2026)",
+   "nuclides": "{235U}",
+   "reactions": "{\"(N,F)\"}",
+   "doi": "10.1007/s41365-026-01925-2",
+   "page": "https://nsr.nysgpt.com/datasets/nsr/2026CH38"
+  }
+ ]
+}
+(exit 0)

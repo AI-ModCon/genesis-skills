@@ -1,0 +1,44 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/nsr_literature.py search --query delayed neutron spectra U-235 --limit 5
+
+{
+ "source": "Nuclear Science References (NSR), National Nuclear Data Center, database of 2026-10-15",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/search?q=delayed+neutron+spectra+U-235&type=nsr&limit=5"
+ ],
+ "match": "ranked by words (BM25), best first",
+ "query": "delayed neutron spectra U-235",
+ "total": 41107,
+ "papers": [
+  {
+   "key_number": "1986SC17",
+   "title": "Search for Energy Dependence among Composite Delayed Neutron Spectra of U-235",
+   "score": 10.9583,
+   "page": "https://nsr.nysgpt.com/datasets/nsr/1986SC17"
+  },
+  {
+   "key_number": "1974EVZX",
+   "title": null,
+   "score": 9.81,
+   "page": "https://nsr.nysgpt.com/datasets/nsr/1974EVZX"
+  },
+  {
+   "key_number": "1992VI05",
+   "title": "Six-Group Decomposition of Composite Delayed Neutron Spectra from $^{235}$U Fission",
+   "score": 9.7692,
+   "page": "https://nsr.nysgpt.com/datasets/nsr/1992VI05"
+  },
+  {
+   "key_number": "1986MA28",
+   "title": "The Low Energy Part of Spectra Delayed Neutrons from Precursors of $^{87}$Br",
+   "score": 9.7359,
+   "page": "https://nsr.nysgpt.com/datasets/nsr/1986MA28"
+  },
+  {
+   "key_number": "1986GOZQ",
+   "title": "Delayed Neutron Spectra from Short Pulse Fast Fission of $^{235}$U",
+   "score": 9.6246,
+   "page": "https://nsr.nysgpt.com/datasets/nsr/1986GOZQ"
+  }
+ ]
+}
+(exit 0)

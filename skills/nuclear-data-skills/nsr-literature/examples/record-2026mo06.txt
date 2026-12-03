@@ -1,0 +1,22 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/nsr_literature.py record --key 2026MO06
+
+{
+ "source": "Nuclear Science References (NSR), National Nuclear Data Center, database of 2026-10-15",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/nsr/2026MO06"
+ ],
+ "page": "https://nsr.nysgpt.com/datasets/nsr/2026MO06",
+ "key_number": "2026MO06",
+ "year": 2026,
+ "reference": "Phys.Rev. C 113, 034604 (2026)",
+ "authors": "N.M.A.Mohamed; F.S.Abdou; A.M.Othman; M.A.Elsaied; M.Shabib; A.G.A.Elnour; D.H.Daher; M.Soliman",
+ "title": "Experimental reevaluation of $^{235}$U fission yields at the Egypt Second Research Reactor (ETRR-2)",
+ "doi": "10.1103/kk53-sd41",
+ "keywords": "NUCLEAR REACTIONS 235U(n,F), E thermal; measured fission products, E gamma,I gamma. 83,84Se,85Kr,87,88,89,90Kr,84Br,87,88Br,88,89,90,91Rb,91,92,93,94,95Sr,91,92,93,94,95Y,95,97Zr,95,97Nb,99Mo,101,102Mo,104,105Mo,99Tc,101,102Tc,104,105Tc,105Ru,105,106Rh,128,130Sn,129,130,131,132,133Sb,131,132,133,134,135Te,131,132,133,134,135,136,137I,133,135,137Xe,138,139,140Xe,137,138,139,140,141Cs,137Ba,138,139,140,141,142Ba,140,141,142La,145La,141Ce,143,144,145,146Ce,146,147Pr,149Pr,147,149,151Nd,151Pm; deduced cumulative yields of 106 fission fragments produced from the thermal-neutron-induced fission. Comparison with ENDF/B-VIII.1 and JEFF-3.3 nuclear data libraries. The Egypt Second Research Reactor (ETRR-2) and the Open-pool Australian Lightwater Reactor (OPAL).",
+ "nuclides": "{235U}",
+ "reactions": "{\"(N,F)\"}",
+ "exfor_keys": null,
+ "reference_type": "JOURNAL",
+ "entry_date": "2026-04-03"
+}
+(exit 0)

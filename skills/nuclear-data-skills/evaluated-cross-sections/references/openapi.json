@@ -1,0 +1,1725 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "NSRgpt data API",
+  "version": "2026-12-03",
+  "description": "Read-only nuclear data from NSRgpt's lake: evaluated libraries (ENDF-6), measurements (EXFOR), structure and decay (ENSDF, ICRP 107), literature (NSR, CINDA) and reference data. Every route is GET and answers JSON unless it says otherwise.\n\nKey: every call needs an API key, sent as Authorization: Bearer <key> (the header x-api-key: <key> is accepted too). Create one at https://nsr.nysgpt.com/account: it is free, with an account, and shown once. Without a key, or with one that is unknown or revoked, the API answers 401 with {error}. A revoked key can keep working for up to 60 seconds.\n\nLimits, per key: 5 requests a second and 5,000 a day, unless NSRgpt has raised them for that key. Past either, the API answers 429 with {error} and a retry-after header in seconds. Requests whose User-Agent contains bot, crawl, spider, indexer, externalagent, externalfetcher, slurp or scrapy are refused with an empty 403; send a User-Agent that names your tool.\n\nAnswers to keyed calls are not cached (cache-control: private, no-store). Energies are in eV unless a route says keV or MeV; cross sections in barns.\n\nVersions: info.version is the date of the last change to a response's shape. New routes and new fields do not change it. The contract's routes and why the others are out: docs/api/contract.md in the repository.\n\nExamples are real responses, cut to three rows and 400 characters a string; x-example-urls on each operation are the calls they came from."
+ },
+ "servers": [
+  {
+   "url": "https://nsr.nysgpt.com/api/v1",
+   "description": "NSRgpt's keyed address, GET and HEAD only; every call needs a key"
+  }
+ ],
+ "security": [
+  {
+   "ApiKey": []
+  }
+ ],
+ "paths": {
+  "/endf/materials": {
+   "get": {
+    "operationId": "endfMaterials",
+    "summary": "List the evaluated materials a library holds, filtered by release, sublibrary, element or name.",
+    "description": "The material index of every ENDF-6 release in the lake (ENDF-6 evaluations parsed into the lake: ENDF/B-VIII.1, VIII.0, VII.1, VII.0, VI.8, V, IV, III and II, JEFF-3.3, JENDL-5, TENDL-2023 and CENDL-3.2, plus the libraries JANIS lists). One row per release, sublibrary and MAT, with its files listed (file_name): ZA, Z, A, isomeric state, the evaluation's lab, date and authors, and how many File 3 sections and points it holds. kind is evaluated, or reconstructed for NNDC's POINT sets (with reconstruction and temperature). With name and release=all it answers which releases hold a nuclide.",
+    "tags": [
+     "Cross sections"
+    ],
+    "parameters": [
+     {
+      "name": "release",
+      "in": "query",
+      "required": false,
+      "description": "The library, or all for every release: B-VIII.1, B-VIII.0, B-VII.1, B-VII.0, B-VI.8, B-V, B-IV, B-III, B-II, JEFF-3.3, JENDL-5, TENDL-2023, CENDL-3.2.",
+      "schema": {
+       "type": "string",
+       "default": "B-VIII.1"
+      },
+      "example": "B-VIII.1"
+     },
+     {
+      "name": "sublibrary",
+      "in": "query",
+      "required": false,
+      "description": "Keep one sublibrary (neutrons, protons, decay, nfy, …). Also accepted as sub.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "neutrons"
+     },
+     {
+      "name": "z",
+      "in": "query",
+      "required": false,
+      "description": "Keep one element by its atomic number.",
+      "schema": {
+       "type": "integer"
+      },
+      "example": 92
+     },
+     {
+      "name": "name",
+      "in": "query",
+      "required": false,
+      "description": "Keep one material by name.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "U-235"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "total": {
+           "type": "number"
+          },
+          "rows": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "release": {
+              "type": "string"
+             },
+             "sublibrary": {
+              "type": "string"
+             },
+             "folder": {
+              "type": "string"
+             },
+             "mat": {
+              "type": "number"
+             },
+             "za": {
+              "type": "number"
+             },
+             "z": {
+              "type": "number"
+             },
+             "a": {
+              "type": "number"
+             },
+             "liso": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "name": {
+              "type": "string"
+             },
+             "zsymam": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "awr": {
+              "type": "number"
+             },
+             "temp_k": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "nsub": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "lrp": {
+              "type": "number"
+             },
+             "n_mf3_sections": {
+              "type": "number"
+             },
+             "n_points": {
+              "type": "number"
+             },
+             "lab": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "edate": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "authors": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "file_name": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "kind": {
+              "type": "string"
+             },
+             "reconstruction": {
+              "type": "string"
+             },
+             "temperature": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "a",
+             "authors",
+             "awr",
+             "edate",
+             "file_name",
+             "folder",
+             "kind",
+             "lab",
+             "liso",
+             "lrp",
+             "mat",
+             "n_mf3_sections",
+             "n_points",
+             "name",
+             "nsub",
+             "release",
+             "sublibrary",
+             "temp_k",
+             "z",
+             "za",
+             "zsymam"
+            ]
+           }
+          }
+         },
+         "required": [
+          "rows",
+          "total"
+         ]
+        },
+        "example": {
+         "total": 12,
+         "rows": [
+          {
+           "release": "B-VIII.1",
+           "sublibrary": "neutrons",
+           "folder": "neutrons-version.VIII.1",
+           "mat": 9213,
+           "za": 92230,
+           "z": 92,
+           "a": 230,
+           "liso": 0,
+           "name": "U-230",
+           "zsymam": "92-U -230",
+           "awr": 228.058,
+           "temp_k": 0,
+           "nsub": 10,
+           "lrp": 0,
+           "n_mf3_sections": 20,
+           "n_points": 2522,
+           "lab": "JAEA+",
+           "edate": "EVAL-FEB10",
+           "authors": "O.Iwamoto, T.Nakagawa, et al.",
+           "file_name": [
+            "./neutrons-version.VIII.1/n-092_U_230.endf"
+           ],
+           "kind": "evaluated"
+          },
+          {
+           "release": "B-VIII.1",
+           "sublibrary": "neutrons",
+           "folder": "neutrons-version.VIII.1",
+           "mat": 9216,
+           "za": 92231,
+           "z": 92,
+           "a": 231,
+           "liso": 0,
+           "name": "U-231",
+           "zsymam": "92-U -231",
+           "awr": 229.052,
+           "temp_k": 0,
+           "nsub": 10,
+           "lrp": 0,
+           "n_mf3_sections": 18,
+           "n_points": 1141,
+           "lab": "JAEA+",
+           "edate": "EVAL-FEB10",
+           "authors": "O.Iwamoto, T.Nakagawa, et al.",
+           "file_name": [
+            "./neutrons-version.VIII.1/n-092_U_231.endf"
+           ],
+           "kind": "evaluated"
+          },
+          {
+           "release": "B-VIII.1",
+           "sublibrary": "neutrons",
+           "folder": "neutrons-version.VIII.1",
+           "mat": 9219,
+           "za": 92232,
+           "z": 92,
+           "a": 232,
+           "liso": 0,
+           "name": "U-232",
+           "zsymam": "92-U -232",
+           "awr": 230.044,
+           "temp_k": 0,
+           "nsub": 10,
+           "lrp": 1,
+           "n_mf3_sections": 29,
+           "n_points": 5533,
+           "lab": "JAEA+",
+           "edate": "EVAL-JAN10",
+           "authors": "O.Iwamoto, T.Nakagawa, et al.",
+           "file_name": [
+            "./neutrons-version.VIII.1/n-092_U_232.endf"
+           ],
+           "kind": "evaluated"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/endf/materials?release=B-VIII.1&sublibrary=neutrons&z=92",
+     "/endf/materials?name=U-235&release=all"
+    ],
+    "x-error-example-urls": [
+     "/endf/materials?z=x",
+     "/endf/materials?release=B-X"
+    ],
+    "x-audit": {
+     "median_ms": 2208.5,
+     "max_bytes": 49563
+    }
+   }
+  },
+  "/endf/material/{release}/{mat}": {
+   "get": {
+    "operationId": "endfMaterial",
+    "summary": "One evaluated material: its header, the list of sections (which reactions it holds) and one section's lines.",
+    "description": "One material of ENDF-6 evaluations parsed into the lake: ENDF/B-VIII.1, VIII.0, VII.1, VII.0, VI.8, V, IV, III and II, JEFF-3.3, JENDL-5, TENDL-2023 and CENDL-3.2, plus the libraries JANIS lists: the File 1 header fields (ZA, AWR, lab, evaluation date, authors, description), every section it holds as {mf, mt, reaction, line_count} (so the reactions it covers), and the ENDF-6 lines of the section mf and mt pick (default the description, MF1 MT451). graph lists the nuclide it belongs to.",
+    "tags": [
+     "Cross sections"
+    ],
+    "parameters": [
+     {
+      "name": "release",
+      "in": "path",
+      "required": true,
+      "description": "The library: B-VIII.1, B-VIII.0, B-VII.1, B-VII.0, B-VI.8, B-V, B-IV, B-III, B-II, JEFF-3.3, JENDL-5, TENDL-2023, CENDL-3.2 and the JANIS-listed releases.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "B-VIII.1"
+     },
+     {
+      "name": "mat",
+      "in": "path",
+      "required": true,
+      "description": "The ENDF material number (/endf/materials gives it).",
+      "schema": {
+       "type": "integer"
+      },
+      "example": 9228
+     },
+     {
+      "name": "sub",
+      "in": "query",
+      "required": false,
+      "description": "The sublibrary: neutrons, protons, photo, decay, nfy, sfy, tsl and the others the library holds.",
+      "schema": {
+       "type": "string",
+       "default": "neutrons"
+      },
+      "example": "neutrons"
+     },
+     {
+      "name": "mf",
+      "in": "query",
+      "required": false,
+      "description": "The file of the section whose lines come back.",
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "example": 3
+     },
+     {
+      "name": "mt",
+      "in": "query",
+      "required": false,
+      "description": "The section's reaction number.",
+      "schema": {
+       "type": "integer",
+       "default": 451
+      },
+      "example": 18
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "release": {
+           "type": "string"
+          },
+          "mat": {
+           "type": "number"
+          },
+          "sublibrary": {
+           "type": "string"
+          },
+          "material": {
+           "type": "object",
+           "properties": {
+            "za": {
+             "type": "number"
+            },
+            "zsymam": {
+             "type": "string"
+            },
+            "awr": {
+             "type": "number"
+            },
+            "temp_k": {
+             "type": "number"
+            },
+            "lis": {
+             "type": "number"
+            },
+            "liso": {
+             "type": "number"
+            },
+            "nlib": {
+             "type": "number"
+            },
+            "nver": {
+             "type": "number"
+            },
+            "alab": {
+             "type": "string"
+            },
+            "edate": {
+             "type": "string"
+            },
+            "auth": {
+             "type": "string"
+            },
+            "ref": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "ddate": {
+             "type": "string"
+            },
+            "rdate": {
+             "type": "string"
+            },
+            "endate": {
+             "type": "string"
+            },
+            "hsub": {
+             "type": "string"
+            },
+            "description": {
+             "type": "string"
+            },
+            "file_name": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "alab",
+            "auth",
+            "awr",
+            "ddate",
+            "description",
+            "edate",
+            "endate",
+            "file_name",
+            "hsub",
+            "lis",
+            "liso",
+            "nlib",
+            "nver",
+            "rdate",
+            "ref",
+            "temp_k",
+            "za",
+            "zsymam"
+           ]
+          },
+          "sections": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "mf": {
+              "type": "number"
+             },
+             "mt": {
+              "type": "number"
+             },
+             "reaction": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "line_count": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "line_count",
+             "mf",
+             "mt",
+             "reaction"
+            ]
+           }
+          },
+          "text": {
+           "type": "object",
+           "properties": {
+            "mf": {
+             "type": "number"
+            },
+            "mt": {
+             "type": "number"
+            },
+            "lines": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "lines",
+            "mf",
+            "mt"
+           ]
+          },
+          "graph": {
+           "$ref": "#/components/schemas/Graph"
+          }
+         },
+         "required": [
+          "graph",
+          "mat",
+          "material",
+          "release",
+          "sections",
+          "sublibrary",
+          "text"
+         ]
+        },
+        "example": {
+         "release": "B-VIII.1",
+         "mat": 9228,
+         "sublibrary": "neutrons",
+         "material": {
+          "za": 92235,
+          "zsymam": " 92-U -235",
+          "awr": 233.0248,
+          "temp_k": 0,
+          "lis": 0,
+          "liso": 0,
+          "nlib": 0,
+          "nver": 8,
+          "alab": "IAEA",
+          "edate": "EVAL-FEB23",
+          "auth": "LANL/INDEN Collaboration",
+          "ref": null,
+          "ddate": "DIST-AUG24",
+          "rdate": "REV1-JUN24",
+          "endate": "20240830",
+          "hsub": "---- ENDF/B-VIII.1    MATERIAL 9228         REVISION 1\n----- INCIDENT-NEUTRON DATA\n------ ENDF-6",
+          "description": "****************************************************************\nChanges in ENDF/B-VIII.1, see B81 big paper(NUCL DATA SHEETS 2025)\n\nRRR: Updated res. par. below 20 eV (ORNL+IAEA) to fit RPI data\nChanges in nubar driven by new LANL evaluation + INDEN insights\nPFNS: New LANL evaluation + INDEN tweaks in the RRR/URR\nINDEN file: u235ib46o28t6DNcnu5ef0ST25t MAR23\nCross section calculations from:\nR. Ca…",
+          "file_name": "./neutrons-version.VIII.1/n-092_U_235.endf"
+         },
+         "sections": [
+          {
+           "mf": 1,
+           "mt": 451,
+           "reaction": null,
+           "line_count": 821
+          },
+          {
+           "mf": 1,
+           "mt": 452,
+           "reaction": null,
+           "line_count": 35
+          },
+          {
+           "mf": 1,
+           "mt": 455,
+           "reaction": null,
+           "line_count": 7
+          }
+         ],
+         "text": {
+          "mf": 3,
+          "mt": 18,
+          "lines": " 9.223500+4 2.330248+2          0          0          0          09228 3 18\n 1.940770+8 1.940770+8          0          0          1        8019228 3 18\n        801          2          0          0          0          09228 3 18\n 1.000000-5 0.000000+0 2.250000+3 0.000000+0 2.250000+3 5.310210+09228 3 18\n 2.250300+3 6.033217+0 2.253600+3 6.391060+0 2.256100+3 6.457323+09228 3 18\n 2.256600+3 6.174486…"
+         },
+         "graph": {
+          "node": {
+           "type": "material",
+           "id": "B-VIII.1:9228",
+           "label": "92-U -235",
+           "sub": "ENDF/B-VIII.1 MAT 9228"
+          },
+          "links": [
+           {
+            "type": "nuclide",
+            "id": "235U",
+            "label": "235U",
+            "sub": "Z=92 N=143",
+            "rel": "nuclide"
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/endf/material/B-VIII.1/9228?sub=neutrons&mf=3&mt=18",
+     "/endf/material/B-VIII.1/2725"
+    ],
+    "x-error-example-urls": [
+     "/endf/material/B-X/9228",
+     "/endf/material/B-VIII.1/1"
+    ],
+    "x-audit": {
+     "median_ms": 1016,
+     "max_bytes": 63271
+    }
+   }
+  },
+  "/endf/mt": {
+   "get": {
+    "operationId": "endfMt",
+    "summary": "The ENDF reaction numbers (MT) present in the lake, each with its reaction and name.",
+    "description": "The MT numbers that appear in the parsed ENDF-6 libraries, with the reaction as ENDF-102 writes it ((z,f)) and its name.",
+    "tags": [
+     "Cross sections"
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "rows": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "mt": {
+              "type": "number"
+             },
+             "reaction": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "name": {
+              "type": "string"
+             },
+             "description": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "description",
+             "mt",
+             "name",
+             "reaction"
+            ]
+           }
+          }
+         },
+         "required": [
+          "rows"
+         ]
+        },
+        "example": {
+         "rows": [
+          {
+           "mt": 1,
+           "reaction": "(z,total)",
+           "name": "total",
+           "description": "total; ENDF-102 MT 1"
+          },
+          {
+           "mt": 2,
+           "reaction": "(z,z0)",
+           "name": "elastic scattering",
+           "description": "elastic scattering; ENDF-102 MT 2"
+          },
+          {
+           "mt": 3,
+           "reaction": "(z,nonelas)",
+           "name": "nonelastic",
+           "description": "nonelastic; ENDF-102 MT 3"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/endf/mt"
+    ],
+    "x-error-example-urls": [],
+    "x-audit": {
+     "median_ms": 135,
+     "max_bytes": 48347
+    }
+   }
+  },
+  "/endf/xs": {
+   "get": {
+    "operationId": "endfXs",
+    "summary": "One evaluated cross section as energy and value arrays, per release, optionally cut to an energy window.",
+    "description": "One material and reaction (MT) from ENDF-6 evaluations parsed into the lake: ENDF/B-VIII.1, VIII.0, VII.1, VII.0, VI.8, V, IV, III and II, JEFF-3.3, JENDL-5, TENDL-2023 and CENDL-3.2, plus the libraries JANIS lists, energies in eV and cross sections in barns. Inside a resonance range File 3 holds only the background to the resonances, so each release is served from a reconstructed curve where one is held: NNDC's pointwise library (POINT) for ENDF/B-VIII.1 and VIII.0 at the asked temperature, a reconstruction made in advance (JEFF-3.1), else JANIS's own curve at 293.6 K when no other temperature was asked for (most other libraries). reconstruction names which (point, recon, janis; null for File 3), release_served the set, temp_served its temperature. Where no reconstruction holds the section, File 3 is served without its resonance ranges (resolved, and unresolved unless LSSF=1, where File 3 is the whole average cross section): the series starts above them, omitted says where, and note says why; raw=1 returns those points too, each flagged in background_only. Every series carries resonance_ranges. Every series, from any release or reconstruction, is thinned for charting by one rule, the lowest and highest point in each of 20,000 log-energy steps over its range (thinned, n_points, n_served), so a window never holds more points than the whole curve. emin and emax cut each series to the window plus one point each side. A release the lake does not hold comes back with held: false; when nothing is found the 404 carries error.",
+    "tags": [
+     "Cross sections"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "query",
+      "required": true,
+      "description": "The material or nuclide: U-235, u235, 235U and U235 all work.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "U-235"
+     },
+     {
+      "name": "mt",
+      "in": "query",
+      "required": true,
+      "description": "The ENDF reaction number: 1 total, 2 elastic, 18 fission, 102 capture; /endf/mt lists them.",
+      "schema": {
+       "type": "integer"
+      },
+      "example": 18
+     },
+     {
+      "name": "release",
+      "in": "query",
+      "required": false,
+      "description": "The evaluated library: B-VIII.1, B-VIII.0, B-VII.1, B-VII.0, B-VI.8, B-V, B-IV, B-III, B-II, JEFF-3.3, JENDL-5, TENDL-2023, CENDL-3.2.",
+      "schema": {
+       "type": "string",
+       "default": "B-VIII.1"
+      },
+      "example": "B-VIII.1"
+     },
+     {
+      "name": "compare",
+      "in": "query",
+      "required": false,
+      "description": "More releases to answer beside release, comma-separated.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "JEFF-3.3,JENDL-5"
+     },
+     {
+      "name": "sub",
+      "in": "query",
+      "required": false,
+      "description": "The sublibrary: neutrons, protons, photo, decay, nfy, sfy, tsl and the others the library holds.",
+      "schema": {
+       "type": "string",
+       "default": "neutrons"
+      },
+      "example": "neutrons"
+     },
+     {
+      "name": "temp",
+      "in": "query",
+      "required": false,
+      "description": "The temperature of the reconstructed (POINT) series; 0, 293.6 and room also work.",
+      "schema": {
+       "type": "string",
+       "default": "0K",
+       "enum": [
+        "0K",
+        "293.6K",
+        "600K",
+        "900K",
+        "1200K",
+        "1500K",
+        "1800K"
+       ]
+      },
+      "example": "293.6K"
+     },
+     {
+      "name": "point",
+      "in": "query",
+      "required": false,
+      "description": "0 serves File 3 instead of a reconstructed curve, still without its resonance ranges.",
+      "schema": {
+       "type": "string",
+       "default": "1",
+       "enum": [
+        "0",
+        "1"
+       ]
+      },
+      "example": "1"
+     },
+     {
+      "name": "raw",
+      "in": "query",
+      "required": false,
+      "description": "1 serves File 3 as evaluated with every point, those inside a resonance range flagged in background_only.",
+      "schema": {
+       "type": "string",
+       "default": "0",
+       "enum": [
+        "0",
+        "1"
+       ]
+      },
+      "example": "0"
+     },
+     {
+      "name": "emin",
+      "in": "query",
+      "required": false,
+      "description": "Lower energy of the window, eV.",
+      "schema": {
+       "type": "number"
+      },
+      "example": 9000
+     },
+     {
+      "name": "emax",
+      "in": "query",
+      "required": false,
+      "description": "Upper energy of the window, eV.",
+      "schema": {
+       "type": "number"
+      },
+      "example": 18000
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "mt": {
+           "type": "number"
+          },
+          "sublibrary": {
+           "type": "string"
+          },
+          "temp": {
+           "type": "string"
+          },
+          "release_served": {
+           "type": "string"
+          },
+          "reaction": {
+           "type": "string"
+          },
+          "mt_name": {
+           "type": "string"
+          },
+          "units": {
+           "type": "object",
+           "properties": {
+            "energy": {
+             "type": "string"
+            },
+            "xs": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "energy",
+            "xs"
+           ]
+          },
+          "series": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "release": {
+              "type": "string"
+             },
+             "sublibrary": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "z": {
+              "type": "number"
+             },
+             "a": {
+              "type": "number"
+             },
+             "liso": {
+              "type": "number"
+             },
+             "za": {
+              "type": "number"
+             },
+             "mat": {
+              "type": "number"
+             },
+             "mt": {
+              "type": "number"
+             },
+             "n_points": {
+              "type": "number"
+             },
+             "e_min": {
+              "type": "number"
+             },
+             "e_max": {
+              "type": "number"
+             },
+             "interp_nbt": {
+              "type": "array",
+              "items": {
+               "type": "number"
+              }
+             },
+             "interp_law": {
+              "type": "array",
+              "items": {
+               "type": "number"
+              }
+             },
+             "qm": {
+              "type": "number"
+             },
+             "qi": {
+              "type": "number"
+             },
+             "lr": {
+              "type": "number"
+             },
+             "n_served": {
+              "type": "number"
+             },
+             "thinned": {
+              "type": "boolean"
+             },
+             "energy_ev": {
+              "type": "array",
+              "items": {
+               "type": "number"
+              }
+             },
+             "xs_barn": {
+              "type": "array",
+              "items": {
+               "type": "number"
+              }
+             },
+             "release_served": {
+              "type": "string"
+             },
+             "held": {
+              "type": "boolean"
+             },
+             "reconstruction": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "resonance_ranges": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "kind": {
+                 "type": "string"
+                },
+                "emin_ev": {
+                 "type": "number"
+                },
+                "emax_ev": {
+                 "type": "number"
+                },
+                "lrf": {
+                 "type": "number"
+                },
+                "lssf": {
+                 "type": "number"
+                }
+               },
+               "required": [
+                "emax_ev",
+                "emin_ev",
+                "kind",
+                "lrf"
+               ]
+              }
+             },
+             "temp_served": {
+              "type": "string"
+             },
+             "note": {
+              "type": "string"
+             },
+             "n_window": {
+              "type": "number"
+             },
+             "window": {
+              "type": "object",
+              "properties": {
+               "emin_ev": {
+                "type": "number"
+               },
+               "emax_ev": {
+                "type": "number"
+               }
+              },
+              "required": [
+               "emax_ev",
+               "emin_ev"
+              ]
+             },
+             "computed": {},
+             "omitted": {
+              "type": "object",
+              "properties": {
+               "emin_ev": {
+                "type": "number"
+               },
+               "emax_ev": {
+                "type": "number"
+               },
+               "n_points": {
+                "type": "number"
+               }
+              },
+              "required": [
+               "emax_ev",
+               "emin_ev",
+               "n_points"
+              ]
+             }
+            },
+            "required": [
+             "a",
+             "e_max",
+             "e_min",
+             "energy_ev",
+             "held",
+             "interp_law",
+             "interp_nbt",
+             "liso",
+             "lr",
+             "mat",
+             "mt",
+             "n_points",
+             "n_served",
+             "name",
+             "note",
+             "qi",
+             "qm",
+             "reconstruction",
+             "release",
+             "release_served",
+             "resonance_ranges",
+             "sublibrary",
+             "thinned",
+             "xs_barn",
+             "z",
+             "za"
+            ]
+           }
+          }
+         },
+         "required": [
+          "mt",
+          "mt_name",
+          "name",
+          "reaction",
+          "release_served",
+          "series",
+          "sublibrary",
+          "temp",
+          "units"
+         ]
+        },
+        "example": {
+         "name": "U-235",
+         "mt": 18,
+         "sublibrary": "neutrons",
+         "temp": "0K",
+         "release_served": "B-VIII.1-point-0K",
+         "reaction": "(z,f)",
+         "mt_name": "fission",
+         "units": {
+          "energy": "eV",
+          "xs": "barn"
+         },
+         "series": [
+          {
+           "release": "B-VIII.1",
+           "sublibrary": "neutrons",
+           "name": "U-235",
+           "z": 92,
+           "a": 235,
+           "liso": 0,
+           "za": 92235,
+           "mat": 9228,
+           "mt": 18,
+           "n_points": 742693,
+           "e_min": 1e-05,
+           "e_max": 30000000,
+           "interp_nbt": [
+            71
+           ],
+           "interp_law": [
+            2
+           ],
+           "qm": 194077000,
+           "qi": 194077000,
+           "lr": 0,
+           "n_served": 10792,
+           "thinned": true,
+           "energy_ev": [
+            8917.6,
+            9000.2,
+            9134.2
+           ],
+           "xs_barn": [
+            2.683459,
+            2.384759,
+            3.56071
+           ],
+           "release_served": "B-VIII.1-point-0K",
+           "held": true,
+           "reconstruction": "point",
+           "resonance_ranges": [
+            {
+             "kind": "resolved",
+             "emin_ev": 1e-05,
+             "emax_ev": 2250,
+             "lrf": 3
+            },
+            {
+             "kind": "unresolved",
+             "emin_ev": 2250,
+             "emax_ev": 25000,
+             "lrf": 2,
+             "lssf": 1
+            }
+           ],
+           "temp_served": "0K",
+           "note": "reconstructed pointwise data (NNDC POINT, 0K); thinned for charting to 10,792 of 742,693 points (lowest and highest in each log-energy step)",
+           "n_window": 71,
+           "window": {
+            "emin_ev": 9000,
+            "emax_ev": 18000
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/endf/xs?name=U-235&mt=18&emin=9e3&emax=1.8e4",
+     "/endf/xs?name=U-235&mt=18&release=B-VIII.1&compare=JEFF-3.3,JENDL-5&emin=9e3&emax=1.8e4",
+     "/endf/xs?name=Fe-56&mt=102&temp=293.6K&emin=1e3&emax=1e5",
+     "/endf/xs?name=Co-59&mt=102",
+     "/endf/xs?name=Fe-56&mt=102&release=TENDL-2023&emin=1e5&emax=2e6"
+    ],
+    "x-error-example-urls": [
+     "/endf/xs?name=U-235&mt=x",
+     "/endf/xs?name=U-235&mt=999"
+    ],
+    "x-audit": {
+     "median_ms": 611,
+     "max_bytes": 116560
+    }
+   }
+  },
+  "/exfor/points": {
+   "get": {
+    "operationId": "exforPoints",
+    "summary": "Every measured data point of every EXFOR dataset the search fields match, for plotting beside an evaluation.",
+    "description": "The search fields of /exfor/search, answered with the points: energies in eV and values in the dataset's base unit (barns for SIG), sorted by dataset then energy. C5 values where C5 (2023-08-28) holds the dataset, else J4 (2026-10-28) converted with the EXFOR dictionary's unit factors. Datasets that combine reactions (ratios, sums) match but carry no points and say so in excluded. At most 2,000 datasets; limit points, default 20,000, at most 50,000 (truncated).",
+    "tags": [
+     "Measurements"
+    ],
+    "parameters": [
+     {
+      "name": "target",
+      "in": "query",
+      "required": true,
+      "description": "The target.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "U-235"
+     },
+     {
+      "name": "reaction",
+      "in": "query",
+      "required": false,
+      "description": "The reaction.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "N,F"
+     },
+     {
+      "name": "quantity",
+      "in": "query",
+      "required": false,
+      "description": "The quantity code.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "SIG"
+     },
+     {
+      "name": "emin",
+      "in": "query",
+      "required": false,
+      "description": "Lower incident energy, eV; also cuts the points.",
+      "schema": {
+       "type": "number"
+      },
+      "example": 9000
+     },
+     {
+      "name": "emax",
+      "in": "query",
+      "required": false,
+      "description": "Upper incident energy, eV; also cuts the points.",
+      "schema": {
+       "type": "number"
+      },
+      "example": 18000
+     },
+     {
+      "name": "author",
+      "in": "query",
+      "required": false,
+      "description": "As /exfor/search.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "Carlson"
+     },
+     {
+      "name": "year",
+      "in": "query",
+      "required": false,
+      "description": "As /exfor/search.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "1990..2000"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "At most this many points, up to 50,000.",
+      "schema": {
+       "type": "integer",
+       "default": 20000
+      },
+      "example": 20000
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "datasets": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "dataset_id": {
+              "type": "string"
+             },
+             "subentry": {
+              "type": "string"
+             },
+             "entry": {
+              "type": "string"
+             },
+             "author": {
+              "type": "string"
+             },
+             "year": {
+              "type": "number"
+             },
+             "institute": {
+              "type": "string"
+             },
+             "reaction": {
+              "type": "string"
+             },
+             "quantity": {
+              "type": "string"
+             },
+             "units": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "n": {
+              "type": "number"
+             },
+             "excluded": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "author",
+             "dataset_id",
+             "entry",
+             "institute",
+             "n",
+             "quantity",
+             "reaction",
+             "subentry",
+             "units",
+             "year"
+            ]
+           }
+          },
+          "points": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "dataset_id": {
+              "type": "string"
+             },
+             "e_ev": {
+              "type": "number"
+             },
+             "de_ev": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "xs_b": {
+              "type": "number"
+             },
+             "dxs_b": {
+              "type": [
+               "number",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "dataset_id",
+             "de_ev",
+             "dxs_b",
+             "e_ev",
+             "xs_b"
+            ]
+           }
+          },
+          "total": {
+           "type": "number"
+          },
+          "limit": {
+           "type": "number"
+          },
+          "truncated": {
+           "type": "boolean"
+          },
+          "source": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "datasets",
+          "limit",
+          "points",
+          "source",
+          "total",
+          "truncated"
+         ]
+        },
+        "example": {
+         "datasets": [
+          {
+           "dataset_id": "10057004",
+           "subentry": "10057004",
+           "entry": "10057",
+           "author": "J.D.Cramer",
+           "year": 1970,
+           "institute": "1USALAS",
+           "reaction": "N,F",
+           "quantity": ",SIG",
+           "units": "B",
+           "n": 8
+          },
+          {
+           "dataset_id": "10120002",
+           "subentry": "10120002",
+           "entry": "10120",
+           "author": "J.R.LEMLEY",
+           "year": 1971,
+           "institute": "1USALAS",
+           "reaction": "N,F",
+           "quantity": ",SIG",
+           "units": "B",
+           "n": 223
+          },
+          {
+           "dataset_id": "10170002",
+           "subentry": "10170002",
+           "entry": "10170",
+           "author": "C.D.Bowman",
+           "year": 1970,
+           "institute": "1USALRL",
+           "reaction": "N,F",
+           "quantity": ",SIG",
+           "units": "B",
+           "n": 347
+          }
+         ],
+         "points": [
+          {
+           "dataset_id": "10057004",
+           "e_ev": 9099.53,
+           "de_ev": null,
+           "xs_b": 3.3751,
+           "dxs_b": 1.1542842
+          },
+          {
+           "dataset_id": "10057004",
+           "e_ev": 9212.51,
+           "de_ev": null,
+           "xs_b": 3.5047,
+           "dxs_b": 1.2080702
+          },
+          {
+           "dataset_id": "10057004",
+           "e_ev": 9327.6,
+           "de_ev": null,
+           "xs_b": 3.3468,
+           "dxs_b": 1.1656905
+          }
+         ],
+         "total": 4156,
+         "limit": 20000,
+         "truncated": false,
+         "source": "C5 2023-08-28, else J4 2026-10-28 converted with the EXFOR dictionary's unit factors"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/exfor/points?target=U-235&reaction=N,F&quantity=SIG&emin=9e3&emax=1.8e4",
+     "/exfor/points?target=Co-59&reaction=N,G&quantity=SIG&emin=1e5&emax=2e6&limit=500"
+    ],
+    "x-error-example-urls": [
+     "/exfor/points?target=U-235&reaction=N,F&quantity=SIG&limit=x",
+     "/exfor/points"
+    ],
+    "x-audit": {
+     "median_ms": 742,
+     "max_bytes": 368660
+    }
+   }
+  }
+ },
+ "tags": [
+  {
+   "name": "Cross sections",
+   "description": "Evaluated nuclear data from the ENDF-6 libraries: cross sections, their uncertainties, resonance parameters, angular and energy distributions, and the sweep that ranks where measurements and evaluations disagree."
+  },
+  {
+   "name": "Measurements",
+   "description": "Experimental reaction data from EXFOR: the dataset index, data points, entries and subentries."
+  }
+ ],
+ "components": {
+  "responses": {
+   "BadRequest": {
+    "description": "A parameter is missing or not valid.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "name and mt are required, e.g. /endf/xs?name=U-235&mt=18"
+      }
+     }
+    }
+   },
+   "Forbidden": {
+    "description": "The User-Agent looks like a crawler (bot, crawl, spider, indexer, externalagent, externalfetcher, slurp, scrapy). Empty body."
+   },
+   "NotFound": {
+    "description": "No such record, or a value the source does not hold.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "ENSDF has no nuclide 300U"
+      }
+     }
+    }
+   },
+   "TooManyRequests": {
+    "description": "Over this key's limit: 5 requests a second or 5,000 a day by default. Wait the number of seconds in retry-after, then retry.",
+    "headers": {
+     "retry-after": {
+      "description": "Seconds to wait before the next call.",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "Over this key's limit. Retry after 1 second."
+      }
+     }
+    }
+   },
+   "Unauthorized": {
+    "description": "No key, or a key that is unknown or revoked. The answer does not say which.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "no key": {
+        "value": {
+         "error": "This API needs a key. Create one at https://nsr.nysgpt.com/account."
+        }
+       },
+       "not valid": {
+        "value": {
+         "error": "That key is not valid."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What was wrong, in plain words."
+     }
+    },
+    "description": "Every error the API itself answers. Some carry more fields: /gnds adds job, the request that would compile the material."
+   },
+   "Graph": {
+    "type": "object",
+    "properties": {
+     "node": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "sub": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "label",
+       "sub",
+       "type"
+      ]
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string"
+        },
+        "id": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "sub": {
+         "type": "string"
+        },
+        "rel": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "label",
+        "rel",
+        "type"
+       ]
+      }
+     }
+    },
+    "required": [
+     "links",
+     "node"
+    ],
+    "description": "The node a record is drawn as in NSRgpt's Graph, and its links (rel: nuclide, reference, parent, decay_parent, exfor)."
+   }
+  },
+  "securitySchemes": {
+   "ApiKey": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "nsr_<id>_<secret>",
+    "description": "An NSRgpt API key, sent as Authorization: Bearer <key>. The header x-api-key: <key> is accepted too. Create one at https://nsr.nysgpt.com/account (free, with an account); the full key is shown once, at creation."
+   }
+  }
+ }
+}

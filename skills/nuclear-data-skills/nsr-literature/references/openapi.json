@@ -1,0 +1,790 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "NSRgpt data API",
+  "version": "2026-12-03",
+  "description": "Read-only nuclear data from NSRgpt's lake: evaluated libraries (ENDF-6), measurements (EXFOR), structure and decay (ENSDF, ICRP 107), literature (NSR, CINDA) and reference data. Every route is GET and answers JSON unless it says otherwise.\n\nKey: every call needs an API key, sent as Authorization: Bearer <key> (the header x-api-key: <key> is accepted too). Create one at https://nsr.nysgpt.com/account: it is free, with an account, and shown once. Without a key, or with one that is unknown or revoked, the API answers 401 with {error}. A revoked key can keep working for up to 60 seconds.\n\nLimits, per key: 5 requests a second and 5,000 a day, unless NSRgpt has raised them for that key. Past either, the API answers 429 with {error} and a retry-after header in seconds. Requests whose User-Agent contains bot, crawl, spider, indexer, externalagent, externalfetcher, slurp or scrapy are refused with an empty 403; send a User-Agent that names your tool.\n\nAnswers to keyed calls are not cached (cache-control: private, no-store). Energies are in eV unless a route says keV or MeV; cross sections in barns.\n\nVersions: info.version is the date of the last change to a response's shape. New routes and new fields do not change it. The contract's routes and why the others are out: docs/api/contract.md in the repository.\n\nExamples are real responses, cut to three rows and 400 characters a string; x-example-urls on each operation are the calls they came from."
+ },
+ "servers": [
+  {
+   "url": "https://nsr.nysgpt.com/api/v1",
+   "description": "NSRgpt's keyed address, GET and HEAD only; every call needs a key"
+  }
+ ],
+ "security": [
+  {
+   "ApiKey": []
+  }
+ ],
+ "paths": {
+  "/nsr": {
+   "get": {
+    "operationId": "nsrFilter",
+    "summary": "NSR papers by exact nuclide, reaction or author, optionally by year, newest first.",
+    "description": "Nuclear Science References (NSR database of 2026-10-15), 255,315 papers. Exact matches, not ranked words (for those, /search?type=nsr). nuclide matches a nuclide the paper reports, normalised as the other routes do (U-235, 235U and u235 are 235U), or an element symbol, which NSR lists for natural targets (Zn). reaction matches one of the paper's reactions exactly after case and spacing are normalised; NSR writes them upper case in parentheses, such as (N,F) for neutron-induced fission and (N,G) for neutron capture, and n,f or (n, f) are read as (N,F). A reaction is not tied to a nuclide: nuclide=U-235&reaction=n,f is the papers that report U-235 and an (N,F) reaction. author matches a surname (Sonzogni), or the whole author as NSR writes it when it holds a full stop (A.A.Sonzogni). At least one of nuclide, reaction or author is required. Each result's key_number gives the full record at /nsr/{key}; nuclides and reactions are as /nsr/{key} gives them; doi only when NSR has one.",
+    "tags": [
+     "Literature"
+    ],
+    "parameters": [
+     {
+      "name": "nuclide",
+      "in": "query",
+      "required": false,
+      "description": "A nuclide (U-235, 235U, u235) or an element symbol (Zn).",
+      "schema": {
+       "type": "string"
+      },
+      "example": "U-235"
+     },
+     {
+      "name": "reaction",
+      "in": "query",
+      "required": false,
+      "description": "A reaction as NSR writes it, (N,F), (N,G), (P,X); case and spaces do not matter.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "n,f"
+     },
+     {
+      "name": "author",
+      "in": "query",
+      "required": false,
+      "description": "A surname, or the whole author as NSR writes it (A.A.Sonzogni).",
+      "schema": {
+       "type": "string"
+      },
+      "example": "Sonzogni"
+     },
+     {
+      "name": "year",
+      "in": "query",
+      "required": false,
+      "description": "One year.",
+      "schema": {
+       "type": "integer"
+      },
+      "example": 2020
+     },
+     {
+      "name": "year_from",
+      "in": "query",
+      "required": false,
+      "description": "From this year.",
+      "schema": {
+       "type": "integer"
+      },
+      "example": 2015
+     },
+     {
+      "name": "year_to",
+      "in": "query",
+      "required": false,
+      "description": "Up to this year.",
+      "schema": {
+       "type": "integer"
+      },
+      "example": 2025
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "The page.",
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "example": 1
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Papers a page, at most 100.",
+      "schema": {
+       "type": "integer",
+       "default": 25
+      },
+      "example": 25
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "total": {
+           "type": "number"
+          },
+          "page": {
+           "type": "number"
+          },
+          "limit": {
+           "type": "number"
+          },
+          "results": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "key_number": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "authors": {
+              "type": "string"
+             },
+             "year": {
+              "type": "number"
+             },
+             "reference": {
+              "type": "string"
+             },
+             "nuclides": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "reactions": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "doi": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "authors",
+             "key_number",
+             "nuclides",
+             "reactions",
+             "reference",
+             "title",
+             "year"
+            ]
+           }
+          }
+         },
+         "required": [
+          "limit",
+          "page",
+          "results",
+          "total"
+         ]
+        },
+        "example": {
+         "total": 2649,
+         "page": 1,
+         "limit": 25,
+         "results": [
+          {
+           "key_number": "2026MO06",
+           "title": "Experimental reevaluation of $^{235}$U fission yields at the Egypt Second Research Reactor (ETRR-2)",
+           "authors": "N.M.A.Mohamed; F.S.Abdou; A.M.Othman; M.A.Elsaied; M.Shabib; A.G.A.Elnour; D.H.Daher; M.Soliman",
+           "year": 2026,
+           "reference": "Phys.Rev. C 113, 034604 (2026)",
+           "nuclides": "{235U}",
+           "reactions": "{\"(N,F)\"}",
+           "doi": "10.1103/kk53-sd41"
+          },
+          {
+           "key_number": "2026JA04",
+           "title": "Multilayer perceptron for fission yield predictions: A physics-guided approach",
+           "authors": "A.Jalili; F.Pan; A.X.Chen; J.P.Draayer",
+           "year": 2026,
+           "reference": "Phys.Rev. C 113, 034605 (2026)",
+           "nuclides": "{232Th,235U,238U}",
+           "reactions": "{\"(N,F)\"}",
+           "doi": "10.1103/j5dj-htxj"
+          },
+          {
+           "key_number": "2026HU04",
+           "title": "Core physics design of the offshore stationary lead-cooled reactor based on multiple nuclear data libraries",
+           "authors": "G.Huang; Y.Tao; P.Chen; Zh.Dai; L.Zhang; L.Gu",
+           "year": 2026,
+           "reference": "Ann.Nucl.Energy 232, 112251 (2026)",
+           "nuclides": "{235U}",
+           "reactions": "{\"(N,F)\"}",
+           "doi": "10.1016/j.anucene.2026.112251"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/nsr?nuclide=U-235&reaction=n,f",
+     "/nsr?nuclide=Co-60&year_from=2015&year_to=2025",
+     "/nsr?author=Sonzogni"
+    ],
+    "x-error-example-urls": [
+     "/nsr?nuclide=U-235&limit=x",
+     "/nsr?year_from=2015&year_to=2025"
+    ],
+    "x-audit": {
+     "median_ms": 141,
+     "max_bytes": 24234
+    }
+   }
+  },
+  "/search": {
+   "get": {
+    "operationId": "search",
+    "summary": "Keyword search over every record: NSR papers, EXFOR, nuclides, levels, decays, ENSDF datasets, materials.",
+    "description": "BM25 over each record's words, no stemming, nuclide names kept whole (U-235, 235U and U235 all match). type=nsr searches the Nuclear Science References (NSR, the 2026-10-15 database) and each hit's id is the paper's key number; url_path is the route that returns the record. Words are ranked, not matched exactly: for an exact nuclide, reaction, author or year, use /nsr.",
+    "tags": [
+     "Literature"
+    ],
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "description": "The words.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "U-235 fission"
+     },
+     {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "description": "One or more of exfor_dataset, exfor_entry, nsr, nuclide, level, decay, dataset, material, cross_section, comma-separated.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "nsr"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "At most this many hits, up to 200.",
+      "schema": {
+       "type": "integer",
+       "default": 25
+      },
+      "example": 10
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          },
+          "hits": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "type": {
+              "type": "string"
+             },
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "score": {
+              "type": "number"
+             },
+             "url_path": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "score",
+             "title",
+             "type",
+             "url_path"
+            ]
+           }
+          },
+          "total": {
+           "type": "number"
+          },
+          "took_ms": {
+           "type": "number"
+          },
+          "cold_start": {
+           "type": "object",
+           "properties": {
+            "bytes": {
+             "type": "number"
+            },
+            "copy_ms": {
+             "type": "number"
+            },
+            "open_ms": {
+             "type": "number"
+            },
+            "total_ms": {
+             "type": "number"
+            }
+           },
+           "required": [
+            "bytes",
+            "copy_ms",
+            "open_ms",
+            "total_ms"
+           ]
+          }
+         },
+         "required": [
+          "hits",
+          "q",
+          "took_ms",
+          "total"
+         ]
+        },
+        "example": {
+         "q": "U-235 fission",
+         "hits": [
+          {
+           "type": "cross_section",
+           "id": "JENDL-5/neutrons/9228/18",
+           "name": "U-235 (n,f)",
+           "title": "U-235 fission cross section, MT 18, JENDL-5 neutrons",
+           "score": 6.3117,
+           "url_path": "/endf/xs?name=U-235&mt=18&release=JENDL-5&sub=neutrons"
+          },
+          {
+           "type": "cross_section",
+           "id": "JENDL-5/protons/9228/18",
+           "name": "U-235 (p,f)",
+           "title": "U-235 fission cross section, MT 18, JENDL-5 protons",
+           "score": 6.3117,
+           "url_path": "/endf/xs?name=U-235&mt=18&release=JENDL-5&sub=protons"
+          },
+          {
+           "type": "cross_section",
+           "id": "TENDL-2023/neutrons/9228/18",
+           "name": "U-235 (n,f)",
+           "title": "U-235 fission cross section, MT 18, TENDL-2023 neutrons",
+           "score": 6.3117,
+           "url_path": "/endf/xs?name=U-235&mt=18&release=TENDL-2023&sub=neutrons"
+          }
+         ],
+         "total": 50389,
+         "took_ms": 157,
+         "cold_start": {
+          "bytes": 235417600,
+          "copy_ms": 1522,
+          "open_ms": 744,
+          "total_ms": 2425
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/search?q=U-235 fission",
+     "/search?q=60Co gammas&type=nuclide",
+     "/search?q=U-235 fission&type=nsr&limit=10",
+     "/search?q=Co-59 capture&type=nsr&limit=10"
+    ],
+    "x-error-example-urls": [
+     "/search?q=U-235&limit=x",
+     "/search"
+    ],
+    "x-audit": {
+     "median_ms": 262,
+     "max_bytes": 5527
+    }
+   }
+  },
+  "/nsr/{key}": {
+   "get": {
+    "operationId": "nsr",
+    "summary": "One NSR paper by key number: reference, authors, title, keywords, nuclides, DOI and its EXFOR entries.",
+    "description": "Nuclear Science References (NSR database of 2026-10-15). graph lists the paper's nuclides and EXFOR entries.",
+    "tags": [
+     "Literature"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "description": "The NSR key number, as 2011JA06.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "2011JA06"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The answer.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "key_number": {
+           "type": "string"
+          },
+          "year": {
+           "type": "number"
+          },
+          "reference": {
+           "type": "string"
+          },
+          "authors": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "doi": {
+           "type": "string"
+          },
+          "keywords": {
+           "type": "string"
+          },
+          "nuclides": {
+           "type": "string"
+          },
+          "reactions": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "reference_type": {
+           "type": "string"
+          },
+          "journal_code": {
+           "type": "string"
+          },
+          "exfor_keys": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "entry_date": {
+           "type": "string"
+          },
+          "modification_date": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "graph": {
+           "$ref": "#/components/schemas/Graph"
+          }
+         },
+         "required": [
+          "authors",
+          "doi",
+          "entry_date",
+          "exfor_keys",
+          "graph",
+          "journal_code",
+          "key_number",
+          "keywords",
+          "modification_date",
+          "nuclides",
+          "reactions",
+          "reference",
+          "reference_type",
+          "title",
+          "year"
+         ]
+        },
+        "example": {
+         "key_number": "2011JA06",
+         "year": 2011,
+         "reference": "Phys.Rev. C 83, 054306 (2011)",
+         "authors": "G.R.Jansen; M.Hjorth-Jensen; G.Hagen; T.Papenbrock",
+         "title": "Toward open-shell nuclei with coupled-cluster theory",
+         "doi": "10.1103/PhysRevC.83.054306",
+         "keywords": "NUCLEAR STRUCTURE 3,4,5,6He; calculated ground-state energies, first 2+ state energy in 6He, expectation value of total angular Momentum. Method based on equation-of-motion coupled-cluster theory.",
+         "nuclides": "{3He,4He,5He,6He}",
+         "reactions": null,
+         "reference_type": "JOURNAL",
+         "journal_code": "PRVCA",
+         "exfor_keys": null,
+         "entry_date": "2011-05-13",
+         "modification_date": "2011-08-09",
+         "graph": {
+          "node": {
+           "type": "paper",
+           "id": "2011JA06",
+           "label": "2011JA06",
+           "sub": "Toward open-shell nuclei with coupled-cluster theory"
+          },
+          "links": [
+           {
+            "type": "nuclide",
+            "id": "3HE",
+            "label": "3He",
+            "rel": "nuclide"
+           },
+           {
+            "type": "nuclide",
+            "id": "4HE",
+            "label": "4He",
+            "rel": "nuclide"
+           },
+           {
+            "type": "nuclide",
+            "id": "5HE",
+            "label": "5He",
+            "rel": "nuclide"
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooManyRequests"
+     }
+    },
+    "x-example-urls": [
+     "/nsr/2011JA06",
+     "/nsr/2011CH57"
+    ],
+    "x-error-example-urls": [
+     "/nsr/x",
+     "/nsr/1900XX99"
+    ],
+    "x-audit": {
+     "median_ms": 500.5,
+     "max_bytes": 11963
+    }
+   }
+  }
+ },
+ "tags": [
+  {
+   "name": "Literature",
+   "description": "Nuclear Science References (NSR) and CINDA: papers by key number, keyword search, the neutron data reference index."
+  }
+ ],
+ "components": {
+  "responses": {
+   "BadRequest": {
+    "description": "A parameter is missing or not valid.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "name and mt are required, e.g. /endf/xs?name=U-235&mt=18"
+      }
+     }
+    }
+   },
+   "Forbidden": {
+    "description": "The User-Agent looks like a crawler (bot, crawl, spider, indexer, externalagent, externalfetcher, slurp, scrapy). Empty body."
+   },
+   "NotFound": {
+    "description": "No such record, or a value the source does not hold.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "ENSDF has no nuclide 300U"
+      }
+     }
+    }
+   },
+   "TooManyRequests": {
+    "description": "Over this key's limit: 5 requests a second or 5,000 a day by default. Wait the number of seconds in retry-after, then retry.",
+    "headers": {
+     "retry-after": {
+      "description": "Seconds to wait before the next call.",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": "Over this key's limit. Retry after 1 second."
+      }
+     }
+    }
+   },
+   "Unauthorized": {
+    "description": "No key, or a key that is unknown or revoked. The answer does not say which.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "no key": {
+        "value": {
+         "error": "This API needs a key. Create one at https://nsr.nysgpt.com/account."
+        }
+       },
+       "not valid": {
+        "value": {
+         "error": "That key is not valid."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What was wrong, in plain words."
+     }
+    },
+    "description": "Every error the API itself answers. Some carry more fields: /gnds adds job, the request that would compile the material."
+   },
+   "Graph": {
+    "type": "object",
+    "properties": {
+     "node": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "sub": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "label",
+       "sub",
+       "type"
+      ]
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string"
+        },
+        "id": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "sub": {
+         "type": "string"
+        },
+        "rel": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "label",
+        "rel",
+        "type"
+       ]
+      }
+     }
+    },
+    "required": [
+     "links",
+     "node"
+    ],
+    "description": "The node a record is drawn as in NSRgpt's Graph, and its links (rel: nuclide, reference, parent, decay_parent, exfor)."
+   }
+  },
+  "securitySchemes": {
+   "ApiKey": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "nsr_<id>_<secret>",
+    "description": "An NSRgpt API key, sent as Authorization: Bearer <key>. The header x-api-key: <key> is accepted too. Create one at https://nsr.nysgpt.com/account (free, with an account); the full key is shown once, at creation."
+   }
+  }
+ }
+}

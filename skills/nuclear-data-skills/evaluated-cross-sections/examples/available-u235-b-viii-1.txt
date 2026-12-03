@@ -1,0 +1,1095 @@
+$ NSR_API_KEY="$NSR_API_KEY" python3 scripts/cross_sections.py available --nuclide U-235 --release B-VIII.1
+
+{
+ "nuclide": "U-235",
+ "sublibrary": "neutrons",
+ "api_calls": [
+  "https://nsr.nysgpt.com/api/v1/endf/materials?name=U-235&release=all",
+  "https://nsr.nysgpt.com/api/v1/endf/material/B-VIII.1/9228?sub=neutrons",
+  "https://nsr.nysgpt.com/api/v1/endf/mt"
+ ],
+ "releases": 44,
+ "materials": [
+  {
+   "release": "B-II",
+   "sublibrary": "neutrons",
+   "mat": 1102,
+   "name": "U-235",
+   "lab": null,
+   "evaluation_date": null,
+   "authors": null,
+   "mf3_sections": 21,
+   "mf3_points": 3230,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-II/1102"
+  },
+  {
+   "release": "B-III",
+   "sublibrary": "neutrons",
+   "mat": 1157,
+   "name": "U-235",
+   "lab": null,
+   "evaluation_date": null,
+   "authors": null,
+   "mf3_sections": 21,
+   "mf3_points": 4646,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-III/1157"
+  },
+  {
+   "release": "B-IV",
+   "sublibrary": "neutrons",
+   "mat": 1261,
+   "name": "U-235",
+   "lab": null,
+   "evaluation_date": null,
+   "authors": null,
+   "mf3_sections": 31,
+   "mf3_points": 6868,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-IV/1261"
+  },
+  {
+   "release": "B-V",
+   "sublibrary": "neutrons",
+   "mat": 1395,
+   "name": "U-235",
+   "lab": null,
+   "evaluation_date": null,
+   "authors": null,
+   "mf3_sections": 30,
+   "mf3_points": 7072,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-V/1395"
+  },
+  {
+   "release": "B-VI.8",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL",
+   "evaluation_date": "EVAL-APR89",
+   "authors": "L.W.WESTON,P.G.YOUNG,W.P.POENITZ",
+   "mf3_sections": 47,
+   "mf3_points": 4823,
+   "files": 6,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-VI.8/9228"
+  },
+  {
+   "release": "B-VII.0",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-SEP06",
+   "authors": "Young,Chadwick,Talou,Madland,Leal",
+   "mf3_sections": 54,
+   "mf3_points": 6388,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-VII.0/9228"
+  },
+  {
+   "release": "B-VII.1",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-SEP06",
+   "authors": "Young,Chadwick,Talou,Madland,Leal",
+   "mf3_sections": 54,
+   "mf3_points": 6388,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-VII.1/9228"
+  },
+  {
+   "release": "B-VIII.0",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "IAEA",
+   "evaluation_date": "EVAL-NOV17",
+   "authors": "IAEA CIELO Collaboration",
+   "mf3_sections": 85,
+   "mf3_points": 9914,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-VIII.0/9228"
+  },
+  {
+   "release": "B-VIII.1",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "IAEA",
+   "evaluation_date": "EVAL-FEB23",
+   "authors": "LANL/INDEN Collaboration",
+   "mf3_sections": 95,
+   "mf3_points": 10297,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/B-VIII.1/9228"
+  },
+  {
+   "release": "BROND-2.2",
+   "sublibrary": "neutrons",
+   "mat": 9241,
+   "name": "U-235",
+   "lab": "IJE",
+   "evaluation_date": "EVAL-APR85",
+   "authors": "KON'SHIN, SUKHOVITSKIJ,ANTSIPOV",
+   "mf3_sections": 27,
+   "mf3_points": 2646,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/BROND-2.2/9241"
+  },
+  {
+   "release": "BROND-3.1",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "IPPE",
+   "evaluation_date": "EVAL-OCT05",
+   "authors": "NIKOLAEV M.N.",
+   "mf3_sections": 48,
+   "mf3_points": 5594,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/BROND-3.1/9228"
+  },
+  {
+   "release": "CENDL-2.1",
+   "sublibrary": "neutrons",
+   "mat": 2921,
+   "name": "U-235",
+   "lab": "CNDC",
+   "evaluation_date": "EVAL-OCT92",
+   "authors": "YU BAOSHENG AND CAI DUNJIU",
+   "mf3_sections": 47,
+   "mf3_points": 4903,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/CENDL-2.1/2921"
+  },
+  {
+   "release": "CENDL-3.1",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "CNDC,PKU",
+   "evaluation_date": "EVAL-DEC03",
+   "authors": "B.S.YU,G.Y.TANG",
+   "mf3_sections": 46,
+   "mf3_points": 4998,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/CENDL-3.1/9228"
+  },
+  {
+   "release": "CENDL-3.2",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "CNDC,PKU",
+   "evaluation_date": "EVAL-APR14",
+   "authors": "B.S.YU,G.Y.TANG,D.J.CAI,H.C.WU",
+   "mf3_sections": 47,
+   "mf3_points": 5274,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/CENDL-3.2/9228"
+  },
+  {
+   "release": "EAF-2010",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "CCFE,NRG",
+   "evaluation_date": "EVAL-SEP11",
+   "authors": null,
+   "mf3_sections": 56,
+   "mf3_points": 148141,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/EAF-2010/9228"
+  },
+  {
+   "release": "FENDL-3.1b",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-SEP06",
+   "authors": "Young,Chadwick,Talou,Madland,Leal",
+   "mf3_sections": 59,
+   "mf3_points": 302920,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/FENDL-3.1b/9228"
+  },
+  {
+   "release": "IRDF-2002",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-NOV89",
+   "authors": "WESTON, YOUNG, POENITZ, LUBITZ",
+   "mf3_sections": 3,
+   "mf3_points": 94850,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/IRDF-2002/9228"
+  },
+  {
+   "release": "IRDF-2002-MG",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-NOV89",
+   "authors": "WESTON, YOUNG, POENITZ, LUBITZ",
+   "mf3_sections": 1,
+   "mf3_points": 641,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/IRDF-2002-MG/9228"
+  },
+  {
+   "release": "IRDFF-1.0",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,IAEA,+",
+   "evaluation_date": "EVAL-SEP06",
+   "authors": "Leal,Derrien,Larson,Wright,IAEA",
+   "mf3_sections": 3,
+   "mf3_points": 403211,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/IRDFF-1.0/9228"
+  },
+  {
+   "release": "IRDFF-1.0-640g",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,IAEA,+",
+   "evaluation_date": "EVAL-SEP06",
+   "authors": "Leal,Derrien,Larson,Wright,IAEA",
+   "mf3_sections": 3,
+   "mf3_points": 1923,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/IRDFF-1.0-640g/9228"
+  },
+  {
+   "release": "IRDFF-1.05",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,IAEA,+",
+   "evaluation_date": "EVAL-SEP06",
+   "authors": "Leal,Derrien,Larson,Wright,IAEA",
+   "mf3_sections": 3,
+   "mf3_points": 406953,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/IRDFF-1.05/9228"
+  },
+  {
+   "release": "IRDFF-II",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "IAEA",
+   "evaluation_date": "EVAL-NOV17",
+   "authors": "IAEA CIELO Collaboration",
+   "mf3_sections": 2,
+   "mf3_points": 81128,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/IRDFF-II/9228"
+  },
+  {
+   "release": "JEF-2.2",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "NEA",
+   "evaluation_date": "RCOM-AUG90",
+   "authors": "E. FORT, H.TELLIER",
+   "mf3_sections": 47,
+   "mf3_points": 5138,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEF-2.2/9228"
+  },
+  {
+   "release": "JEFF-3.0",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-NOV89",
+   "authors": "WESTON, YOUNG, POENITZ, LUBITZ",
+   "mf3_sections": 47,
+   "mf3_points": 4893,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-3.0/9228"
+  },
+  {
+   "release": "JEFF-3.0-A",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "UKAEA",
+   "evaluation_date": "EVAL-JUL03",
+   "authors": "Forrest, Kopecky, Sublet, Koning",
+   "mf3_sections": 7,
+   "mf3_points": 97448,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-3.0-A/9228"
+  },
+  {
+   "release": "JEFF-3.1",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-NOV89",
+   "authors": "WESTON, YOUNG, POENITZ, LUBITZ",
+   "mf3_sections": 47,
+   "mf3_points": 4893,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-3.1/9228"
+  },
+  {
+   "release": "JEFF-3.1.1",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-NOV89",
+   "authors": "WESTON, YOUNG, POENITZ, LUBITZ",
+   "mf3_sections": 47,
+   "mf3_points": 4893,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-3.1.1/9228"
+  },
+  {
+   "release": "JEFF-3.1.2",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "ORNL,LANL,+",
+   "evaluation_date": "EVAL-NOV89",
+   "authors": "WESTON, YOUNG, POENITZ, LUBITZ",
+   "mf3_sections": 47,
+   "mf3_points": 4893,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-3.1.2/9228"
+  },
+  {
+   "release": "JEFF-3.2",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "CEA",
+   "evaluation_date": "EVAL-JUL12",
+   "authors": "CEA/DAM CEA/DEN collaboration  32",
+   "mf3_sections": 59,
+   "mf3_points": 17964,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-3.2/9228"
+  },
+  {
+   "release": "JEFF-3.3",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "IRSN-CEA",
+   "evaluation_date": "EVAL-DEC14",
+   "authors": "IRSN-CEA DAM/DEN COLLAB.",
+   "mf3_sections": 58,
+   "mf3_points": 17170,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-3.3/9228"
+  },
+  {
+   "release": "JEFF-4.0",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": null,
+   "evaluation_date": "EVAL-NOV24",
+   "authors": "JEFF COLLAB",
+   "mf3_sections": 57,
+   "mf3_points": 12122,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JEFF-4.0/9228"
+  },
+  {
+   "release": "JENDL-3.3",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "Data Eng.+",
+   "evaluation_date": "Eval-Mar00",
+   "authors": "H.Matsunobu, T.Kawano, T.Ohsawa",
+   "mf3_sections": 38,
+   "mf3_points": 3344,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-3.3/9228"
+  },
+  {
+   "release": "JENDL-4.0",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "JAEA+",
+   "evaluation_date": "EVAL-OCT09",
+   "authors": "O.Iwamoto,N.Otuka,S.Chiba,+",
+   "mf3_sections": 53,
+   "mf3_points": 5406,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-4.0/9228"
+  },
+  {
+   "release": "JENDL-4.0-HE",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "JAEA",
+   "evaluation_date": "EVAL-MAY01",
+   "authors": "T.Fukahori, A.Yu.Konobeyev",
+   "mf3_sections": 54,
+   "mf3_points": 6115,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-4.0-HE/9228"
+  },
+  {
+   "release": "JENDL-4.0u",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "JAEA+",
+   "evaluation_date": "EVAL-OCT09",
+   "authors": "O.Iwamoto,N.Otuka,S.Chiba,+",
+   "mf3_sections": 53,
+   "mf3_points": 5406,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-4.0u/9228"
+  },
+  {
+   "release": "JENDL-5",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "JAEA+",
+   "evaluation_date": "EVAL-OCT09",
+   "authors": "O.Iwamoto,N.Otuka,S.Chiba,+",
+   "mf3_sections": 50,
+   "mf3_points": 4484,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-5/9228"
+  },
+  {
+   "release": "JENDL-AC-2008",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "JAEA+",
+   "evaluation_date": "EVAL-FEB08",
+   "authors": "O.Iwamoto,N.Otuka,S.Chiba,+",
+   "mf3_sections": 53,
+   "mf3_points": 5399,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-AC-2008/9228"
+  },
+  {
+   "release": "JENDL-AD-2017",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "JAEA+",
+   "evaluation_date": "EVAL-OCT09",
+   "authors": "O.Iwamoto,N.Otuka,S.Chiba,+",
+   "mf3_sections": 5,
+   "mf3_points": 217438,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-AD-2017/9228"
+  },
+  {
+   "release": "JENDL-HE-2007",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "JAERI",
+   "evaluation_date": "EVAL-MAY01",
+   "authors": "T.Fukahori, A.Yu.Konobeyev",
+   "mf3_sections": 47,
+   "mf3_points": 4292,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/JENDL-HE-2007/9228"
+  },
+  {
+   "release": "RUSFOND-2010",
+   "sublibrary": "neutrons",
+   "mat": 9235,
+   "name": "U-235",
+   "lab": "IPPE",
+   "evaluation_date": "EVAL-OCT05",
+   "authors": "NIKOLAEV M.N.",
+   "mf3_sections": 48,
+   "mf3_points": 5594,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/RUSFOND-2010/9235"
+  },
+  {
+   "release": "TENDL-2009",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "NRG",
+   "evaluation_date": "EVAL-Oct0",
+   "authors": "A.J. Koning and D. Rochman",
+   "mf3_sections": 0,
+   "mf3_points": 0,
+   "files": 6,
+   "page": "https://nsr.nysgpt.com/datasets/endf/TENDL-2009/9228"
+  },
+  {
+   "release": "TENDL-2010",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "NRG",
+   "evaluation_date": "EVAL-Jul1",
+   "authors": "A.J. Koning and D. Rochman",
+   "mf3_sections": 0,
+   "mf3_points": 0,
+   "files": 5,
+   "page": "https://nsr.nysgpt.com/datasets/endf/TENDL-2010/9228"
+  },
+  {
+   "release": "TENDL-2015",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "NRG-PSI",
+   "evaluation_date": "EVAL-SEP15",
+   "authors": "A.J. Koning and D. Rochman",
+   "mf3_sections": 61,
+   "mf3_points": 10860,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/TENDL-2015/9228"
+  },
+  {
+   "release": "TENDL-2023",
+   "sublibrary": "neutrons",
+   "mat": 9228,
+   "name": "U-235",
+   "lab": "IAEA",
+   "evaluation_date": "EVAL-NOV17",
+   "authors": "IAEA CIELO Collaboration",
+   "mf3_sections": 85,
+   "mf3_points": 9914,
+   "files": 1,
+   "page": "https://nsr.nysgpt.com/datasets/endf/TENDL-2023/9228"
+  }
+ ],
+ "reconstructed_series": {
+  "B-VIII.0": [
+   "0K",
+   "293.6K",
+   "600K",
+   "900K",
+   "1200K",
+   "1500K",
+   "1800K"
+  ],
+  "B-VIII.1": [
+   "0K",
+   "293.6K",
+   "600K",
+   "900K",
+   "1200K",
+   "1500K",
+   "1800K"
+  ]
+ },
+ "reconstructed_series_are": "NNDC's reconstructed pointwise (POINT) data, resonances included, at these temperatures; curve serves them by default for that release, and JANIS's 293.6 K curves for most other releases",
+ "material": {
+  "za": 92235.0,
+  "zsymam": " 92-U -235",
+  "awr": 233.0248,
+  "alab": "IAEA",
+  "edate": "EVAL-FEB23",
+  "auth": "LANL/INDEN Collaboration",
+  "ref": null
+ },
+ "reactions": [
+  {
+   "mt": 1,
+   "reaction": "(z,total)",
+   "name": "total"
+  },
+  {
+   "mt": 2,
+   "reaction": "(z,z0)",
+   "name": "elastic scattering"
+  },
+  {
+   "mt": 4,
+   "reaction": "(z,n')",
+   "name": "inelastic scattering, all levels"
+  },
+  {
+   "mt": 5,
+   "reaction": "(z,anything)",
+   "name": "sum of reactions not given separately"
+  },
+  {
+   "mt": 16,
+   "reaction": "(z,2n)",
+   "name": "(z,2n)"
+  },
+  {
+   "mt": 17,
+   "reaction": "(z,3n)",
+   "name": "(z,3n)"
+  },
+  {
+   "mt": 18,
+   "reaction": "(z,f)",
+   "name": "fission"
+  },
+  {
+   "mt": 51,
+   "reaction": "(z,n1)",
+   "name": "neutron emission to level 1"
+  },
+  {
+   "mt": 52,
+   "reaction": "(z,n2)",
+   "name": "neutron emission to level 2"
+  },
+  {
+   "mt": 53,
+   "reaction": "(z,n3)",
+   "name": "neutron emission to level 3"
+  },
+  {
+   "mt": 54,
+   "reaction": "(z,n4)",
+   "name": "neutron emission to level 4"
+  },
+  {
+   "mt": 55,
+   "reaction": "(z,n5)",
+   "name": "neutron emission to level 5"
+  },
+  {
+   "mt": 56,
+   "reaction": "(z,n6)",
+   "name": "neutron emission to level 6"
+  },
+  {
+   "mt": 57,
+   "reaction": "(z,n7)",
+   "name": "neutron emission to level 7"
+  },
+  {
+   "mt": 58,
+   "reaction": "(z,n8)",
+   "name": "neutron emission to level 8"
+  },
+  {
+   "mt": 59,
+   "reaction": "(z,n9)",
+   "name": "neutron emission to level 9"
+  },
+  {
+   "mt": 60,
+   "reaction": "(z,n10)",
+   "name": "neutron emission to level 10"
+  },
+  {
+   "mt": 61,
+   "reaction": "(z,n11)",
+   "name": "neutron emission to level 11"
+  },
+  {
+   "mt": 62,
+   "reaction": "(z,n12)",
+   "name": "neutron emission to level 12"
+  },
+  {
+   "mt": 63,
+   "reaction": "(z,n13)",
+   "name": "neutron emission to level 13"
+  },
+  {
+   "mt": 64,
+   "reaction": "(z,n14)",
+   "name": "neutron emission to level 14"
+  },
+  {
+   "mt": 65,
+   "reaction": "(z,n15)",
+   "name": "neutron emission to level 15"
+  },
+  {
+   "mt": 66,
+   "reaction": "(z,n16)",
+   "name": "neutron emission to level 16"
+  },
+  {
+   "mt": 67,
+   "reaction": "(z,n17)",
+   "name": "neutron emission to level 17"
+  },
+  {
+   "mt": 68,
+   "reaction": "(z,n18)",
+   "name": "neutron emission to level 18"
+  },
+  {
+   "mt": 69,
+   "reaction": "(z,n19)",
+   "name": "neutron emission to level 19"
+  },
+  {
+   "mt": 70,
+   "reaction": "(z,n20)",
+   "name": "neutron emission to level 20"
+  },
+  {
+   "mt": 71,
+   "reaction": "(z,n21)",
+   "name": "neutron emission to level 21"
+  },
+  {
+   "mt": 72,
+   "reaction": "(z,n22)",
+   "name": "neutron emission to level 22"
+  },
+  {
+   "mt": 73,
+   "reaction": "(z,n23)",
+   "name": "neutron emission to level 23"
+  },
+  {
+   "mt": 74,
+   "reaction": "(z,n24)",
+   "name": "neutron emission to level 24"
+  },
+  {
+   "mt": 75,
+   "reaction": "(z,n25)",
+   "name": "neutron emission to level 25"
+  },
+  {
+   "mt": 76,
+   "reaction": "(z,n26)",
+   "name": "neutron emission to level 26"
+  },
+  {
+   "mt": 77,
+   "reaction": "(z,n27)",
+   "name": "neutron emission to level 27"
+  },
+  {
+   "mt": 78,
+   "reaction": "(z,n28)",
+   "name": "neutron emission to level 28"
+  },
+  {
+   "mt": 79,
+   "reaction": "(z,n29)",
+   "name": "neutron emission to level 29"
+  },
+  {
+   "mt": 80,
+   "reaction": "(z,n30)",
+   "name": "neutron emission to level 30"
+  },
+  {
+   "mt": 81,
+   "reaction": "(z,n31)",
+   "name": "neutron emission to level 31"
+  },
+  {
+   "mt": 82,
+   "reaction": "(z,n32)",
+   "name": "neutron emission to level 32"
+  },
+  {
+   "mt": 83,
+   "reaction": "(z,n33)",
+   "name": "neutron emission to level 33"
+  },
+  {
+   "mt": 84,
+   "reaction": "(z,n34)",
+   "name": "neutron emission to level 34"
+  },
+  {
+   "mt": 85,
+   "reaction": "(z,n35)",
+   "name": "neutron emission to level 35"
+  },
+  {
+   "mt": 86,
+   "reaction": "(z,n36)",
+   "name": "neutron emission to level 36"
+  },
+  {
+   "mt": 87,
+   "reaction": "(z,n37)",
+   "name": "neutron emission to level 37"
+  },
+  {
+   "mt": 88,
+   "reaction": "(z,n38)",
+   "name": "neutron emission to level 38"
+  },
+  {
+   "mt": 89,
+   "reaction": "(z,n39)",
+   "name": "neutron emission to level 39"
+  },
+  {
+   "mt": 91,
+   "reaction": "(z,nc)",
+   "name": "inelastic scattering, continuum"
+  },
+  {
+   "mt": 102,
+   "reaction": "(z,g)",
+   "name": "radiative capture"
+  },
+  {
+   "mt": 600,
+   "reaction": "(z,p0)",
+   "name": "proton emission to level 0"
+  },
+  {
+   "mt": 601,
+   "reaction": "(z,p1)",
+   "name": "proton emission to level 1"
+  },
+  {
+   "mt": 602,
+   "reaction": "(z,p2)",
+   "name": "proton emission to level 2"
+  },
+  {
+   "mt": 603,
+   "reaction": "(z,p3)",
+   "name": "proton emission to level 3"
+  },
+  {
+   "mt": 604,
+   "reaction": "(z,p4)",
+   "name": "proton emission to level 4"
+  },
+  {
+   "mt": 605,
+   "reaction": "(z,p5)",
+   "name": "proton emission to level 5"
+  },
+  {
+   "mt": 606,
+   "reaction": "(z,p6)",
+   "name": "proton emission to level 6"
+  },
+  {
+   "mt": 607,
+   "reaction": "(z,p7)",
+   "name": "proton emission to level 7"
+  },
+  {
+   "mt": 608,
+   "reaction": "(z,p8)",
+   "name": "proton emission to level 8"
+  },
+  {
+   "mt": 609,
+   "reaction": "(z,p9)",
+   "name": "proton emission to level 9"
+  },
+  {
+   "mt": 649,
+   "reaction": "(z,pc)",
+   "name": "proton emission, continuum"
+  },
+  {
+   "mt": 800,
+   "reaction": "(z,a0)",
+   "name": "alpha emission to level 0"
+  },
+  {
+   "mt": 801,
+   "reaction": "(z,a1)",
+   "name": "alpha emission to level 1"
+  },
+  {
+   "mt": 802,
+   "reaction": "(z,a2)",
+   "name": "alpha emission to level 2"
+  },
+  {
+   "mt": 803,
+   "reaction": "(z,a3)",
+   "name": "alpha emission to level 3"
+  },
+  {
+   "mt": 804,
+   "reaction": "(z,a4)",
+   "name": "alpha emission to level 4"
+  },
+  {
+   "mt": 805,
+   "reaction": "(z,a5)",
+   "name": "alpha emission to level 5"
+  },
+  {
+   "mt": 806,
+   "reaction": "(z,a6)",
+   "name": "alpha emission to level 6"
+  },
+  {
+   "mt": 807,
+   "reaction": "(z,a7)",
+   "name": "alpha emission to level 7"
+  },
+  {
+   "mt": 808,
+   "reaction": "(z,a8)",
+   "name": "alpha emission to level 8"
+  },
+  {
+   "mt": 809,
+   "reaction": "(z,a9)",
+   "name": "alpha emission to level 9"
+  },
+  {
+   "mt": 810,
+   "reaction": "(z,a10)",
+   "name": "alpha emission to level 10"
+  },
+  {
+   "mt": 811,
+   "reaction": "(z,a11)",
+   "name": "alpha emission to level 11"
+  },
+  {
+   "mt": 812,
+   "reaction": "(z,a12)",
+   "name": "alpha emission to level 12"
+  },
+  {
+   "mt": 813,
+   "reaction": "(z,a13)",
+   "name": "alpha emission to level 13"
+  },
+  {
+   "mt": 814,
+   "reaction": "(z,a14)",
+   "name": "alpha emission to level 14"
+  },
+  {
+   "mt": 815,
+   "reaction": "(z,a15)",
+   "name": "alpha emission to level 15"
+  },
+  {
+   "mt": 816,
+   "reaction": "(z,a16)",
+   "name": "alpha emission to level 16"
+  },
+  {
+   "mt": 817,
+   "reaction": "(z,a17)",
+   "name": "alpha emission to level 17"
+  },
+  {
+   "mt": 818,
+   "reaction": "(z,a18)",
+   "name": "alpha emission to level 18"
+  },
+  {
+   "mt": 819,
+   "reaction": "(z,a19)",
+   "name": "alpha emission to level 19"
+  },
+  {
+   "mt": 820,
+   "reaction": "(z,a20)",
+   "name": "alpha emission to level 20"
+  },
+  {
+   "mt": 821,
+   "reaction": "(z,a21)",
+   "name": "alpha emission to level 21"
+  },
+  {
+   "mt": 822,
+   "reaction": "(z,a22)",
+   "name": "alpha emission to level 22"
+  },
+  {
+   "mt": 823,
+   "reaction": "(z,a23)",
+   "name": "alpha emission to level 23"
+  },
+  {
+   "mt": 824,
+   "reaction": "(z,a24)",
+   "name": "alpha emission to level 24"
+  },
+  {
+   "mt": 825,
+   "reaction": "(z,a25)",
+   "name": "alpha emission to level 25"
+  },
+  {
+   "mt": 826,
+   "reaction": "(z,a26)",
+   "name": "alpha emission to level 26"
+  },
+  {
+   "mt": 827,
+   "reaction": "(z,a27)",
+   "name": "alpha emission to level 27"
+  },
+  {
+   "mt": 828,
+   "reaction": "(z,a28)",
+   "name": "alpha emission to level 28"
+  },
+  {
+   "mt": 829,
+   "reaction": "(z,a29)",
+   "name": "alpha emission to level 29"
+  },
+  {
+   "mt": 830,
+   "reaction": "(z,a30)",
+   "name": "alpha emission to level 30"
+  },
+  {
+   "mt": 831,
+   "reaction": "(z,a31)",
+   "name": "alpha emission to level 31"
+  },
+  {
+   "mt": 832,
+   "reaction": "(z,a32)",
+   "name": "alpha emission to level 32"
+  },
+  {
+   "mt": 833,
+   "reaction": "(z,a33)",
+   "name": "alpha emission to level 33"
+  },
+  {
+   "mt": 834,
+   "reaction": "(z,a34)",
+   "name": "alpha emission to level 34"
+  },
+  {
+   "mt": 835,
+   "reaction": "(z,a35)",
+   "name": "alpha emission to level 35"
+  }
+ ],
+ "page": "https://nsr.nysgpt.com/datasets/endf/B-VIII.1/9228"
+}
+(exit 0)
