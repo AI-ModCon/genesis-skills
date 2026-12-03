@@ -459,7 +459,9 @@ class _Args:
         expansion that cannot be resolved might be passing it.
         """
         out = dict(zip(names, self.positional))
-        out.update(self.keywords)
+        for name, value in self.keywords.items():
+            # Passing a parameter both by position and by keyword is a TypeError: nothing is passed.
+            out[name] = UNRESOLVED if name in out else value
         if self.opaque:
             for name in names:
                 out.setdefault(name, UNRESOLVED)
@@ -1690,11 +1692,14 @@ class _Walker:
         for keyword in node.keywords:
             value = self.eval(keyword.value, state)
             if keyword.arg is not None:
-                keywords[keyword.arg] = value
+                keywords[keyword.arg] = UNRESOLVED if keyword.arg in keywords else value
                 continue
             expansions.append(value)
             if isinstance(value, dict):
-                keywords.update({k: v for k, v in value.items() if isinstance(k, str)})
+                for k, v in value.items():
+                    if isinstance(k, str):
+                        # A keyword passed twice is a TypeError at the call: nothing is passed.
+                        keywords[k] = UNRESOLVED if k in keywords else v
             else:
                 opaque = True
         # Evaluating a later argument may have edited an object an earlier one, or the receiver, holds.

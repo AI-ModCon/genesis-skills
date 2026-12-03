@@ -1299,6 +1299,32 @@ class CodeCheckRegressionTests(unittest.TestCase):
                 self.assertEqual(comp["diverged"],
                                  [{"field": "kwargs_lens[0].theta_E", "expected": 1.0, "actual": actual}])
 
+    def test_an_argument_passed_twice_is_unresolved(self) -> None:
+        # Python raises TypeError ("got multiple values for argument") when a call passes the same
+        # parameter twice, so the call never runs. The checker let one value win and matched it.
+        image = "image = image_model.image(kwargs_lens=kwargs_lens, kwargs_source=kwargs_source)"
+        psf = 'psf_class = PSF(psf_type="GAUSSIAN", fwhm=0.15, pixel_size=deltaPix)'
+        lens = "lens_model_class=LensModel(lens_model_list=lens_model_list),"
+        wrong = '[{"theta_E": 3.0, "e1": 0.1, "e2": 0.0, "center_x": 0.0, "center_y": 0.0}]'
+        source = "kwargs_source=kwargs_source"
+        for name, old, new, field in (
+            ("positional and keyword", image,
+             f"image = image_model.image({wrong}, kwargs_lens=kwargs_lens, {source})", "kwargs_lens"),
+            ("keyword and ** key", image,
+             f"image = image_model.image(kwargs_lens={wrong}, {source}, **{{'kwargs_lens': kwargs_lens}})", "kwargs_lens"),
+            ("two ** with one key", image,
+             f"image = image_model.image(**{{'kwargs_lens': {wrong}}}, **{{'kwargs_lens': kwargs_lens}}, {source})",
+             "kwargs_lens"),
+            ("PSF positional and keyword", psf,
+             'psf_class = PSF("NONE", psf_type="GAUSSIAN", fwhm=0.15, pixel_size=deltaPix)', "psf_type"),
+            ("*args and keyword", lens,
+             'lens_model_class=LensModel(*[["SIS"]], lens_model_list=lens_model_list),', "lens_model_list"),
+        ):
+            with self.subTest(name):
+                comp = _compare(self._example().replace(old, new))
+                self.assertFalse(comp["passed"])
+                self.assertIn(field, comp["unresolved"])
+
 class CommandLineTests(unittest.TestCase):
     def _run(self, *args: str, stdin: str | None = None) -> tuple[int, dict]:
         completed = subprocess.run(
