@@ -25,7 +25,7 @@ spec:
         env:
         - name: N_TASKS
           value: "20"
-        command: ["sh", "-c"]
+        command: ["bash", "-c"]
         args:
         - |
           set -euo pipefail

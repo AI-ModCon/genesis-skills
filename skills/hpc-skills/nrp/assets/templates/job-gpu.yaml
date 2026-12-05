@@ -29,7 +29,7 @@ spec:
       containers:
       - name: main
         image: pytorch/pytorch:2.4.1-cuda12.1-cudnn9-runtime
-        command: ["sh", "-c"]
+        command: ["bash", "-c"]
         args:
         - |
           set -euo pipefail

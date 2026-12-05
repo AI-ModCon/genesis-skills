@@ -39,7 +39,7 @@ spec:
       - name: main
         image: ghcr.io/org/sim:1.4.2   # pin a tag; avoid :latest for reproducibility
         workingDir: /work
-        command: ["sh", "-c"]
+        command: ["bash", "-c"]
         args:
         - |
           set -euo pipefail
@@ -49,7 +49,9 @@ spec:
           limits:   {cpu: "4", memory: 8Gi}
 ```
 
-- `sh -c` with `set -euo pipefail` makes a multi-step command fail on the first error.
+- `bash -c` with `set -euo pipefail` makes a multi-step command stop at the first error.
+  `pipefail` needs bash: Ubuntu-based images (most CUDA and PyTorch images) use dash as
+  `sh`, which rejects it. In an image without bash, use `sh -c` with `set -eu`.
 - With `restartPolicy: Never` each retry is a new pod; `kubectl get pods -l job-name=<job>` shows them all.
 - Labels let you select and delete groups: `kubectl delete jobs -l app=sim`.
 

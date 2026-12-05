@@ -64,11 +64,11 @@ If `~/.kube/config` does not exist yet, save it there directly. Otherwise
 merge it so other clusters are kept:
 
 ```bash
-(umask 077 && KUBECONFIG=~/.kube/config:~/.kube/nautilus.config kubectl config view --flatten > ~/.kube/config.merged) \
+(umask 077 && KUBECONFIG=~/.kube/config:~/.kube/nautilus.config kubectl config view --flatten --raw > ~/.kube/config.merged) \
   && mv ~/.kube/config.merged ~/.kube/config && chmod 600 ~/.kube/config
 ```
 
-`--flatten` copies the other clusters' credentials as they are (plain
+`--flatten --raw` copies the other clusters' credentials as they are (plain
 `kubectl config view` would redact them), and `umask 077` keeps the merged
 file private while it is written.
 

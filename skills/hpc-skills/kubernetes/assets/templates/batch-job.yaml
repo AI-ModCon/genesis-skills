@@ -22,7 +22,7 @@ spec:
       containers:
       - name: main
         image: python:3.12-slim       # pin a tag
-        command: ["sh", "-c"]
+        command: ["bash", "-c"]
         args:
         - |
           set -euo pipefail
