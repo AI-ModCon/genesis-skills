@@ -34,8 +34,8 @@ The `nrp` and `kubernetes` skills are maintained in
 https://github.com/nrp-nautilus/sdsc-marketplace (plugin `nrp-nautilus`,
 Apache-2.0); this copy is from commit `aa818b6` (plugin version 0.2.0),
 with later fixes that are also in the next release: the H100/H200/GH200
-access wording, the kubelogin and kubeconfig setup steps, and bash for the
-template scripts.
+access wording, the kubelogin and kubeconfig setup steps, bash for the
+template scripts, and the log commands for failed Jobs.
 Changes are made there first and copied here. The `nrp` skill summarizes the
 public NRP user documentation (https://nrp.ai/documentation/) and the 7NRP
 tutorial materials (https://github.com/nrp-nautilus/7nrp); Gatekeeper

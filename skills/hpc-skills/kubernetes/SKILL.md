@@ -59,8 +59,8 @@ Prefer one Indexed Job with a `parallelism` cap over thousands of Jobs.
 | `kubectl get jobs,pods -n <ns>` | List jobs and pods |
 | `kubectl get pods -l job-name=<job> -w` | Watch the pods of one Job |
 | `kubectl describe pod <pod>` | Scheduling decisions, state, recent events |
-| `kubectl logs <pod> [-c <container>] [-f] [--previous]` | Container output |
-| `kubectl logs -l job-name=<job> --tail=50` | Output of every pod of a Job |
+| `kubectl logs <pod> [-c <container>] [-f] [--previous]` | Container output (`--previous`: the instance before a restart) |
+| `kubectl logs -l job-name=<job> --prefix --tail=50` | Last 50 lines of every pod of a Job, labeled by pod |
 | `kubectl get events --sort-by=.metadata.creationTimestamp` | Namespace timeline |
 | `kubectl exec -it <pod> -- bash` | Shell in a running container |
 | `kubectl cp <ns>/<pod>:/path ./local` | Copy files out (needs `tar` in the image) |
@@ -178,7 +178,7 @@ More than ~100 KB means it holds code or data.
 | `OOMKilled` (exit 137) | Memory limit too low | `kubectl describe pod` → `Last State`; raise `memory` |
 | `admission webhook … denied` on apply | Cluster policy (missing limits, ratio, forbidden field) | Read the message; fix the manifest |
 | `Forbidden` | No RBAC permission in that namespace | `kubectl auth can-i …`; check `-n` |
-| Job `Failed`, `BackoffLimitExceeded` | All retries failed | Logs of the failed pods |
+| Job `Failed`, `BackoffLimitExceeded` | All retries failed | `kubectl logs -l job-name=<job> --prefix --tail=-1` (failed pods keep their logs) |
 | Job `DeadlineExceeded` | `activeDeadlineSeconds` reached | Raise it or split the work |
 
 More: `references/troubleshooting.md`.
