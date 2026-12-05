@@ -55,7 +55,12 @@ Known subtrees with separate licensing at the time of this writing:
                                     from the ALCF user guides
                                     (github.com/argonne-lcf/user-guides); no
                                     explicit license was found in that
-                                    repository at the time of inclusion. See
+                                    repository at the time of inclusion. The
+                                    nrp and kubernetes skills are maintained
+                                    in github.com/nrp-nautilus/sdsc-marketplace
+                                    (Apache-2.0); the nrp skill summarizes
+                                    the public NRP user documentation
+                                    (nrp.ai/documentation). See
                                     skills/hpc-skills/ATTRIBUTION.md.
 
   skills/literature-search/         Maintained as part of the ModCon Base CAF
