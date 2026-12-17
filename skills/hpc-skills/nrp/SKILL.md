@@ -156,10 +156,11 @@ Put compute in the same region as its storage: node affinity on
 `references/storage.md`.
 
 **Input files from your machine** (a dataset, a model, a script that is not
-in git): create a PVC, copy the files onto it through a small helper pod with
-`kubectl cp`, delete the helper, then mount the PVC in the Job. For data
-larger than a few GB, use S3 instead. Never a ConfigMap. Step by step:
-`references/storage.md` → "Getting Local Files to a Job".
+in git): `kubectl cp` and `kubectl exec` carry a couple of MB at most (they go
+through the API server). That much goes on a PVC through a small helper pod;
+anything larger goes through S3, or the pod pulls it itself from where it
+already is. Never a ConfigMap. Step by step: `references/storage.md` →
+"Getting Files In and Out".
 
 ## Managed LLM Endpoint
 

@@ -84,7 +84,8 @@ The object holds code or data. These limits protect etcd, the database the
 whole control plane shares; do not get around them by splitting the file,
 switching from `apply` to `create`, or using `--server-side`. Move the content
 out of the ConfigMap: code into git (clone it in an init container) or an
-image, data onto a PVC (`kubectl cp` through a helper pod) or into S3. See
+image, data into S3 (or onto a PVC through a helper pod if it is a couple of
+MB at most). See
 `storage-and-data.md` → "Moving Data".
 
 ```

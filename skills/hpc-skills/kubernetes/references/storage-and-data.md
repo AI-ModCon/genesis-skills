@@ -80,9 +80,15 @@ Never move files through a ConfigMap or Secret. They are stored in etcd,
 capped at 1 MiB, and large ones degrade the control plane for every user of
 the cluster.
 
-**Local inputs for a Job**: create a PVC, start a helper pod that mounts it,
-`kubectl cp` the files in, delete the helper, then mount the PVC in the Job.
-The NRP skill has the full recipe (`nrp` → `references/storage.md`).
+`kubectl cp` and `kubectl exec` stream through the API server. On a shared
+cluster that link is shared by everyone; on NRP the docs cap it at a couple
+of megabytes. Anything larger goes through object storage, or the pod pulls
+it from where it already is (a URL, git, a cloud drive with `rclone`).
+
+**Local inputs for a Job**: small ones go on a PVC through a helper pod
+(`kubectl cp`), larger ones into S3. The NRP skill has the full recipe and
+the other routes (`nrp` → `references/storage.md`, "Getting Files In and
+Out").
 
 **Small files, to or from a running pod** (needs `tar` in the image):
 
@@ -94,8 +100,8 @@ kubectl cp <ns>/<pod>:/data/results ./results
 Without `tar`: `kubectl exec <pod> -- cat /data/out.json > out.json`.
 
 **Results from a finished Job**: the pod's filesystem is gone once the pod is
-deleted. Write results to a PVC or to object storage, then read them with a
-small helper pod that mounts the same PVC:
+deleted. Write results to object storage, or to a PVC and, if they are small,
+read them with a helper pod that mounts the same PVC:
 
 ```bash
 kubectl run fetch-<username> --rm -it --restart=Never --image=alpine:3.20 \

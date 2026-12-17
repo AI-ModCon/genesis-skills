@@ -99,11 +99,33 @@ The AWS CLI can fail on multipart uploads of files above ~80 MB against this
 endpoint; use `rclone` or `s3cmd` for large files. Inside the cluster use the
 HTTP endpoint for the same pool, which avoids the public network.
 
-## Getting Local Files to a Job
+## Getting Files In and Out
 
-Input files on your machine go on a PVC, never in a ConfigMap or Secret (those
-live in the cluster's shared etcd database; large ones have taken the NRP API
-server down). For a few MB to a few GB:
+Source: https://nrp.ai/documentation/userdocs/storage/move-data/
+
+Never through a ConfigMap or Secret (those live in the cluster's shared etcd
+database; large ones have taken the NRP API server down). And never more than
+**a couple of megabytes** through `kubectl cp` or `kubectl exec` (`tar`,
+`cat`): both go through the API server, whose slow link every user shares.
+
+Pick the first that fits:
+
+| Where the data is | How it gets to the Job |
+|---|---|
+| A couple of MB or less on the user's machine (settings, a short script, a small input) | `kubectl cp` into a helper pod on a PVC (below) |
+| Already online: a web URL, a git repository, a cloud drive, another server | The Job pulls it itself at start: `curl`/`wget`, `git clone`, `rclone` (Google Drive, Dropbox, Box and many more), `scp`/`rsync`. Credentials go in a Secret the user creates from a file |
+| On the user's machine, and the user prefers a drag-and-drop folder | NRP Nextcloud (https://nextcloud.nrp-nautilus.io): upload with the web page or the desktop client, then the Job copies it in with `rclone` over WebDAV. New accounts start disabled and are activated through NRP support; for many or large files the docs ask for S3 instead |
+| On the user's machine, larger, or results to bring back | Ceph S3 (section above): the user uploads with `rclone` or the AWS CLI, the Job reads and writes the bucket directly, the user downloads the results |
+
+When a task will move more than a couple of MB, ask the user at the start
+for an S3 key (https://nrp.ai/s3token/), kept in their local rclone or AWS
+profile and in a Secret they create, rather than falling back to `kubectl cp`.
+Data already in the cluster moves between volumes with a Job that mounts both
+(or `pv-migrate`), not through the user's machine.
+
+### Small files through a helper pod
+
+For a couple of MB at most:
 
 1. Create a CephFS PVC sized for the data (`assets/templates/pvc-cephfs.yaml`;
    the commands below assume it is named `data-<username>`), in the region where
@@ -126,11 +148,12 @@ server down). For a few MB to a few GB:
    and have it write its results there too.
 
 A short script that is not in git can travel the same way, or be baked into an
-image. Larger datasets (tens of GB and up), or data several sites need: Ceph S3
-(next section), uploaded from your machine and read by the Job.
+image. Anything bigger takes one of the other routes in the table.
 
 ## Moving Results Off a Finished Job
 
 The pod's own filesystem is gone after the pod is deleted. Have the Job write
-to a PVC or S3. To read from a PVC, start a small helper pod that mounts it
-and `kubectl cp` from there, then delete the helper.
+to S3 (the user downloads from the bucket) or to a PVC. Results of a couple
+of MB can come back from the PVC through a helper pod and `kubectl cp`; for
+more, a pod copies them from the PVC to S3 or to the user's Nextcloud with
+`rclone`.
