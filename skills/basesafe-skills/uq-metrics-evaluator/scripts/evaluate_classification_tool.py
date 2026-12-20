@@ -48,6 +48,7 @@ from models import (
     validate_output_path,
 )
 from plotting import save_confusion_matrix_plot, save_reliability_diagram_plot
+from evaluation_frames import assemble_role_frame
 
 
 # ---------------------------------------------------------------------------
@@ -156,23 +157,23 @@ def _compute_classification_metrics(
             f"Prediction ({len(pred_df)}) and truth ({len(truth_df)}) row counts differ."
         )
 
-    # --- Build working frame ---
-    cols: dict[str, pd.Series] = {
-        truth_col: truth_df[truth_col],
-        pred_col: pred_df[pred_col],
+    # --- Build working frame keyed by semantic role, not CSV header ---
+    role_series: dict[str, pd.Series] = {
+        "truth": truth_df[truth_col],
+        "prediction": pred_df[pred_col],
     }
     if prob_col:
-        cols[prob_col] = pred_df[prob_col]
+        role_series["probability"] = pred_df[prob_col]
     if prob_cols:
-        for c in prob_cols:
-            cols[c] = pred_df[c]
+        for index, column in enumerate(prob_cols):
+            role_series[f"probability_{index}"] = pred_df[column]
 
-    df = pd.DataFrame(cols).dropna()
+    df = assemble_role_frame(role_series).dropna()
     if df.empty:
         raise ValueError("No valid rows remain after dropping rows with missing values.")
 
-    y_true = df[truth_col].astype(str).to_numpy()
-    y_pred = df[pred_col].astype(str).to_numpy()
+    y_true = df["truth"].astype(str).to_numpy()
+    y_pred = df["prediction"].astype(str).to_numpy()
 
     classes = np.unique(np.concatenate([y_true, y_pred]))
     num_classes = len(classes)
@@ -199,9 +200,9 @@ def _compute_classification_metrics(
     y_prob_matrix: Optional[np.ndarray] = None   # shape (n, k) — multiclass probs
 
     if prob_col:
-        if not pd.api.types.is_numeric_dtype(df[prob_col]):
+        if not pd.api.types.is_numeric_dtype(df["probability"]):
             raise ValueError(f"Probability column '{prob_col}' is not numeric.")
-        y_prob_binary = df[prob_col].to_numpy(dtype=float)
+        y_prob_binary = df["probability"].to_numpy(dtype=float)
         if not is_binary:
             raise ValueError(
                 f"--prob-col is only valid for binary classification ({num_classes} classes found). "
@@ -214,10 +215,11 @@ def _compute_classification_metrics(
                 f"--prob-cols expects one column per class ({num_classes} classes), "
                 f"got {len(prob_cols)} columns."
             )
-        for c in prob_cols:
-            if not pd.api.types.is_numeric_dtype(df[c]):
-                raise ValueError(f"Probability column '{c}' is not numeric.")
-        y_prob_matrix = df[prob_cols].to_numpy(dtype=float)
+        probability_roles = [f"probability_{index}" for index in range(len(prob_cols))]
+        for column, role in zip(prob_cols, probability_roles):
+            if not pd.api.types.is_numeric_dtype(df[role]):
+                raise ValueError(f"Probability column '{column}' is not numeric.")
+        y_prob_matrix = df[probability_roles].to_numpy(dtype=float)
 
     if y_prob_binary is not None or y_prob_matrix is not None:
         # ROC-AUC

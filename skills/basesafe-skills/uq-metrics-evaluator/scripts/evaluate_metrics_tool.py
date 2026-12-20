@@ -23,6 +23,7 @@ from models import (
 )
 
 from plotting import save_residual_distribution_plot, save_average_calibration_plot
+from evaluation_frames import artifact_column_labels, assemble_role_frame
 
 def load_prediction_truth_frames(
     predictions_path: str,
@@ -60,7 +61,12 @@ def _compute_accuracy_metrics(
             f"Column(s) not found in ground truth CSV: {missing_truth}. Available columns: {truth_df.columns.tolist()}"
         )
 
-    df = pd.DataFrame({truth_col: truth_df[truth_col], pred_col: pred_df[pred_col]}).dropna()
+    df = assemble_role_frame(
+        {
+            "truth": truth_df[truth_col],
+            "prediction": pred_df[pred_col],
+        }
+    ).dropna()
 
     if df.empty:
         raise ValueError("No valid rows remain after dropping rows with missing values.")
@@ -70,12 +76,14 @@ def _compute_accuracy_metrics(
             f"Prediction ({len(pred_df[pred_col])}) and truth ({len(truth_df[truth_col])}) have different lengths."
         )
 
-    for col in (truth_col, pred_col):
-        if not pd.api.types.is_numeric_dtype(df[col]):
-            raise ValueError(f"Column '{col}' is not numeric (dtype: {df[col].dtype}).")
+    for role, source_column_name in (("truth", truth_col), ("prediction", pred_col)):
+        if not pd.api.types.is_numeric_dtype(df[role]):
+            raise ValueError(
+                f"Column '{source_column_name}' is not numeric (dtype: {df[role].dtype})."
+            )
 
-    y_true = df[truth_col].to_numpy(dtype=float)
-    y_pred = df[pred_col].to_numpy(dtype=float)
+    y_true = df["truth"].to_numpy(dtype=float)
+    y_pred = df["prediction"].to_numpy(dtype=float)
 
     residuals = y_true - y_pred
     accuracy_metrics = uct.metrics.get_all_accuracy_metrics(y_pred, y_true, verbose=False)
@@ -90,12 +98,24 @@ def _compute_accuracy_metrics(
         "row_count": len(df),
     }
 
-    artifact_df = df.copy().reset_index(drop=True)
+    labels = artifact_column_labels({"truth": truth_col, "prediction": pred_col})
+    artifact_df = pd.DataFrame(
+        {
+            labels["truth"]: df["truth"].to_numpy(),
+            labels["prediction"]: df["prediction"].to_numpy(),
+        }
+    )
     artifact_df["residual"] = residuals
     artifact_df["abs_residual"] = np.abs(residuals)
     artifact_df["pct_diff"] = (residuals / np.where(y_true == 0, np.nan, y_true)) * 100
 
-    artifact_columns = [truth_col, pred_col, "residual", "abs_residual", "pct_diff"]
+    artifact_columns = [
+        labels["truth"],
+        labels["prediction"],
+        "residual",
+        "abs_residual",
+        "pct_diff",
+    ]
 
     plot_path = artifact_path.with_name(f"{artifact_path.stem}_distribution.png")
 
@@ -105,11 +125,11 @@ def _compute_accuracy_metrics(
 
     description = (
         f"Each row corresponds to one prediction from '{source_name}'. "
-        f"'{truth_col}' is the ground truth, '{pred_col}' is the model prediction. "
+        f"'{labels['truth']}' is the ground truth, '{labels['prediction']}' is the model prediction. "
         f"'residual' is y_true - y_pred. "
         f"'abs_residual' is the absolute residual, useful for sorting by largest errors. "
         f"'pct_diff' is the signed percentage difference relative to y_true (NaN where y_true is 0). "
-        f"Use this file to plot a predicted-vs-actual scatter plot (x={pred_col}, y={truth_col}), "
+        f"Use this file to plot a predicted-vs-actual scatter plot (x={labels['prediction']}, y={labels['truth']}), "
         f"a residual histogram (x=residual), and an abs_residual CDF for error analysis."
     )
 
@@ -157,11 +177,11 @@ def _compute_calibration_metrics(
             f"Available columns: {truth_df.columns.tolist()}"
         )
 
-    df = pd.DataFrame(
+    df = assemble_role_frame(
         {
-            truth_col: truth_df[truth_col],
-            pred_col: pred_df[pred_col],
-            uncertainty_col: pred_df[uncertainty_col],
+            "truth": truth_df[truth_col],
+            "prediction": pred_df[pred_col],
+            "uncertainty": pred_df[uncertainty_col],
         }
     ).dropna()
 
@@ -174,20 +194,26 @@ def _compute_calibration_metrics(
             "have different lengths."
         )
 
-    for col in [truth_col, pred_col, uncertainty_col]:
-        if not pd.api.types.is_numeric_dtype(df[col]):
-            raise ValueError(f"Column '{col}' is not numeric (dtype: {df[col].dtype}).")
+    for role, source_column_name in (
+        ("truth", truth_col),
+        ("prediction", pred_col),
+        ("uncertainty", uncertainty_col),
+    ):
+        if not pd.api.types.is_numeric_dtype(df[role]):
+            raise ValueError(
+                f"Column '{source_column_name}' is not numeric (dtype: {df[role].dtype})."
+            )
 
-    if (df[uncertainty_col] <= 0).any():
-        n_bad = (df[uncertainty_col] <= 0).sum()
+    if (df["uncertainty"] <= 0).any():
+        n_bad = (df["uncertainty"] <= 0).sum()
         raise ValueError(
             f"Column '{uncertainty_col}' contains {n_bad} non-positive value(s). "
             f"Predicted standard deviations must be strictly positive."
         )
 
-    y_true = df[truth_col].to_numpy(dtype=float)
-    y_pred = df[pred_col].to_numpy(dtype=float)
-    y_std = df[uncertainty_col].to_numpy(dtype=float)
+    y_true = df["truth"].to_numpy(dtype=float)
+    y_pred = df["prediction"].to_numpy(dtype=float)
+    y_std = df["uncertainty"].to_numpy(dtype=float)
 
     cal_metrics = uct.metrics.get_all_metrics(y_pred, y_std, y_true, verbose=False)
 
