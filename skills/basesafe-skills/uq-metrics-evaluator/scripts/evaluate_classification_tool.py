@@ -72,6 +72,25 @@ def load_prediction_truth_frames(
 # Calibration helpers
 # ---------------------------------------------------------------------------
 
+def _equal_width_bin_mask(
+    y_prob: np.ndarray,
+    lo: float,
+    hi: float,
+    *,
+    last_bin: bool,
+) -> np.ndarray:
+    """Mask for one equal-width probability bin on [0, 1].
+
+    Bins are half-open on the right, except the last bin, which is closed so
+    that a probability of exactly 1.0 is counted. Every earlier boundary stays
+    exclusive on the upper edge, so a probability equal to an interior edge
+    belongs to the next bin.
+    """
+    if last_bin:
+        return (y_prob >= lo) & (y_prob <= hi)
+    return (y_prob >= lo) & (y_prob < hi)
+
+
 def _compute_ece_mce(
     y_true_bin: np.ndarray,
     y_prob: np.ndarray,
@@ -82,8 +101,9 @@ def _compute_ece_mce(
     ece = 0.0
     mce = 0.0
     n = len(y_true_bin)
-    for lo, hi in zip(bin_edges[:-1], bin_edges[1:]):
-        mask = (y_prob >= lo) & (y_prob < hi)
+    last_index = n_bins - 1
+    for index, (lo, hi) in enumerate(zip(bin_edges[:-1], bin_edges[1:])):
+        mask = _equal_width_bin_mask(y_prob, lo, hi, last_bin=index == last_index)
         if not mask.any():
             continue
         frac = mask.sum() / n
@@ -103,8 +123,9 @@ def _reliability_curve(
     bin_edges = np.linspace(0.0, 1.0, n_bins + 1)
     mean_probs: list[float] = []
     frac_pos: list[float] = []
-    for lo, hi in zip(bin_edges[:-1], bin_edges[1:]):
-        mask = (y_prob >= lo) & (y_prob < hi)
+    last_index = n_bins - 1
+    for index, (lo, hi) in enumerate(zip(bin_edges[:-1], bin_edges[1:])):
+        mask = _equal_width_bin_mask(y_prob, lo, hi, last_bin=index == last_index)
         if not mask.any():
             continue
         mean_probs.append(float(y_prob[mask].mean()))
