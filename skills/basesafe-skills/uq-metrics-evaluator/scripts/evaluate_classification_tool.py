@@ -26,6 +26,7 @@ from typing import Optional
 
 import numpy as np
 import pandas as pd
+from evaluation_limits import read_evaluation_csv
 from sklearn.metrics import (
     accuracy_score,
     confusion_matrix,
@@ -63,8 +64,12 @@ def load_prediction_truth_frames(
     pred_resolved = validate_input_path(predictions_path, allowed_root=allowed_root)
     truth_resolved = validate_input_path(ground_truth_path, allowed_root=allowed_root)
 
-    pred_df = pd.read_csv(pred_resolved, nrows=MAX_ROWS)
-    truth_df = pred_df if pred_resolved == truth_resolved else pd.read_csv(truth_resolved, nrows=MAX_ROWS)
+    pred_df = read_evaluation_csv(pred_resolved, max_rows=MAX_ROWS)
+    truth_df = (
+        pred_df
+        if pred_resolved == truth_resolved
+        else read_evaluation_csv(truth_resolved, max_rows=MAX_ROWS)
+    )
     return pred_resolved, truth_resolved, pred_df, truth_df
 
 

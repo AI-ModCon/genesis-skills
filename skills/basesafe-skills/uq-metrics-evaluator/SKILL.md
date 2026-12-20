@@ -139,6 +139,8 @@ Branching (classification):
 Before finalizing analysis, verify:
 - Selected columns exist in the inspected schema.
 - Prediction/truth lengths are compatible.
+- Each evaluation CSV has at most 500,000 rows. A file with exactly 500,000 rows is accepted. A longer file is rejected.
+- If either file exceeds that limit, evaluate explicitly selected matching subsets of the prediction and truth rows, keep those subsets aligned, and say that a subset was scored.
 - Non-null rows remain after filtering.
 - For regression: prediction and truth columns are numeric.
 - For regression calibration: uncertainty values are strictly positive.
@@ -166,4 +168,5 @@ If checks fail, explain what failed, propose 2–3 alternative columns, and ask 
 | Using `--prob-col` for multiclass | Use `--prob-cols` with one column per class |
 | Requesting calibration without probability column | Run hard-label metrics only; report calibration skipped |
 | Mixing row-misaligned files | Use same-row datasets or ask for join key workflow |
+| Scoring a file longer than 500,000 rows | The evaluator rejects oversized inputs. Evaluate explicitly selected matching subsets and say so |
 | Guessing columns without inspection | Always run csv_reader_tool first |
