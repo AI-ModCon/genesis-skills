@@ -20,7 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from math import floor, log10
+from math import floor, isfinite, log10
 from pathlib import Path
 from typing import Optional
 
@@ -371,7 +371,7 @@ def _compute_classification_metrics(
 # ---------------------------------------------------------------------------
 
 def _round_to_sig_figs(x: float, sig_figs: int = 4) -> float:
-    if x == 0 or not isinstance(x, (int, float)):
+    if not isinstance(x, (int, float)) or x == 0 or not isfinite(x):
         return x
     return round(x, -int(floor(log10(abs(x)))) + (sig_figs - 1))
 
