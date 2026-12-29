@@ -1,7 +1,7 @@
 from pathlib import Path
 import argparse
 import sys
-from math import log10, floor
+from math import floor, isfinite, log10
 
 import numpy as np
 import json
@@ -354,24 +354,24 @@ def _round_to_sig_figs(x: float, sig_figs: int = 4) -> float:
         sig_figs: Number of significant figures (default: 4)
         
     Returns:
-        The rounded number, or the original value if it's zero or non-numeric
+        The rounded number, or the original value if it's zero, non-finite, or non-numeric
     """
-    if x == 0 or not isinstance(x, (int, float)):
+    if not isinstance(x, (int, float)) or x == 0 or not isfinite(x):
         return x
     return round(x, -int(floor(log10(abs(x)))) + (sig_figs - 1))
 
 
 def _round_result(result: EvaluateMetricsResult) -> EvaluateMetricsResult:
-    """Round all numeric values in the result to 4 significant figures."""
+    """Round float metrics to 4 significant figures; counts stay exact."""
     if result.metrics.get("accuracy"):
         for key in result.metrics["accuracy"].keys():
-            if isinstance(result.metrics["accuracy"][key], (int, float)):
+            if isinstance(result.metrics["accuracy"][key], float):
                 result.metrics["accuracy"][key] = _round_to_sig_figs(
                     result.metrics["accuracy"][key]
                 )
     if result.metrics.get("calibration"):
         for key in result.metrics["calibration"].keys():
-            if isinstance(result.metrics["calibration"][key], (int, float)):
+            if isinstance(result.metrics["calibration"][key], float):
                 result.metrics["calibration"][key] = _round_to_sig_figs(
                     result.metrics["calibration"][key]
                 )
